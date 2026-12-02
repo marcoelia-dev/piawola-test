@@ -30,8 +30,8 @@ nav a{color:var(--head-soft);text-decoration:none;font-size:15px;padding:8px 0 9
 nav a:hover{color:#fff}
 nav a.on{color:#fff;border-bottom-color:var(--head-on)}
 .note{background:var(--gold-tint);border:1px solid var(--gold-edge);color:var(--gold-ink);border-radius:6px;padding:10px 14px;margin:22px 0 18px;font-size:15px}
-.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.hero > img{width:100%;height:100%;object-fit:cover;display:block;min-height:320px}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.hero > img{width:100%;height:auto;aspect-ratio:3/2;display:block}
 .ht{padding:30px 32px;display:flex;flex-direction:column;justify-content:center;min-width:0}
 .ht .hk{color:var(--ink-3)}
 .ht h2{font:800 clamp(48px,6.4vw,80px)/1 var(--serif);color:var(--accent);margin:4px 0 12px}
@@ -47,7 +47,7 @@ ol a{display:block;background:var(--card);border:1px solid var(--line);border-ra
 ol a:hover{border-color:var(--accent-2)}
 ol b{display:block;font:italic 500 15px var(--serif);color:#8A6220}
 footer{color:var(--ink-3);font-size:14px;padding-block:40px 30px}
-@media (max-width:900px){.hero{grid-template-columns:1fr}.hero > img{min-height:220px;max-height:300px}}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.hero > img{width:100%}}
 @media (max-width:600px){.brand span{display:none}.ht{padding:20px}}
 </style>
 </head>
@@ -66,7 +66,7 @@ footer{color:var(--ink-3);font-size:14px;padding-block:40px 30px}
   <p class="note"><b>Test page.</b> This checks the GitHub → Vercel publishing pipeline. The menu and chapter links do not work yet.</p>
 
   <section class="hero">
-    <img src="images/canungra_mill_c1918.jpg" alt="Canungra Mill about 1918: the main mill shed with boiler chimneys, workers under the verandah, and the mill tramway running up to the shed" width="1600" height="977">
+    <img src="images/house_1999_CoreLogic.jpg" alt="The house from the front in August 1999: low-set, with a red iron roof, white verandah rails and two tall conifers" width="768" height="512">
     <div class="ht">
       <span class="hk">The history of a Corinda house</span>
       <h2>Piawola</h2>
@@ -75,10 +75,11 @@ footer{color:var(--ink-3);font-size:14px;padding-block:40px 30px}
         <a href="#" title="Workers at Lahey's Mill, Canungra, c.1908"><img src="images/laheys_mill_workers_c1908.jpg" alt="Workers at Lahey's Mill, Canungra, about 1908"><span>c.1908</span></a>
         <a href="#" title="Christie Street, Canungra, from Dairy Hill, 1913"><img src="images/canungra_1913.jpg" alt="View of Christie Street, Canungra, from Dairy Hill, 1913"><span>1913</span></a>
         <a href="#" title="Brisbane Timbers Ltd. mill, Corinda: first interstate timber consignment, c.1916"><img src="images/corinda_mill_c1916.jpg" alt="Timber loaded on railway wagons at the Brisbane Timbers mill, Corinda, about 1916"><span>c.1916</span></a>
+        <a href="#" title="Canungra Mill, c.1918"><img src="images/canungra_mill_c1918.jpg" alt="Canungra Mill about 1918, with the mill tramway"><span>c.1918</span></a>
       </div>
     </div>
   </section>
-  <p class="cap">Canungra Mill, c.1918. John Oxley Library, State Library of Queensland, neg. 12935.</p>
+  <p class="cap">The house on 24 August 1999, low-set, before it was raised in 2005. Photo: CoreLogic.</p>
 
   <h3>The story in eight chapters</h3>
   <ol>
@@ -94,8 +95,8 @@ footer{color:var(--ink-3);font-size:14px;padding-block:40px 30px}
 </main>
 
 <footer class="wrap">
-  Photographs: John Oxley Library, State Library of Queensland (neg. 12935, 86245, 195241, 90731), out of copyright.<br>
-  Test version 2 · 2 December 2026 · published automatically from GitHub
+  Photographs: John Oxley Library, State Library of Queensland (neg. 12935, 86245, 195241, 90731), out of copyright. House 1999: CoreLogic.<br>
+  Test version 3 · 2 December 2026 · published automatically from GitHub
 </footer>
 </body>
 </html>
