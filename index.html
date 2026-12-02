@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Piawola · test page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;0,800;1,500&family=Alegreya+Sans:wght@400;600&display=swap">
+<style>
+:root{
+  --paper:#F0F1F0; --paper-2:#E6E8E7; --card:#FAFAF9; --ink:#26211F; --ink-2:#514944; --ink-3:#817871;
+  --line:#DCDFDE; --accent:#5C2C21; --accent-2:#B9862D;
+  --head:#5C2C21; --head-ink:#F5EEE8; --head-soft:#D9BCAB; --head-on:#E3B556;
+  --gold-tint:#F6EEDC; --gold-edge:#E6D3A8; --gold-ink:#7A5618;
+  --serif:"Alegreya",Georgia,serif; --sans:"Alegreya Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--head);color:var(--head-ink)}
+header .wrap{padding-top:14px}
+.brand{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+.brand h1{margin:0;font:700 27px var(--serif)}
+.brand span{color:var(--head-soft);font-size:15px}
+nav{display:flex;gap:22px;overflow-x:auto;padding-top:8px}
+nav a{color:var(--head-soft);text-decoration:none;font-size:15px;padding:8px 0 9px;border-bottom:3px solid transparent;white-space:nowrap}
+nav a:hover{color:#fff}
+nav a.on{color:#fff;border-bottom-color:var(--head-on)}
+.note{background:var(--gold-tint);border:1px solid var(--gold-edge);color:var(--gold-ink);border-radius:6px;padding:10px 14px;margin:22px 0 18px;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.hero > img{width:100%;height:100%;object-fit:cover;display:block;min-height:320px}
+.ht{padding:30px 32px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.ht .hk{color:var(--ink-3)}
+.ht h2{font:800 clamp(48px,6.4vw,80px)/1 var(--serif);color:var(--accent);margin:4px 0 12px}
+.ht p{font:400 19px/1.5 var(--serif);color:var(--ink-2);margin:0;max-width:32ch}
+.cap{font:italic 15px var(--serif);color:var(--ink-3);margin:10px 2px 0}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.thumbs a{display:flex;flex-direction:column;gap:4px;text-decoration:none}
+.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:4px;border:1px solid var(--line);display:block}
+.thumbs span{font-size:13px;color:var(--ink-3)}
+h3{font:700 19px var(--serif);color:var(--accent);margin:38px 0 10px}
+ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+ol a{display:block;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 16px;text-decoration:none;color:var(--ink);font:400 18px/1.35 var(--serif)}
+ol a:hover{border-color:var(--accent-2)}
+ol b{display:block;font:italic 500 15px var(--serif);color:#8A6220}
+footer{color:var(--ink-3);font-size:14px;padding-block:40px 30px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.hero > img{min-height:220px;max-height:300px}}
+@media (max-width:600px){.brand span{display:none}.ht{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><h1>Piawola</h1><span>37 Clara Street, Corinda, Brisbane</span></div>
+    <nav aria-label="Sections (not working on this test page)">
+      <a class="on" href="#">Story</a><a href="#">Timeline</a><a href="#">People</a><a href="#">Owners</a>
+      <a href="#">Documents</a><a href="#">Gallery</a><a href="#">Maps</a><a href="#">Research leads</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="note"><b>Test page.</b> This checks the GitHub → Vercel publishing pipeline. The menu and chapter links do not work yet.</p>
+
+  <section class="hero">
+    <img src="images/canungra_mill_c1918.jpg" alt="Canungra Mill about 1918: the main mill shed with boiler chimneys, workers under the verandah, and the mill tramway running up to the shed" width="1600" height="977">
+    <div class="ht">
+      <span class="hk">The history of a Corinda house</span>
+      <h2>Piawola</h2>
+      <p>A house built for the Lawton family in 1924, and the Canungra timber-mill country they came from.</p>
+      <div class="thumbs">
+        <a href="#" title="Workers at Lahey's Mill, Canungra, c.1908"><img src="images/laheys_mill_workers_c1908.jpg" alt="Workers at Lahey's Mill, Canungra, about 1908"><span>c.1908</span></a>
+        <a href="#" title="Christie Street, Canungra, from Dairy Hill, 1913"><img src="images/canungra_1913.jpg" alt="View of Christie Street, Canungra, from Dairy Hill, 1913"><span>1913</span></a>
+        <a href="#" title="Brisbane Timbers Ltd. mill, Corinda: first interstate timber consignment, c.1916"><img src="images/corinda_mill_c1916.jpg" alt="Timber loaded on railway wagons at the Brisbane Timbers mill, Corinda, about 1916"><span>c.1916</span></a>
+      </div>
+    </div>
+  </section>
+  <p class="cap">Canungra Mill, c.1918. John Oxley Library, State Library of Queensland, neg. 12935.</p>
+
+  <h3>The story in eight chapters</h3>
+  <ol>
+    <li><a href="#"><b>1</b>Country before the grant</a></li>
+    <li><a href="#"><b>2</b>Portion 98 and the Francis family</a></li>
+    <li><a href="#"><b>3</b>Railway, junction and suburb</a></li>
+    <li><a href="#"><b>4</b>From farm to house block</a></li>
+    <li><a href="#"><b>5</b>The Lawtons build “Pyawola” (1924)</a></li>
+    <li><a href="#"><b>6</b>War comes to Clara Street</a></li>
+    <li><a href="#"><b>7</b>Phyllis Lawton’s house (1948–2002)</a></li>
+    <li><a href="#"><b>8</b>Subdivision, raising and renovation (2002–today)</a></li>
+  </ol>
+</main>
+
+<footer class="wrap">
+  Photographs: John Oxley Library, State Library of Queensland (neg. 12935, 86245, 195241, 90731), out of copyright.<br>
+  Test version 1 · 2 December 2026
+</footer>
+</body>
+</html>
