@@ -59,6 +59,7 @@ a{color:inherit}
   opacity:0;transform:translateY(6px);transition:opacity 1.2s ease .9s,transform 1.2s ease .9s}
 .shot.on .say{opacity:1;transform:none}
 .shot.was .say{transition-delay:0s}
+.say .short{display:none}
 /* on the 1999 photo the CoreLogic mark is bottom right, so its text sits at the top */
 .shot.corner .say{bottom:auto;top:0;padding:18px 22px 46px 20px;
   background:radial-gradient(ellipse at 0% 0%,rgba(10,6,2,.86) 0%,rgba(10,6,2,.6) 52%,transparent 78%)}
@@ -131,7 +132,7 @@ footer a{color:var(--title)}
   .strip::before{left:10px}.strip::after{right:10px}
   .frames a{min-height:132px}
 }
-@media (max-width:600px){ .say{max-width:84%;padding:30px 14px 12px 12px;font-size:14px;line-height:1.36} .shot.corner .say{padding:12px 14px 30px 12px} }
+@media (max-width:600px){ .say .long{display:none} .say .short{display:inline} .say{max-width:78%;padding:26px 14px 10px 12px;font-size:14px;line-height:1.36} .shot.corner .say{padding:12px 14px 30px 12px} }
 @media (prefers-reduced-motion:reduce){
   .grain,.gate,.gate::after,.scratch,.shot.on img,.shot.was img{animation:none}
   .shot{transition-duration:.01s}
@@ -148,19 +149,19 @@ footer a{color:var(--title)}
       <div class="gate" id="gate">
         <figure class="shot on corner" style="--x0:0%;--y0:0%;--s0:1;--x1:0%;--y1:0%;--s1:1.1" data-cap="<b>The house, 24 August 1999,</b> shown here in the style of a 1908 print. Still low-set, six years before it was raised in 2005. Photo: CoreLogic.">
           <img src="/film/reel/1999_house_1908_style_with_mark.jpg" alt="The house from the front in August 1999, made to look like an early 1900s photograph: low-set, with an iron roof, verandah rails and two tall conifers" width="768" height="512">
-          <figcaption class="say">Still a single-storey timber house in 1999. From 1948 it belonged to Phyllis Lawton, who turned it into two flats in 1961 and owned it until her death in 2002. In 2005 the house was raised.</figcaption></figure>
+          <figcaption class="say"><span class="long">Still a single-storey timber house in 1999. From 1948 it belonged to Phyllis Lawton, who turned it into two flats in 1961 and owned it until her death in 2002. In 2005 the house was raised.</span><span class="short">The house in 1999, still single-storey. Phyllis Lawton owned it from 1948 to 2002. It was raised in 2005.</span></figcaption></figure>
         <figure class="shot" style="--x0:-3%;--y0:2%;--s0:1.12;--x1:3%;--y1:-1%;--s1:1.2" data-cap="<b>Canungra Mill, about 1918.</b> Workers under the verandah, and the mill tramway running up to the shed. Neg. 12935.">
           <img src="/film/reel/1918_canungra_mill.jpg" alt="Canungra Mill about 1918: the mill shed with boiler chimneys, workers under the verandah, logs in the yard and the tramway in front" width="2200" height="1343" loading="lazy">
-          <figcaption class="say">The Laheys' sawmill at Canungra, where John Lawton worked as a foreman machinist. When it closed he followed the Laheys to their Corinda mill. He was overseas with the army until 1919, so he is probably not in this photo.</figcaption></figure>
+          <figcaption class="say"><span class="long">The Laheys' sawmill at Canungra, where John Lawton worked as a foreman machinist. When it closed he followed the Laheys to their Corinda mill. He was overseas with the army until 1919, so he is probably not in this photo.</span><span class="short">The Laheys' sawmill at Canungra, where John Lawton was a foreman machinist.</span></figcaption></figure>
         <figure class="shot" style="--x0:4%;--y0:0%;--s0:1.08;--x1:-4%;--y1:2%;--s1:1.18" data-cap="<b>Canungra from Dairy Hill, 1913.</b> Lawton's house is in the left foreground, the mill in the centre. Neg. 195241.">
           <img src="/film/reel/1913_canungra_dairy_hill.jpg" alt="Canungra in 1913 seen from Dairy Hill, with Lawton's house in the left foreground and the mill in the centre" width="2200" height="1336" loading="lazy">
-          <figcaption class="say">“Lawton's House” stands in the left foreground, near the mill in the centre. This was the family's town, eleven years before the house in Corinda was built.</figcaption></figure>
+          <figcaption class="say"><span class="long">“Lawton's House” stands in the left foreground, near the mill in the centre. This was the family's town, eleven years before the house in Corinda was built.</span><span class="short">“Lawton's House”, front left: the family's town before Corinda.</span></figcaption></figure>
         <figure class="shot" style="--x0:0%;--y0:3%;--s0:1.22;--x1:-2%;--y1:-2%;--s1:1.1" data-cap="<b>Workers at Lahey's Mill, Canungra, about 1908.</b> The caption names S. and J. Lawton. Neg. 86245.">
           <img src="/film/reel/1908_laheys_mill_workers.jpg" alt="A group of sawmill workers at Lahey's Mill, Canungra, about 1908" width="2200" height="1453" loading="lazy">
-          <figcaption class="say">The caption names a J. Lawton, probably John, who later built the house. In the full scan his left ring finger looks short, like the missing finger joints recorded when he enlisted in 1915.</figcaption></figure>
+          <figcaption class="say"><span class="long">The caption names a J. Lawton, probably John, who later built the house. In the full scan his left ring finger looks short, like the missing finger joints recorded when he enlisted in 1915.</span><span class="short">A “J. Lawton” is named here, probably John, who later built the house.</span></figcaption></figure>
         <figure class="shot" style="--x0:-4%;--y0:-1%;--s0:1.1;--x1:3%;--y1:1%;--s1:1.16" data-cap="<b>Brisbane Timbers mill, Corinda, about 1916.</b> The first timber sent interstate, loaded on railway wagons. Neg. 90731.">
           <img src="/film/reel/1916_corinda_mill_timber.jpg" alt="Timber loaded on railway wagons at the Brisbane Timbers mill in Corinda, about 1916, with the staff standing on the load" width="2200" height="1375" loading="lazy">
-          <figcaption class="say">The Laheys' Brisbane Timbers mill on Oxley Creek, Corinda. Some years after this photo John Lawton worked here, in the same suburb as his new house.</figcaption></figure>
+          <figcaption class="say"><span class="long">The Laheys' Brisbane Timbers mill on Oxley Creek, Corinda. Some years after this photo John Lawton worked here, in the same suburb as his new house.</span><span class="short">The Laheys' mill at Corinda, where John Lawton later worked.</span></figcaption></figure>
         <div class="scratch" aria-hidden="true"></div>
       </div>
       <div class="under">
