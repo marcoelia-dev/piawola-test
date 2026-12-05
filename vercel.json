@@ -1,6 +1,15 @@
 {
   "trailingSlash": true,
   "redirects": [
-    { "source": "/film/", "destination": "/", "permanent": false }
+    {
+      "source": "/film/",
+      "destination": "/test1/",
+      "permanent": false
+    },
+    {
+      "source": "/test5/",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }
