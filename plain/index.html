@@ -47,6 +47,8 @@ ol a{display:block;background:var(--card);border:1px solid var(--line);border-ra
 ol a:hover{border-color:var(--accent-2)}
 ol b{display:block;font:italic 500 15px var(--serif);color:#8A6220}
 footer{color:var(--ink-3);font-size:14px;padding-block:40px 30px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px}
+footer nav a[aria-current]{color:var(--accent);text-decoration:none}
 @media (max-width:900px){.hero{grid-template-columns:1fr}.hero > img{width:100%}}
 @media (max-width:600px){.brand span{display:none}.ht{padding:20px}}
 </style>
@@ -96,7 +98,8 @@ footer{color:var(--ink-3);font-size:14px;padding-block:40px 30px}
 
 <footer class="wrap">
   Photographs: John Oxley Library, State Library of Queensland (neg. 12935, 86245, 195241, 90731), out of copyright. House 1999: CoreLogic.<br>
-  Test version 3 · 2 December 2026 · published automatically from GitHub
+  Test version 3, 2 December 2026.
+  <nav aria-label="All versions of this page"><a href="/">Film (main page)</a><a href="/test2/">Draft 2: the line</a><a href="/test3/">Draft 3: the album</a><a href="/test4/">Draft 4: the auction poster</a><a href="/test5/">Draft 5: film and line</a><a href="/plain/" aria-current="page">Plain page</a></nav>
 </footer>
 </body>
 </html>
