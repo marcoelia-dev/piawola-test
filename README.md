@@ -3,8 +3,9 @@
 A small static test page for the history of 37 Clara Street, Corinda.
 It exists only to try the publishing pipeline: this folder → GitHub → Vercel.
 
-- `index.html`: the landing page (menu and chapter links do not work yet)
-- `images/`: web-sized copies of four out-of-copyright State Library of Queensland photographs
+- `index.html`: the landing page, film style (chapter links do not work yet); photos in `film/reel/`
+- `plain/index.html`: the earlier plain landing page; photos in `images/`
+- `images/`: web-sized copies of four out-of-copyright State Library of Queensland photographs, plus the 1999 house photo (CoreLogic, credited)
 
 The full history and viewer stay on the owner's computer and are not part of this repository.
 
