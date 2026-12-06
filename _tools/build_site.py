@@ -1,0 +1,869 @@
+# Builds the section pages of the Piawola draft site (film-and-frames style).
+# Run from anywhere:  python 98_Website_Test/_tools/build_site.py
+# Shared look: site/film.css and site/site.js. Pictures: site/img (web copies) plus a few older folders.
+# Only out-of-copyright or openly licensed material goes online; anything else is shown as "kept offline".
+import os, html, json
+from PIL import Image
+
+SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+SECTIONS = [("story", "Story"), ("timeline", "Timeline"), ("land", "Land"), ("maps", "Maps"), ("aerials", "Aerials"),
+            ("owners", "Owners"), ("people", "People"), ("journeys", "Journeys"), ("gallery", "Gallery"),
+            ("documents", "Documents"), ("questions", "Open questions")]
+E = html.escape
+LAZY, CUR, LIT, ON = ' loading="lazy"', ' aria-current="page"', ' class="lit"', ' class="on"'
+
+def size(src):
+    with Image.open(os.path.join(SITE, src.lstrip("/"))) as im:
+        return im.size
+
+def frame(src, alt, cap, cls="", zoom=True, lazy=True):
+    """A picture in a film gate. cap may hold <b>; alt is plain text."""
+    w, h = size(src)
+    img = f'<img src="{src}" alt="{E(alt)}" width="{w}" height="{h}"{LAZY if lazy else ""}>'
+    inner = (f'<button class="zoom" type="button" data-src="{src}" data-cap="{E(cap)}" aria-label="Enlarge: {E(alt)}"><span class="g">{img}</span></button>'
+             if zoom else f'<span class="g">{img}</span>')
+    return f'<figure class="frame {cls}">{inner}<figcaption>{cap}</figcaption></figure>'
+
+def offline(title, why):
+    return (f'<figure class="frame offline"><span class="g"><span>Kept offline<br>{E(why)}</span></span>'
+            f'<figcaption><b>{E(title)}</b></figcaption></figure>')
+
+def page(slug, title, head, body, css="", js="", scripts=""):
+    nav = "".join(f'<li><a href="/{s}/"{CUR if s == slug.split("/")[0] else ""}>{E(l)}</a></li>' for s, l in SECTIONS)
+    foot_nav = "".join(f'<a href="/{s}/"{CUR if s == slug else ""}>{E(l)}</a>' for s, l in SECTIONS)
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>{E(title)} · Piawola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site/film.css">
+<style>
+{css}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="top">
+  <a class="home" href="/">Piawola</a>
+  <nav aria-label="Sections"><ul>{nav}</ul></nav>
+</header>
+<main>
+{head}
+{body}
+</main>
+<footer class="foot">
+  Draft website for the history of 37 Clara Street, Corinda. Pictures are web copies of out-of-copyright or openly licensed material, credited where they appear; tinted for this page, the originals are untouched. Anything private or still in copyright is kept offline.
+  <nav aria-label="All sections">{foot_nav}</nav>
+  <span class="lbl">Landing page versions</span>
+  <nav aria-label="Landing page versions"><a href="/">Main page: film and frames</a><a href="/test1/">Draft 1: the film</a><a href="/test2/">Draft 2: the line</a><a href="/test3/">Draft 3: the album</a><a href="/test4/">Draft 4: the auction poster</a><a href="/test6/">Draft 6: the land</a><a href="/test7/">Draft 7: the people</a><a href="/plain/">Plain page</a></nav>
+</footer>
+<script src="/site/site.js"></script>
+{scripts}
+<script>
+{js}
+</script>
+</body>
+</html>
+"""
+
+def head(reel, title, text, alt=""):
+    a = f'<span class="alt">{alt}</span>' if alt else ""
+    return (f'<header class="head"><span class="orn" aria-hidden="true">❦</span><span class="reel">{E(reel)}</span>'
+            f'<h1>{E(title)}</h1><p>{text}</p>{a}<span class="orn end" aria-hidden="true">❦</span></header>')
+
+def write(slug, content):
+    d = os.path.join(SITE, slug); os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(content)
+    print("wrote", slug)
+
+IMG = "/site/img/"
+SLQ = "John Oxley Library, State Library of Queensland"
+QI = "State of Queensland, QImagery, CC BY 4.0"
+
+# ---------------------------------------------------------------- STORY
+REELS = [
+ ("1", "Before 1862", "Country before the grant", [
+   "Long before it was a street address, this ground was Yuggera (Jagera) country. The Yerongpan clan held the sandy country between Brisbane and Ipswich. Oxley Creek, a few hundred metres east of the house, was Benarrawa, and early settlers reported bora rings where Corinda station now stands.",
+   "In 1823 John Oxley came up the river and described the reaches below Corinda as “low open forest, good Grass and Iron Bark Trees”. On 11 September 1851 Thomas Boyland took the grazing leases of 4,040 acres on and near Oxley's Creek, and the country became known as Boyland's Pocket."],
+  [frame(IMG+"maps/1823_oxley_plan_river.jpg", "John Oxley's plan of the Brisbane River, 1823 to 1825", "<b>Plan of the River Brisbane,</b> John Oxley, 1823–25. National Library of Australia.", "doc"),
+   frame(IMG+"docs/1823_oxley_field_book.jpg", "A page of John Oxley's field book, December 1823", "<b>Oxley's field book,</b> 2 December 1823, the reach below Corinda. Queensland State Archives.", "doc"),
+   frame(IMG+"docs/1851_gazette_boyland_leases.jpg", "NSW Government Gazette page listing the 1851 lease sale results", "<b>Lease sale results,</b> NSW Government Gazette, 9 December 1851: lots 76–80 to Thomas Boyland.", "doc")],
+  [("Maps", "/maps/"), ("Land layers", "/land/")]),
+ ("2", "1862", "Portion 98 and the Francis family", [
+   "After Queensland separated from New South Wales, the government cut the Pocket into farm portions. Portion 98, 33 acres, ran from where the Ipswich railway now runs east towards Oxley Creek. At the Crown land auction at the Brisbane Police Office on 26 February 1862, Arthur Morley Francis bought it for £1 1s an acre, about £35.",
+   "Arthur and Angela Francis arrived that year and camped in a tent; in 1863 they set aside an acre as a family cemetery, today's Francis Lookout. By 1864 a steam sawmill, the Oxley Creek Saw Mills, stood at the creek end of the portion. Francis died in 1902, and by 1904 Subdivision A of the portion belonged to C. C. Martindale."],
+  [frame(IMG+"docs/1862_courier_land_sale_lot28.jpg", "Newspaper report of the 1862 Crown land sale", "<b>Land sale,</b> the Courier, 27 February 1862: lot 28 to Arthur M. Francis.", "doc"),
+   frame("/test4/maps/portion98_1896.jpg", "Portion 98 lettered A. M. Francis 33.0.0 on the c.1896 map", "<b>Portion 98, “A. M. Francis 33.0.0”,</b> Moreton 20-chain map, about 1896. Queensland State Archives.", "doc"),
+   frame(IMG+"photos/1894_clewley_martindale_house.jpg", "Clewley, a large verandahed house on stumps in an open paddock, 1894", f"<b>“Clewley”, Corinda, 1894,</b> the home of Charles Clewley Martindale. {SLQ}.")],
+  [("Owners", "/owners/"), ("Documents", "/documents/#land")]),
+ ("3", "1884", "Railway, junction and suburb", [
+   "The railway from Ipswich reached Oxley Point in 1875. In 1884 a branch line made this place South Brisbane Junction; it was renamed Corinda in 1888, and a post office followed in 1889. The Sherwood Division was formed in 1891 and joined Greater Brisbane in 1925.",
+   "The great flood of February 1893 covered the Oxley Creek flats, but not the ridge where Clara Street would run."],
+  [frame("/test2/corinda_station_bridge_c1890.jpg", "Corinda station about 1890 with its nameboard, footbridge and signals", f"<b>Corinda station and the railway bridge,</b> about 1890. {SLQ}."),
+   frame("/test2/corinda_station_c1885.jpg", "The platforms at Corinda station about 1885", f"<b>The platforms at Corinda,</b> about 1885. {SLQ}."),
+   frame(IMG+"maps/1884_riverton_estate_corinda.jpg", "Auction plan of the Riverton estate, Corinda, 1884", f"<b>Riverton estate, Corinda,</b> auction plan, 1884. {SLQ}.", "doc")],
+  [("Maps", "/maps/")]),
+ ("4", "1909–1924", "From farm to house block", [
+   "Portion 98 was cut up in layers. On Saturday 18 December 1909 the Martindale Estate, “Resubs. 1 to 28 of Sub. A of Por. 98”, went to auction on the ground at Corinda. Eleven blocks sold that afternoon at an average of £35 10s. The house block's two resubdivisions, 14 and 15, were in the sale; who bought them is not yet known.",
+   "By November 1919 Clara Street was laid out and named on the Rodmarton Estate plan. Later, half of Resubdivision 14 and half of 15 were squared into one 99-foot block of 36 perches, on Plan 63238."],
+  [frame(IMG+"docs/1909_martindale_estate_ad.jpg", "Newspaper advertisement for the Martindale Estate auction, December 1909", "<b>The Martindale Estate,</b> Telegraph, 15 December 1909.", "doc"),
+   frame(IMG+"maps/1919_rodmarton_estate.jpg", "Rodmarton Estate auction poster, 1919, with Clara Street", f"<b>Rodmarton Estate,</b> auction plan, 8 November 1919. {SLQ}.", "doc"),
+   frame(IMG+"maps/1919_rodmarton_clara_street_detail.jpg", "Detail of the Rodmarton plan showing Clara Street and R. S. Hodge's land", "<b>Clara Street on the Rodmarton plan,</b> 1919, with R. S. Hodge MLA opposite.", "doc")],
+  [("Land layers", "/land/"), ("Maps", "/maps/")]),
+ ("5", "1924", "The Lawtons build “Pyawola”", [
+   "John “Jack” Lawton was born at Jimboomba in 1885, the son of the sawmiller James Thomas Lawton and Ruth Herbert Lawton. He became a foreman machinist at the Laheys' sawmill at Canungra, where his father was manager. He served four years with the AIF artillery on the Western Front, and in 1920 married Dorothy Mary Stainer, née Dunn, a widowed schoolmistress from Bristol. Their sons Peter and John were born in 1921 and 1923.",
+   "The family appears in Clara Street in the 1924 Post Office Directory, the basis for the date of the house, and the electoral rolls list them there from 1926. They called the house “Pyawola”, as John Jr wrote it in 1941; the council's 1950 plan spells it “Piawola”."],
+  [frame(IMG+"photos/1908_j_lawton_detail.jpg", "Detail of the 1908 Lahey's Mill photograph: the man captioned J. Lawton", f"<b>“J. Lawton”, probably John,</b> at Lahey's Mill, Canungra, about 1908. {SLQ}, neg. 86245."),
+   frame("/film/reel/1913_canungra_dairy_hill.jpg", "Canungra in 1913 from Dairy Hill, Lawton's house in the left foreground", f"<b>Canungra from Dairy Hill, 1913,</b> “Lawton's House” front left. {SLQ}, neg. 195241."),
+   frame(IMG+"docs/1926_roll_clara_st.jpg", "Electoral roll pages of 1926 listing the Lawtons at Clara Street", "<b>Electoral roll, 1926,</b> Division of Oxley: John and Dorothy Mary Lawton, “Clara st., Corinda”.", "doc")],
+  [("People", "/people/"), ("Journeys", "/journeys/")]),
+ ("6", "1939–1945", "War comes to Clara Street", [
+   "Dorothy died in 1937, and in January 1938 John married Phyllis Nicholas, a clerk from Oxley who had come from Wales as a child. John Jr, a sawmill hand like his father, enlisted in the RAAF in November 1941 and trained as a pilot. Peter served as a navigator with No. 454 Squadron in the Mediterranean.",
+   "On 16 July 1943 John Lawton died as the result of an accident; where it happened is still unclear. On the night of 1 May 1944 John Jr took off from Italy in Wellington HE343 to bomb the marshalling yards at Alessandria. The squadron record says only that “after leaving base nothing further was heard”. He was 21, and has no known grave."],
+  [frame(IMG+"photos/1941_john_lawton_jr.jpg", "Portrait of John Lawton junior from his RAAF file", "<b>John Lawton Jr,</b> RAAF 414705. National Archives of Australia."),
+   frame(IMG+"photos/iwm_cna2830_70sqn_wellington.jpg", "A No. 70 Squadron Wellington bomber at Tortorella, Italy", "<b>A No. 70 Squadron Wellington</b> at Tortorella, Italy, 1944. Imperial War Museum, CNA 2830."),
+   frame(IMG+"docs/1943_courier_mail_john_lawton.jpg", "Courier-Mail notice, Former cricketer dead, July 1943", "<b>“Former cricketer dead”,</b> Courier-Mail, 21 July 1943.", "doc")],
+  [("Journeys", "/journeys/"), ("People", "/people/")]),
+ ("7", "1948–2002", "Phyllis Lawton's house", [
+   "On 2 July 1948 the title passed to “Phyllis Lawton, Widow”. In 1961 she had the single-storey timber house added to and converted into two flats. The rolls of 1959 and 1969 list her at 37 Clara Street, the second time with a tenant of one of the flats.",
+   "The January 1974 flood reached only the low southern end of the street; No. 37 was well outside the flood line. Phyllis died on 17 June 2002, aged 91, fifty-four years after taking the title."],
+  [frame(IMG+"aerials/1961.jpg", "Aerial photograph of Corinda, June 1961", f"<b>Corinda from the air,</b> 15 June 1961, the month of the flats approval. {QI}."),
+   frame(IMG+"maps/1974_flood_map_corinda.jpg", "Survey Office flood map of 1974, detail of Corinda", "<b>The 1974 flood line at Corinda,</b> Survey Office map, February 1974. State Library of Queensland.", "doc"),
+   frame("/images/house_1999_CoreLogic.jpg", "The house in August 1999, low-set with a red roof and white verandah", "<b>The house, 24 August 1999,</b> still low-set. Photo: CoreLogic.", "colour")],
+  [("Aerials", "/aerials/"), ("Owners", "/owners/")]),
+ ("8", "2002–today", "Subdivision, raising and renovation", [
+   "The house was sold three months after Phyllis's death. In 2003 the 910 m² block was split in two: the house kept the north half, Lot 2 on SP160849, and the south half became the block next door. In 2005–06 the house was raised and extended underneath.",
+   "It has been sold four times since 2002. The owners since then are private people and are not named on this site."],
+  [offline("Sale listing photographs, 2012 and 2024", "Real-estate photographs, still in copyright."),
+   offline("Aerials 2019 to 2023", "Commercial aerial imagery."),
+   offline("Survey plan SP160849, 2003", "Current title records.")],
+  [("Land layers", "/land/"), ("Owners", "/owners/")]),
+]
+story_css = """
+.reel{max-width:1260px;margin:0 auto;padding-block:46px 10px;display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:20px clamp(22px,4vw,54px);align-items:start}
+.reel + .reel{border-top:1px solid var(--line)}
+.card{position:sticky;top:16px;text-align:center;background:var(--card);border:3px double var(--rule);padding:18px 14px 16px}
+.card .n{display:block;font:italic 16px var(--fell);color:var(--dim)}
+.card .y{display:block;font:italic 400 34px/1.05 var(--fell);margin:6px 0 4px}
+.card h2{font-size:24px;margin:0}
+.reel.lit .card{background:radial-gradient(ellipse at 50% 40%,#F2C97F,#C98E3E 75%,#A06C28);border-color:#7A5426}
+.reel.lit .card *{color:#1C130B}
+.reel .frames3{grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;margin-top:6px}
+.reel .prose{grid-column:2}
+.jump{max-width:1260px;margin:26px auto 0}
+.jump ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.jump a{display:block;text-decoration:none;padding:10px 10px 9px;border-radius:7% / 12%;background:linear-gradient(160deg,#2A1F15,#1B140D);box-shadow:inset 0 0 0 1px #33271B;height:100%}
+.jump a:hover{background:linear-gradient(160deg,#3A2B1C,#241A11)}
+.jump .y{display:block;font:italic 19px/1.1 var(--fell)}
+.jump .t{display:block;font:14px/1.3 var(--sans);color:var(--dim);margin-top:4px}
+.jump .lit a{background:radial-gradient(ellipse at 50% 40%,#F2C97F,#C98E3E 75%,#A06C28)}
+.jump .lit .y,.jump .lit .t{color:#1C130B}
+@media (max-width:900px){
+  .reel{grid-template-columns:1fr}
+  .card{position:static;max-width:420px}
+  .reel .frames3,.reel .prose{grid-column:1}
+  .jump ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:560px){ .reel .frames3{grid-template-columns:1fr} .jump ol{grid-template-columns:repeat(2,minmax(0,1fr))} }
+"""
+def paras_html(ps): return "".join("<p>" + E(p) + "</p>" for p in ps)
+def build_story():
+    jump = "".join(f'<li{LIT if n == "5" else ""}><a href="#reel-{n}"><span class="y">{E(y)}</span><span class="t">{E(t)}</span></a></li>' for n, y, t, *_ in REELS)
+    body = f'<nav class="jump strip" aria-label="Reels"><ol>{jump}</ol></nav>'
+    for n, y, t, paras, frames, links in REELS:
+        chips = "".join(f'<li><a href="{h}">{E(l)}</a></li>' for l, h in links)
+        body += (f'<section class="reel{" lit" if n == "5" else ""}" id="reel-{n}" aria-labelledby="h-{n}">'
+                 f'<div class="card"><span class="n">Reel {n}</span><span class="y">{E(y)}</span><h2 id="h-{n}">{E(t)}</h2></div>'
+                 f'<div class="prose">{paras_html(paras)}<ul class="chips" aria-label="More">{chips}</ul></div>'
+                 f'<div class="frames3">{"".join(frames)}</div></section>')
+    write("story", page("story", "Story", head("The story in eight reels", "Story",
+          "From the country before the grant to the house today. Reel 5, the lit one, is 1924, the year the house was built."), body, story_css))
+
+# ---------------------------------------------------------------- TIMELINE
+CATS = {"land": ("Land", "var(--c-land)"), "region": ("Corinda", "var(--c-region)"), "family": ("Family", "var(--c-family)"),
+        "war": ("War", "var(--c-war)"), "house": ("House", "var(--c-house)"), "title": ("Title", "var(--c-title)"), "sale": ("Sale", "var(--c-sale)")}
+ERAS = [("Before the house", 1800, 1923), ("The Lawtons' house", 1924, 1947), ("Phyllis Lawton's house", 1948, 2001), ("Since 2002", 2002, 2100)]
+EVENTS = [
+ ("before 1823", 1800, "land", "Yuggera country. The Yerongpan clan; Oxley Creek is Benarrawa; bora rings where Corinda station now stands."),
+ ("1823", 1823, "region", "John Oxley comes up the river and reports “rich lands & fine timber”."),
+ ("11 Sep 1851", 1851, "land", "Thomas Boyland takes the leases of 4,040 acres on and near Oxley's Creek: Boyland's Pocket."),
+ ("26 Feb 1862", 1862, "land", "Arthur Morley Francis buys Portion 98, 33 acres, at £1 1s an acre."),
+ ("Jan 1864", 1864, "family", "The Lawtons reach Brisbane on the Light of the Age; John's grandfather has died on the voyage."),
+ ("Jul 1864", 1864.5, "land", "The Oxley Creek Saw Mills, on a leasehold at the creek end of Portion 98, offered for sale."),
+ ("28 Jun 1869", 1869, "family", "James Thomas Lawton, 12, is pupil no. 1 on the register of the Logan Primary School."),
+ ("1875", 1875, "region", "The railway from Ipswich reaches Oxley Point."),
+ ("1884", 1884, "region", "A branch line makes South Brisbane Junction; renamed Corinda in 1888."),
+ ("Feb 1893", 1893, "region", "The great flood covers the Oxley Creek flats, not the ridge."),
+ ("1902", 1902, "land", "Arthur Morley Francis dies; his family returns to Sussex."),
+ ("11 Jul 1904", 1904, "land", "C. C. Martindale, owner of Subdivision A of Portion 98, wins a valuation appeal."),
+ ("about 1908", 1908, "family", "A “J. Lawton”, probably John, in the workers' photograph at Lahey's Mill, Canungra."),
+ ("18 Dec 1909", 1909, "land", "Martindale Estate auction: Resubdivisions 1 to 28, the house block's 14 and 15 among them."),
+ ("20 Sep 1915", 1915, "war", "John Lawton enlists in the AIF, No. 21080, foreman machinist."),
+ ("11 May 1916", 1916, "war", "He embarks at Sydney on HMAT Argyllshire."),
+ ("1917–1918", 1917, "war", "45th Battery, 12th Army Field Artillery Brigade, on the Western Front."),
+ ("19 Jul 1919", 1919.5, "war", "Home on the Beltana; discharged in September."),
+ ("8 Nov 1919", 1919.8, "land", "Rodmarton Estate auction: Clara Street already laid out and named."),
+ ("18 May 1920", 1920.4, "family", "John marries Dorothy Mary Stainer, née Dunn, at Waverley, Sydney."),
+ ("27 Aug 1920", 1920.6, "family", "Phyllis Nicholas, aged 9, lands at Brisbane from the Themistocles."),
+ ("1921 and 1923", 1921, "family", "Peter and John Jr are born."),
+ ("1924", 1924, "house", "The Lawtons appear in Clara Street in the Post Office Directory: the house is built."),
+ ("1926", 1926, "house", "First electoral roll at “Clara st., Corinda”: John, sawmill hand, and Dorothy Mary."),
+ ("13 Feb 1937", 1937, "family", "Dorothy Mary Lawton dies."),
+ ("21 Jan 1938", 1938, "family", "John marries Phyllis Nicholas at St Colomb's, Clayfield."),
+ ("2 Jun 1941", 1941.4, "house", "John Jr's air crew application gives his address as “Pyawola”, Clara St, Corinda."),
+ ("8 Nov 1941", 1941.8, "war", "John Jr enlists in the RAAF."),
+ ("16 Jul 1943", 1943, "family", "John Lawton dies as the result of an accident."),
+ ("1 May 1944", 1944.3, "war", "Wellington HE343 is lost on a raid on Alessandria; John Jr is killed."),
+ ("2 Jul 1948", 1948, "title", "Title to “Phyllis Lawton, Widow”."),
+ ("1950", 1950, "house", "The council's Detail Plan 1511 labels the house “Piawola”."),
+ ("7 Aug 1961", 1961, "house", "Approval to convert the house into two flats."),
+ ("Jan 1974", 1974, "region", "Flood: the low end of Clara Street goes under; No. 37 stays dry."),
+ ("11 Jul 1986", 1986, "title", "Re-described as Lot 2 on RP 63238."),
+ ("24 Aug 1999", 1999, "house", "Photograph: still a low-set timber house."),
+ ("17 Jun 2002", 2002, "family", "Phyllis Lawton dies, aged 91."),
+ ("Sep 2002", 2002.7, "sale", "Sold by private treaty."),
+ ("25 Nov 2003", 2003, "title", "SP160849: the block is split; the house keeps Lot 2, 494 m²."),
+ ("2005–2006", 2005, "house", "The house is raised and extended underneath."),
+ ("2012 and 2024", 2012, "sale", "Sold again, to private owners."),
+]
+timeline_css = """
+.filters{max-width:1260px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters .lbl{color:var(--dim);margin-right:4px}
+.filters .btn i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
+.tl{max-width:980px;margin:10px auto 0;position:relative}
+.era{margin-top:34px}
+.era h2{font-size:26px;margin:0 0 12px;padding-left:126px}
+.era ol{list-style:none;margin:0;padding:0;position:relative}
+/* the film strip running down the page */
+.era ol::before{content:"";position:absolute;left:100px;top:0;bottom:0;width:18px;background:#0D0906;
+  box-shadow:inset 0 0 0 1px #2A1F14;
+  background-image:repeating-linear-gradient(transparent 0 7px,#3B2E21 7px 15px,transparent 15px 22px);background-size:6px 100%;background-repeat:repeat-y;background-position:6px 0}
+.ev{display:grid;grid-template-columns:90px 36px minmax(0,1fr);gap:0 0;align-items:start;padding:7px 0}
+.ev .d{font:italic 17px/1.3 var(--fell);color:var(--dim);text-align:right;padding-right:6px}
+.ev .dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin:4px 0 0 13px;position:relative;z-index:1;box-shadow:0 0 0 3px var(--stock)}
+.ev .t{font:18px/1.45 var(--fell);padding-left:12px}
+.ev .t .tag{margin-left:8px;vertical-align:2px}
+.ev.house .t{color:var(--amber-2)}
+.ev.house .dot{width:18px;height:18px;margin:2px 0 0 11px;box-shadow:0 0 0 3px var(--stock),0 0 18px rgba(242,201,127,.6)}
+.ev[hidden]{display:none}
+@media (max-width:600px){
+  .era h2{padding-left:0}
+  .era ol::before{left:6px}
+  .ev{grid-template-columns:30px minmax(0,1fr);grid-template-areas:"dot d" "dot t"}
+  .ev .dot{grid-area:dot;margin-left:8px}
+  .ev .d{grid-area:d;text-align:left;padding:0 0 0 8px;font-size:15.5px}
+  .ev .t{grid-area:t;padding-left:8px;font-size:17px}
+}
+"""
+timeline_js = """
+const bs=[...document.querySelectorAll('[data-f]')], evs=[...document.querySelectorAll('.ev')];
+bs.forEach(b=>b.addEventListener('click',()=>{
+  const f=b.dataset.f; bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  evs.forEach(e=>e.hidden = f!=='all' && !e.classList.contains(f));
+  document.querySelectorAll('.era').forEach(s=>s.hidden=![...s.querySelectorAll('.ev')].some(e=>!e.hidden));
+}));
+"""
+def build_timeline():
+    f = '<button class="btn" type="button" data-f="all" aria-pressed="true">All</button>' + "".join(
+        f'<button class="btn" type="button" data-f="{k}" aria-pressed="false" style="--c:{c}"><i aria-hidden="true"></i>{E(l)}</button>' for k, (l, c) in CATS.items())
+    body = f'<div class="filters" role="group" aria-label="Show"><span class="lbl">Show</span>{f}</div><div class="tl">'
+    for name, a, b in ERAS:
+        items = [e for e in EVENTS if a <= e[1] <= b + .99]
+        lis = "".join(f'<li class="ev {c}" style="--c:{CATS[c][1]}"><span class="d">{E(d)}</span><span class="dot" aria-hidden="true"></span>'
+                      f'<span class="t">{E(t)}<span class="tag" style="--c:{CATS[c][1]}">{CATS[c][0]}</span></span></li>' for d, _, c, t in items)
+        body += f'<section class="era" aria-label="{E(name)}"><h2>{E(name)}</h2><ol>{lis}</ol></section>'
+    body += "</div>"
+    write("timeline", page("timeline", "Timeline", head("Every dated event", "Timeline",
+          "The main events, from 1823 to today, down one strip of film. The lit frames are the house itself.",
+          'Another way to see it: <a href="/timeline/dial/">the projector dial</a>, one year at a time.'), body, timeline_css, timeline_js))
+
+# ---------------------------------------------------------------- TIMELINE: DIAL (alternative)
+DIAL = [
+ (1823, "1823", "John Oxley comes up the river; the country is Yuggera land, Oxley Creek is Benarrawa.", IMG+"maps/1823_oxley_plan_river.jpg", "Oxley's plan of the river, 1823–25. NLA."),
+ (1851, "1851", "Thomas Boyland takes the leases of Boyland's Pocket, 4,040 acres.", IMG+"docs/1851_gazette_boyland_leases.jpg", "NSW Government Gazette, 9 Dec 1851."),
+ (1862, "1862", "Arthur Morley Francis buys Portion 98 for £1 1s an acre.", "/test4/maps/portion98_1896.jpg", "Portion 98 on the map of about 1896. QSA."),
+ (1884, "1884", "South Brisbane Junction; renamed Corinda in 1888.", "/test2/corinda_station_c1885.jpg", "Corinda station, about 1885. SLQ."),
+ (1894, "1894", "“Clewley”, the house of Charles Clewley Martindale.", IMG+"photos/1894_clewley_martindale_house.jpg", "“Clewley”, 1894. SLQ."),
+ (1908, "about 1908", "John Lawton at Lahey's Mill, Canungra.", "/film/reel/1908_laheys_mill_workers.jpg", "Lahey's Mill workers. SLQ, neg. 86245."),
+ (1909, "1909", "The Martindale Estate auction: Resubdivisions 14 and 15 sold off the farm.", IMG+"docs/1909_martindale_estate_ad.jpg", "Telegraph, 15 Dec 1909."),
+ (1916, "1916", "John sails for the war on HMAT Argyllshire.", IMG+"photos/awm_h18784_argyllshire.jpg", "HMAT Argyllshire. AWM H18784."),
+ (1918, "1918", "The 45th Battery in action on the Western Front.", IMG+"photos/awm_e02798_45th_battery_1918.jpg", "45th Battery, 31 July 1918. AWM E02798."),
+ (1919, "1919", "Clara Street on the Rodmarton Estate plan.", IMG+"maps/1919_rodmarton_estate.jpg", "Rodmarton Estate, 1919. SLQ."),
+ (1920, "1920", "Phyllis Nicholas, aged 9, sails from London on the Themistocles.", IMG+"photos/ss_themistocles_bulimba.jpg", "The Themistocles at Bulimba. SLQ."),
+ (1924, "1924", "The Lawtons build Pyawola.", IMG+"docs/1926_roll_clara_st.jpg", "Electoral roll, 1926: “Clara st., Corinda”."),
+ (1936, "1936", "The earliest aerial photograph of the street.", IMG+"aerials/1936.jpg", "Aerial, 20 April 1936."),
+ (1944, "1944", "John Jr is lost over Alessandria, Italy.", IMG+"photos/1941_john_lawton_jr.jpg", "John Lawton Jr. NAA."),
+ (1948, "1948", "The title passes to Phyllis Lawton.", IMG+"aerials/1946.jpg", "Aerial, June 1946. Brisbane City Council."),
+ (1961, "1961", "The house becomes two flats.", IMG+"aerials/1961.jpg", "Aerial, 15 June 1961. QImagery, CC BY 4.0."),
+ (1974, "1974", "The flood stops short of No. 37.", IMG+"maps/1974_flood_map_corinda.jpg", "Flood map, Feb 1974. SLQ."),
+ (1999, "1999", "Still a low-set timber house.", "/images/house_1999_CoreLogic.jpg", "The house, 24 Aug 1999. Photo: CoreLogic."),
+ (2005, "2005", "The house is raised.", "", "No picture online yet."),
+]
+dial_css = """
+.dial{max-width:1100px;margin:30px auto 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 40px;align-items:center}
+.gate{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:3.2% / 4.2%;background:#000;box-shadow:0 0 0 1px #000,0 30px 80px rgba(0,0,0,.55)}
+.gate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.6) contrast(1.1) brightness(.9);opacity:0;transition:opacity .8s}
+.gate img.on{opacity:1}
+.gate::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(10,6,2,.6) 100%);pointer-events:none}
+.gate .empty{position:absolute;inset:0;display:grid;place-items:center;font:italic 20px var(--fell);color:var(--faint)}
+.counter{font:italic 400 clamp(64px,9vw,120px)/.9 var(--fell);color:var(--amber-2);font-variant-numeric:lining-nums}
+.said{font:22px/1.45 var(--fell);margin:14px 0 8px;min-height:3em}
+.cred{font:italic 15px/1.4 var(--fell);color:var(--dim);margin:0}
+.knob{max-width:1100px;margin:26px auto 0}
+.knob input{width:100%;accent-color:var(--amber)}
+.ticks{display:flex;justify-content:space-between;font:13px var(--sans);color:var(--faint);margin-top:4px}
+.ctl{display:flex;gap:8px;margin-top:16px}
+@media (max-width:800px){ .dial{grid-template-columns:1fr} }
+"""
+def build_dial():
+    data = [{"y": y, "l": l, "t": t, "src": s, "c": c} for y, l, t, s, c in DIAL]
+    body = f"""<div class="dial">
+  <div class="gate" id="g" aria-live="polite"></div>
+  <div><div class="counter" id="yr">1823</div><p class="said" id="said"></p><p class="cred" id="cred"></p>
+    <div class="ctl"><button class="btn" id="prev" type="button">Back</button><button class="btn" id="play" type="button" aria-pressed="false">Play</button><button class="btn" id="next" type="button">Forward</button></div></div>
+</div>
+<div class="knob"><label class="note" for="r">Turn the dial: 1823 to 2005</label><input type="range" id="r" min="0" max="{len(DIAL)-1}" value="0" step="1">
+  <div class="ticks" aria-hidden="true"><span>1823</span><span>1862</span><span>1909</span><span>1924</span><span>1948</span><span>2005</span></div></div>"""
+    js = "const D=" + json.dumps(data, ensure_ascii=False) + """;
+const g=document.getElementById('g'),r=document.getElementById('r'),yr=document.getElementById('yr'),said=document.getElementById('said'),cred=document.getElementById('cred'),pl=document.getElementById('play');
+const imgs=D.map(d=>{ if(!d.src){const e=document.createElement('div');e.className='empty';e.textContent='No picture online yet';e.hidden=true;g.appendChild(e);return e;}
+  const i=new Image();i.alt='';i.loading='lazy';i.src=d.src;g.appendChild(i);return i;});
+let cur=-1,timer=null,anim=null;
+function show(k){ k=Math.max(0,Math.min(D.length-1,k)); if(k===cur)return;
+  const from=cur<0?D[k].y:D[cur].y, to=D[k].y; cur=k; r.value=k;
+  imgs.forEach((im,j)=>{ if(im.tagName==='IMG') im.classList.toggle('on',j===k); else im.hidden=j!==k; });
+  said.textContent=D[k].t; cred.textContent=D[k].c;
+  cancelAnimationFrame(anim); const t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/600); yr.textContent=p<1?Math.round(from+(to-from)*p):D[k].l; if(p<1)anim=requestAnimationFrame(step);};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) yr.textContent=D[k].l; else anim=requestAnimationFrame(step);
+}
+r.addEventListener('input',()=>show(+r.value));
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>show(cur+1);
+pl.onclick=()=>{ if(timer){clearInterval(timer);timer=null;pl.textContent='Play';pl.setAttribute('aria-pressed','false');return;}
+  pl.textContent='Pause';pl.setAttribute('aria-pressed','true'); timer=setInterval(()=>show(cur>=D.length-1?0:cur+1),3500); };
+show(0);
+"""
+    write("timeline/dial", page("timeline/dial", "Timeline: the projector dial", head("Timeline, another version", "The projector dial",
+          "Turn the dial and the years roll past, one picture for each turning point in the story.",
+          'Back to <a href="/timeline/">the full timeline</a>.'), body, dial_css, js))
+
+# ---------------------------------------------------------------- LAND
+land_css = """
+.stair{max-width:1100px;margin:34px auto 0}
+.stair ol{list-style:none;margin:0;padding:0;font:400 clamp(24px,3.3vw,42px)/1.2 var(--fell)}
+.stair li{padding-left:calc(var(--i) * clamp(14px,2.6vw,40px))}
+.stair li:first-child{color:var(--amber-2)}
+.stair p{font:italic 18px/1.4 var(--fell);color:var(--dim);margin:12px 0 0}
+.layers ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 26px}
+.layers li{min-width:0}
+.layers svg{width:100%;max-width:180px;aspect-ratio:1;display:block;margin-bottom:12px}
+.layers .yr{display:block;font:italic 16px var(--fell);color:var(--dim)}
+.layers h3{margin:2px 0 6px}
+.layers p{margin:0;font-size:16px;color:var(--dim)}
+.layers .arp{display:block;margin-top:6px;font-size:15px;color:var(--title)}
+.layers li.here h3{color:var(--amber-2)}
+.titles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.titles div{background:var(--panel);border-radius:6px;padding:12px 14px;box-shadow:inset 0 0 0 1px #33271B}
+.titles .y{display:block;font:italic 18px var(--fell);color:var(--amber-2)}
+.titles b{display:block;font:400 17px/1.3 var(--fell);margin:4px 0}
+.titles span{font-size:14.5px;color:var(--dim)}
+.titles .gap{background:none;box-shadow:inset 0 0 0 1px var(--rule);border:0;outline:1px dashed var(--rule);outline-offset:-5px}
+@media (max-width:980px){ .layers ol{grid-template-columns:repeat(2,minmax(0,1fr))} .titles{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:480px){ .layers ol{grid-template-columns:1fr} .titles{grid-template-columns:1fr} }
+"""
+def sq(inner, dashed=False):
+    da = ' stroke-dasharray="4 4"' if dashed else ""
+    return (f'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" fill="#0D0906" stroke="var(--rule)" stroke-width="1.2"{da}/>{inner}</svg>')
+A = 'fill="var(--amber)" fill-opacity=".2" stroke="var(--amber-2)" stroke-width="1.4"'
+T = 'font-family="IM Fell English,Georgia,serif" font-size="11" fill="var(--dim)" text-anchor="middle"'
+LAYERS = [
+ ("before 1823", "Yuggera country", "Yerongpan clan land; Oxley Creek was Benarrawa.", "No surveyed boundary",
+  sq('<path d="M62 2 C 70 22, 52 36, 66 52 S 58 82, 74 98" fill="none" stroke="#7E9BB0" stroke-width="2"/>', True), ""),
+ ("1851", "Boyland's Pocket", "Grazing leases taken by Thomas Boyland on 11 September 1851.", "4,040 acres",
+  sq(f'<path d="M70 1 C 76 24, 62 40, 74 58 S 66 84, 80 99" fill="none" stroke="#7E9BB0" stroke-width="1.6"/><rect x="47" y="40" width="9" height="9" {A}/>'), ""),
+ ("1862", "Portion 98, Parish of Oxley", "Bought by Arthur Morley Francis at £1 1s an acre.", "33 acres · 33.0.0",
+  sq(f'<rect x="20" y="30" width="11.7" height="11.7" {A}/>'), ""),
+ ("by 1904", "Subdivision A", "Held by C. C. Martindale. Its area is not yet known.", "Area not yet found",
+  sq(f'<text x="50" y="54" {T} font-style="italic">area unknown</text>', True), ""),
+ ("18 Dec 1909", "Resubdivisions 14 and 15", "Quarter-acre blocks in the Martindale Estate auction.", "About 36 perches each · 0.0.36",
+  sq(f'<line x1="50" y1="1" x2="50" y2="99" stroke="var(--rule)"/><text x="25" y="14" {T}>14</text><text x="75" y="14" {T}>15</text><rect x="14.6" y="22" width="70.7" height="70.7" {A}/>'), ""),
+ ("about 1924", "The house block", "Half of each resubdivision, squared into one 99-foot block on Plan 63238.", "36 perches, about 910 m²",
+  sq(f'<rect x="1" y="1" width="98" height="98" fill="var(--amber)" fill-opacity=".12" stroke="var(--amber-2)" stroke-width="1.8"/><rect x="1" y="1" width="98" height="53.2" fill="none" stroke="var(--amber-2)" stroke-dasharray="4 3"/><text x="50" y="31" {T} fill="var(--amber-2)">house</text>'), "here"),
+ ("25 Nov 2003", "Lot 2 on SP160849", "The block split in two; the house kept the north half.", "494 m²",
+  sq(f'<rect x="1" y="1" width="98" height="53.2" {A}/><text x="50" y="31" {T} fill="var(--amber-2)">Lot 2</text><text x="50" y="80" {T}>Lot 1</text>'), ""),
+]
+def build_land():
+    stair = [("Subdivision 2 of Resubdivision 14", 0), ("and Subdivision 1 of Resubdivision 15", 0), ("of Subdivision A", 1), ("of Portion 98,", 2), ("Parish of Oxley,", 3), ("County of Stanley.", 4)]
+    body = ('<section class="stair" aria-label="The legal description"><ol>' +
+            "".join(f'<li style="--i:{i}">{E(t).replace(" 1", "&nbsp;1").replace(" 2", "&nbsp;2")}</li>' for t, i in stair) +
+            '</ol><p>The land under the house, as the title described it in 1948. Each phrase is an older, larger piece of land.</p></section>')
+    lis = "".join(f'<li class="{c}">{svg}<span class="yr">{E(y)}</span><h3>{E(t)}</h3><p>{E(p)}</p><span class="arp">{E(a)}</span></li>' for y, t, p, a, svg, c in LAYERS)
+    body += (f'<section class="block layers" aria-labelledby="lh"><h2 id="lh">From country to house block</h2>'
+             f'<p class="lede">Each square is one layer of the land; the lit square inside it is the next layer, drawn to the same scale. Areas are to scale, shapes and positions simplified.</p><ol>{lis}</ol></section>')
+    body += ('<section class="block" aria-labelledby="th"><h2 id="th">The titles</h2><p class="lede">The paper trail of the land. The dashed frame is the title that would name the first Lawton owner: it has not been seen yet.</p><div class="titles">'
+             '<div><span class="y">1862</span><b>Deed of Grant 3820</b><span>Portion 98 to Arthur Morley Francis</span></div>'
+             '<div class="gap"><span class="y">c.1924</span><b>Vol 1528 Fol 79</b><span>The title before Phyllis. Not yet seen.</span></div>'
+             '<div><span class="y">1948</span><b>Vol 2419 Fol 84</b><span>Certificate of Title 475344, “Phyllis Lawton, Widow”</span></div>'
+             '<div><span class="y">1986</span><b>Lot 2 on RP 63238</b><span>Re-described, same shape</span></div>'
+             '<div><span class="y">2003</span><b>Lot 2 on SP160849</b><span>The block split in two</span></div></div></section>')
+    body += ('<section class="block" aria-labelledby="mh"><h2 id="mh">On the ground</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">'
+             + frame("/test4/maps/corinda_portions_1896.jpg", "The Corinda portions on the c.1896 map", "<b>The Corinda portions,</b> Moreton 20-chain map, about 1896. Queensland State Archives.", "doc")
+             + frame(IMG+"maps/1919_rodmarton_clara_street_detail.jpg", "Clara Street on the 1919 Rodmarton Estate plan", "<b>Clara Street, 1919,</b> on the Rodmarton Estate plan. State Library of Queensland.", "doc")
+             + offline("BCC Detail Plan 1511, 1950", "Council plan that names the house “Piawola”. Rights to be checked.") + '</div></section>')
+    write("land", page("land", "Land", head("How a farm became a house block", "Land",
+          "One description, six layers of land: from Yuggera country to the 494 square metres the house stands on today.",
+          'Another version: <a href="/test6/">draft 6, the land</a>, on a survey sheet.'), body, land_css))
+
+# ---------------------------------------------------------------- MAPS
+MAPS = [
+ (IMG+"maps/1823_oxley_plan_river.jpg", "1823–25", "Plan of the River Brisbane", "John Oxley. National Library of Australia."),
+ (IMG+"maps/1884_riverton_estate_corinda.jpg", "1884", "Riverton estate, Corinda", "Auction plan. State Library of Queensland."),
+ (IMG+"maps/1896_moreton_20_chain_full.jpg", "about 1896", "Moreton 20-chain map, sheet 4B", "The parish with its owners and the 1893 flood. Queensland State Archives."),
+ ("/test4/maps/portion98_1896.jpg", "about 1896", "Portion 98, “A. M. Francis 33.0.0”", "Detail of the same map. Queensland State Archives."),
+ (IMG+"maps/1902_local_divisions.jpg", "1902", "Queensland local divisions", "Sherwood is one of them. State Library of Queensland."),
+ (IMG+"maps/1919_rodmarton_estate.jpg", "1919", "Rodmarton Estate", "Auction plan, 8 November 1919: Clara Street laid out. State Library of Queensland."),
+ (IMG+"maps/1920_donaldson_estate.jpg", "1920", "Donaldson Estate", "Auction plan, 10 July 1920. State Library of Queensland."),
+ (IMG+"maps/1923_open_view_estate.jpg", "1923", "Open View Estate", "Auction plan, 5 May 1923. State Library of Queensland."),
+ (IMG+"maps/1974_flood_map_corinda.jpg", "1974", "The 1974 flood at Corinda", "Survey Office flood map, February 1974. State Library of Queensland."),
+]
+maps_css = """
+.table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px}
+.plate .frame .g{aspect-ratio:4/3}
+.plate .frame img{height:100%;object-fit:cover;filter:sepia(.25) contrast(1.03)}
+.plate .y{display:block;font:italic 17px var(--fell);color:var(--amber-2);margin-top:10px}
+.plate h3{margin:2px 0 2px}
+.plate p{margin:0;font-size:15.5px;color:var(--dim)}
+@media (max-width:900px){ .table{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:520px){ .table{grid-template-columns:1fr} }
+"""
+def build_maps():
+    plates = ""
+    for src, y, t, c in MAPS:
+        w, h = size(src)
+        plates += (f'<article class="plate"><figure class="frame"><button class="zoom" type="button" data-src="{src}" data-cap="{E("<b>"+t+",</b> "+y+". "+c)}" aria-label="Open the map: {E(t)}">'
+                   f'<span class="g"><img src="{src}" alt="{E(t)}, {E(y)}" width="{w}" height="{h}" loading="lazy"></span></button></figure>'
+                   f'<span class="y">{E(y)}</span><h3>{E(t)}</h3><p>{E(c)}</p></article>')
+    plates += ('<article class="plate">' + offline("Map 2, Fones 1993", "Aboriginal camping grounds and bora rings. Still in copyright.").replace("<figcaption><b>Map 2, Fones 1993</b></figcaption>", "") +
+               '<span class="y">1993</span><h3>Aboriginal camping grounds and bora rings</h3><p>Ralph Fones, Map 2. Still in copyright.</p></article>')
+    plates += ('<article class="plate">' + offline("Steele 1984", "Clan map of the Brisbane area. Still in copyright.").replace("<figcaption><b>Steele 1984</b></figcaption>", "") +
+               '<span class="y">1984</span><h3>The clans of the Brisbane area</h3><p>J. G. Steele. Still in copyright.</p></article>')
+    body = f'<section class="block"><p class="lede">Open any map to look closer: scroll or pinch to zoom, drag to move.</p><div class="table">{plates}</div></section>'
+    write("maps", page("maps", "Maps", head("The light table", "Maps",
+          "Two hundred years of maps of the same ground, from Oxley's river plan to the 1974 flood line."), body, maps_css))
+
+# ---------------------------------------------------------------- AERIALS
+AERIALS = [
+ ("1936", "20 April 1936", "The earliest aerial photograph.", "Aerial survey, 1936."),
+ ("1944", "May 1944", "RAAF survey, the year John Jr was lost.", QI + "; RAAF 1944."),
+ ("1946", "June 1946", "Brisbane City Council series.", "Brisbane City Council."),
+ ("1961", "15 June 1961", "The month Phyllis applied to make two flats.", QI + "."),
+ ("1974", "January 1974", "The flood, from the RAAF's survey flights.", QI + "; RAAF."),
+ ("1975", "22 July 1975", "Rail electrification survey.", QI + "."),
+ ("1984", "2 June 1984", "An oblique view of Corinda.", QI + "."),
+ ("1985", "15 July 1985", "Corinda rail survey.", QI + "."),
+ ("1994", "1994", "The first colour survey here, five years before the 1999 photograph.", QI + "."),
+]
+aer_css = """
+.proj{max-width:1100px;margin:30px auto 0}
+.gate{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:3.2% / 4.2%;background:#000;box-shadow:0 0 0 1px #000,0 30px 80px rgba(0,0,0,.55)}
+.gate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.35) contrast(1.06);opacity:0;transition:opacity 1s}
+.gate img.on{opacity:1}
+.gate .yr{position:absolute;left:18px;top:12px;z-index:2;font:italic 400 clamp(40px,6vw,70px)/1 var(--fell);color:var(--title);text-shadow:0 2px 8px rgba(0,0,0,.9)}
+.gate::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(10,6,2,.55) 100%);pointer-events:none}
+.under{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:baseline;margin-top:10px}
+.under p{margin:0;font:italic 17px/1.4 var(--fell);color:var(--dim);flex:1 1 300px}
+.under p b{font-style:normal;font-weight:400;color:var(--title)}
+.years{margin-top:18px}
+.years ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.years button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-radius:7% / 12%;overflow:hidden;box-shadow:inset 0 0 0 1px #33271B;background:#1B140D}
+.years button img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:sepia(.5) brightness(.75)}
+.years button span{display:block;text-align:center;font:italic 16px/1.6 var(--fell);color:var(--dim)}
+.years button[aria-current="true"]{box-shadow:0 0 0 2px var(--amber)}
+.years button[aria-current="true"] img{filter:sepia(.3)}
+.years button[aria-current="true"] span{color:var(--amber-2)}
+.years button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+@media (max-width:760px){ .years ol{grid-template-columns:repeat(5,minmax(0,1fr))} }
+"""
+def build_aerials():
+    imgs = "".join(f'<img src="{IMG}aerials/{k}.jpg" alt="Aerial photograph, {E(d)}"{ON if i == 0 else LAZY}>' for i, (k, d, *_ ) in enumerate(AERIALS))
+    yrs = "".join(f'<li><button type="button" data-i="{i}" aria-current="{str(i == 0).lower()}"><img src="{IMG}aerials/{k}.jpg" alt="" loading="lazy"><span>{k}</span></button></li>' for i, (k, *_ ) in enumerate(AERIALS))
+    data = [{"y": k, "d": d, "t": t, "c": c} for k, d, t, c in AERIALS]
+    body = f"""<section class="proj" aria-label="Aerials projector">
+  <div class="gate"><span class="yr" id="yr">1936</span>{imgs}</div>
+  <div class="under"><p id="cap"></p><div style="display:flex;gap:8px"><button class="btn" id="play" type="button" aria-pressed="false">Play</button><button class="btn" id="big" type="button">Enlarge</button></div></div>
+  <nav class="years strip" aria-label="Years"><ol>{yrs}</ol></nav>
+  <p class="note" style="margin-top:14px">The photographs are not aligned to each other: each one is shown as it was taken. Later aerials (2019–2023) are commercial imagery and are kept offline.</p>
+</section>"""
+    js = "const A=" + json.dumps(data, ensure_ascii=False) + """;
+const ims=[...document.querySelectorAll('.gate img')], bs=[...document.querySelectorAll('.years button')], cap=document.getElementById('cap'), yr=document.getElementById('yr'), pl=document.getElementById('play');
+let i=0,t=null;
+function show(k){ i=(k+A.length)%A.length; ims.forEach((m,j)=>m.classList.toggle('on',j===i)); bs.forEach((b,j)=>b.setAttribute('aria-current',String(j===i)));
+  yr.textContent=A[i].y; cap.innerHTML='<b>'+A[i].d+'.</b> '+A[i].t+' '+A[i].c; }
+bs.forEach(b=>b.onclick=()=>show(+b.dataset.i));
+document.addEventListener('keydown',e=>{ if(e.target.closest('input,textarea')||!document.querySelector('.lb[hidden]'))return; if(e.key==='ArrowRight')show(i+1); if(e.key==='ArrowLeft')show(i-1); });
+pl.onclick=()=>{ if(t){clearInterval(t);t=null;pl.textContent='Play';pl.setAttribute('aria-pressed','false');return;} pl.textContent='Pause';pl.setAttribute('aria-pressed','true'); t=setInterval(()=>show(i+1),2600); };
+document.getElementById('big').onclick=()=>{ const b=document.createElement('button'); b.className='zoom'; b.dataset.src=ims[i].src; b.dataset.cap=cap.innerHTML; b.hidden=true; document.body.appendChild(b); b.click(); b.remove(); };
+show(0);
+"""
+    write("aerials", page("aerials", "Aerials", head("The street from above", "Aerials through time",
+          "Nine flights over Corinda, from 1936 to 1994. Pick a year, or press play and watch the suburb fill in."), body, aer_css, js))
+
+# ---------------------------------------------------------------- OWNERS
+OWNERS = [
+ ("1851–1861", "Thomas Boyland", "Lessee of Boyland's Pocket", "Grazing leases bought at auction, Brisbane, 11 Sep 1851", ""),
+ ("1862–about 1900", "Arthur Morley Francis", "Portion 98, 33 acres", "Crown land auction, lot 28, £1 1s an acre. Deed of Grant 3820", ""),
+ ("by 1904–1909", "C. C. Martindale", "Subdivision A of Portion 98", "How and when he got it is not yet known", ""),
+ ("1909–about 1924", "Not yet known", "Resubdivisions 14 and 15", "Bought at the Martindale Estate auction or privately in 1910", "gap"),
+ ("about 1924–1943", "John Lawton", "The house block, 36 perches", "Probably bought by him; the title, Vol 1528 Fol 79, is not yet seen", "lit"),
+ ("1943–1948", "Estate of John Lawton", "On his death", "Probate 1943: realty £816", ""),
+ ("1948–2002", "Phyllis Lawton", "“Phyllis Lawton, Widow”", "Memorandum of Request A796630, 2 July 1948", "lit"),
+ ("2002–today", "Private owners", "Lot 2 on SP160849 from 2003", "Sold four times since 2002. Not named here", "priv"),
+]
+owners_css = """
+.chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.chain li{min-width:0}
+.chain .f{height:100%;display:flex;flex-direction:column;gap:6px;padding:16px 16px 14px;border-radius:7% / 9%;background:linear-gradient(160deg,#2A1F15,#1B140D);box-shadow:inset 0 0 0 1px #33271B;position:relative}
+.chain .no{position:absolute;top:8px;right:12px;font:italic 13px var(--fell);color:var(--faint)}
+.chain .y{font:italic 19px/1.2 var(--fell);color:var(--dim)}
+.chain h3{font-size:24px;margin:2px 0}
+.chain .w{font:16px/1.35 var(--fell);color:var(--title)}
+.chain .h{margin-top:auto;padding-top:6px;font-size:14.5px;color:var(--dim)}
+.chain .lit .f{background:radial-gradient(ellipse at 50% 40%,#F2C97F,#C98E3E 75%,#A06C28);box-shadow:0 0 26px rgba(217,160,78,.3)}
+.chain .lit .f *{color:#1C130B}
+.chain .gap .f{background:repeating-linear-gradient(135deg,#120D08 0 10px,#16100A 10px 20px)}
+.chain .gap h3{color:var(--faint);font-style:italic}
+.chain .priv .f{background:#120D08}
+@media (max-width:900px){ .chain{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:480px){ .chain{grid-template-columns:1fr} }
+"""
+def build_owners():
+    lis = "".join(f'<li class="{c}"><div class="f"><span class="no">{i+1}</span><span class="y">{E(y)}</span><h3>{E(n)}</h3><span class="w">{E(w)}</span><span class="h">{E(h)}</span></div></li>'
+                  for i, (y, n, w, h, c) in enumerate(OWNERS))
+    body = (f'<section class="block"><div class="strip"><ol class="chain">{lis}</ol></div>'
+            '<p class="note" style="margin-top:16px">Lit frames: the Lawton years. Striped frame: a gap in the record. Owners after 2002 are living private people and are left out on purpose.</p></section>')
+    body += ('<section class="block" aria-labelledby="dh"><h2 id="dh">Papers of the chain</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px">'
+             + frame(IMG+"docs/1862_courier_land_sale_lot28.jpg", "1862 newspaper report of the Crown land sale", "<b>1862,</b> the Courier: lot 28 to Arthur M. Francis.", "doc")
+             + frame(IMG+"docs/1904_valuation_appeal_martindale.jpg", "1904 newspaper report of the Sherwood Shire valuation appeals", "<b>1904,</b> Telegraph: C. C. Martindale's appeal, “portion 98, subdivision A”.", "doc")
+             + frame(IMG+"docs/1909_land_sale_at_corinda.jpg", "1909 newspaper report: Land sale at Corinda", "<b>1909,</b> Brisbane Courier: “Land Sale at Corinda”, eleven allotments sold.", "doc")
+             + offline("Certificate of Title, 1948", "Title search: also shows current owners.") + '</div></section>')
+    write("owners", page("owners", "Owners", head("The chain of title", "Owners",
+          "Who held this ground, from the first lease in 1851 to Phyllis Lawton's death in 2002. One frame is still missing."), body, owners_css))
+
+# ---------------------------------------------------------------- PEOPLE
+people_css = """
+.tree{overflow-x:auto;padding-bottom:6px}
+.tree ul{list-style:none;margin:0;padding:0}
+.tree .gen{display:flex;justify-content:center;gap:14px;flex-wrap:nowrap;min-width:max-content;position:relative;padding-top:22px}
+.tree .gen::before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:1px solid var(--rule)}
+.tree .gen.first{padding-top:0}.tree .gen.first::before{display:none}
+.p{display:inline-block;background:var(--panel);border-radius:6px;padding:8px 12px;box-shadow:inset 0 0 0 1px #33271B;text-align:center;min-width:120px}
+.p b{display:block;font:400 17px/1.25 var(--fell)}
+.p span{font-size:13.5px;color:var(--dim)}
+.p.key{background:radial-gradient(ellipse at 50% 40%,#F2C97F,#C98E3E 75%,#A06C28)}
+.p.key b,.p.key span{color:#1C130B}
+.couple{display:flex;align-items:center;gap:6px}
+.couple i{font:italic 18px var(--fell);color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.who{min-width:0}
+.who .frame .g{aspect-ratio:3/4}
+.who .frame img{height:100%;object-fit:cover;object-position:50% 25%}
+.who h3{margin:10px 0 2px}
+.who .d{font:italic 16px var(--fell);color:var(--dim)}
+.who p{margin:6px 0 0;font-size:15.5px;color:var(--dim)}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 26px;list-style:none;margin:0;padding:0}
+.names li{border-top:1px solid var(--line);padding-top:10px}
+.names b{font:400 19px var(--fell)}
+.names span{display:block;font-size:15px;color:var(--dim)}
+@media (max-width:900px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:420px){ .cards{grid-template-columns:1fr} }
+"""
+def P(name, d, key=False): return f'<span class="p{" key" if key else ""}"><b>{E(name)}</b><span>{E(d)}</span></span>'
+def build_people():
+    tree = ('<div class="tree" role="img" aria-label="Family tree of the Lawtons of Pyawola">'
+            f'<ul class="gen first"><li><span class="couple">{P("James Thomas Lawton","1856–1931")}<i>m.</i>{P("Ruth Herbert Hall","1856–1954")}</span></li></ul>'
+            f'<ul class="gen"><li>{P("David","1884–1972")}</li><li><span class="couple">{P("Dorothy Mary Dunn","c.1888–1937")}<i>m.</i>{P("John Lawton","1885–1943", True)}<i>m.</i>{P("Phyllis Nicholas","1911–2002", True)}</span></li>'
+            f'<li>{P("William Poole","1886–1929")}</li><li>{P("Ruth Hall","1888–1956")}</li><li>{P("Jennie Leigh","1897–1984")}</li><li>{P("Thomas","1899–1978")}</li></ul>'
+            f'<ul class="gen"><li>{P("Peter","1921–2018")}</li><li>{P("John Jr","1923–1944")}</li></ul></div>'
+            '<p class="note" style="margin-top:10px">John’s sister Christian died a week old in 1893. Living descendants are not shown.</p>')
+    cards = [
+     (IMG+"photos/1908_j_lawton_detail.jpg", "John Lawton", "1885–1943", "Foreman machinist and gunner; built the house.", "Detail of the 1908 Lahey's Mill photograph. SLQ."),
+     (IMG+"photos/1931_james_thomas_lawton.jpg", "James Thomas Lawton", "1856–1931", "His father: Laheys' sawmill manager at Canungra.", "Brisbane Courier, 16 Feb 1931."),
+     (IMG+"photos/1937_ruth_lawton_jervis_bay.jpg", "Ruth Herbert Lawton", "1856–1954", "His mother; sailed alone to England at 81.", "Telegraph, 19 Jul 1937."),
+     (IMG+"photos/1918_thomas_lawton.jpg", "Thomas Lawton", "1899–1978", "His youngest brother: gunner, Rhodes Scholar, Wallaby.", "Queenslander Pictorial, 15 Jun 1918. SLQ."),
+     (IMG+"photos/1941_john_lawton_jr.jpg", "John Lawton Jr", "1923–1944", "His younger son; RAAF pilot, lost over Italy.", "National Archives of Australia."),
+    ]
+    c = "".join(f'<article class="who">{frame(s, n, "<b>"+E(n)+".</b> "+E(cr))}<h3>{E(n)}</h3><span class="d">{E(d)}</span><p>{E(t)}</p></article>' for s, n, d, t, cr in cards)
+    c += ('<article class="who"><figure class="frame offline"><span class="g"><span>No photograph found yet</span></span></figure><h3>Dorothy Mary Lawton</h3><span class="d">about 1888–1937</span><p>Schoolmistress from Bristol; came out in 1920 to marry John.</p></article>'
+          '<article class="who"><figure class="frame offline"><span class="g"><span>No photograph found yet</span></span></figure><h3>Phyllis Lawton</h3><span class="d">1911–2002</span><p>Came from Wales aged nine; owned the house for 54 years.</p></article>'
+          '<article class="who"><figure class="frame offline"><span class="g"><span>No photograph found yet</span></span></figure><h3>Peter Lawton</h3><span class="d">1921–2018</span><p>His elder son; RAAF navigator, then a schoolteacher.</p></article>')
+    groups = [
+     ("Traditional owners", [("Malrobin", "died 1852. Yerongpan leader, as named by the clan's descendants"), ("Billin Billin", "about 1820–1901. Also Bulim Bulim or Kwae Kwae; leader after 1852")]),
+     ("The land before the house", [("Thomas Boyland", "Lessee of Boyland's Pocket from 1851"), ("Arthur Morley Francis", "died 1902. First buyer of Portion 98, 1862"), ("Angela Francis", "His wife; the family cemetery at Francis Lookout"), ("Charles Clewley Martindale", "Owner of Subdivision A by 1904; the Martindale Estate"), ("Robert Samuel Hodge MLA", "1866–1924. Lived opposite, on Clara Street")]),
+     ("Wellington HE343, 1 May 1944", [("Ronald Frederick Bickford", "Navigator, killed"), ("Norman Edward Fay", "Wireless operator, killed"), ("John Rickerby Johnston", "Rear gunner, killed"), ("John Joseph “Joe” Rey", "Bomb aimer, RCAF: the only survivor, taken prisoner")]),
+    ]
+    g = "".join(f'<section class="block" aria-label="{E(t)}"><h2>{E(t)}</h2><ul class="names">' + "".join(f'<li><b>{E(n)}</b><span>{E(d)}</span></li>' for n, d in items) + '</ul></section>' for t, items in groups)
+    body = (f'<section class="block" aria-labelledby="fh"><h2 id="fh">The Lawtons</h2><p class="lede">The family that built Pyawola and lived in it for 78 years. The lit names lived in the house.</p>{tree}</section>'
+            f'<section class="block" aria-labelledby="ch"><h2 id="ch">Faces</h2><div class="cards">{c}</div></section>{g}')
+    write("people", page("people", "People", head("The people of the house", "People",
+          "The Lawton family, the owners of the land before them, and the crew who flew with John Jr.",
+          'Another version: <a href="/test7/">draft 7, the people</a>, through the electoral rolls.'), body, people_css))
+
+# ---------------------------------------------------------------- JOURNEYS
+# Coordinates are [longitude, latitude]. Sea routes go through the usual ports of the time; where the
+# exact route is not recorded the leg is dashed and says so.
+LONDON = [-0.1, 51.5]; PLYM = [-4.1, 50.3]; BRIS = [153.03, -27.47]; SYD = [151.21, -33.87]
+VIA_CAPE_OUT = [[-5.5, 49.5], [-17, 28], [-24, 15], [-15, 0], [18.4, -34.4], [60, -38], [100, -38], [116, -36], [130, -38.5], [146.5, -39.5]]
+VIA_SUEZ_OUT = [[-5.6, 36], [14, 36.2], [32.3, 31.3], [32.5, 29.9], [38.5, 20], [43.3, 12.6], [52, 12.5], [79.8, 6.9], [95, -10], [115.7, -32], [129, -36], [146.5, -39.5]]
+def rev(a): return list(reversed(a))
+JOURNEYS = [
+ {"id": "lawtons", "y": "1863–64", "who": "The Lawton family", "ship": "Light of the Age", "c": "#D08A6E",
+  "t": "James Thomas Lawton, about 7, comes from Staffordshire with his parents, brother and sister. His father dies at sea and is buried on the voyage; the family lands at Brisbane in January 1864.",
+  "legs": [{"p": [[-2.0, 52.9], LONDON], "k": "land"}, {"p": [LONDON] + VIA_CAPE_OUT + [SYD, BRIS], "k": "sea", "n": "Sailing route of the time, via the Cape of Good Hope"}],
+  "stops": [[[-2.0, 52.9], "Staffordshire"], [BRIS, "Brisbane, Jan 1864"]]},
+ {"id": "francis", "y": "1862", "who": "Arthur and Angela Francis", "ship": "", "c": "#C9A86A",
+  "t": "The first buyers of Portion 98 come out from England in 1862 and camp in a tent at Corinda. After Arthur's death in 1902 the family goes home to West Hoathly, Sussex.",
+  "legs": [{"p": [[-0.05, 51.06], LONDON] + VIA_CAPE_OUT + [SYD, BRIS], "k": "sea", "n": "Route not recorded: the usual way, via the Cape"}],
+  "stops": [[[-0.05, 51.06], "West Hoathly, Sussex"], [[152.97, -27.53], "Corinda, 1862"]]},
+ {"id": "john1916", "y": "1916–19", "who": "John Lawton", "ship": "HMAT Argyllshire; home on the Beltana", "c": "#8E9DB0",
+  "t": "Gunner No. 21080 embarks at Sydney on 11 May 1916 and joins the 45th Battery, 12th Army Field Artillery Brigade, on the Western Front. The brigade fought at Messines in 1917, in Flanders and on the Somme in 1918. He is home on the Beltana in July 1919.",
+  "legs": [{"p": [BRIS, SYD], "k": "land"}, {"p": [SYD] + rev(VIA_SUEZ_OUT) + [PLYM], "k": "sea", "n": "Usual troopship route via Colombo and Suez; the exact route is not recorded"},
+           {"p": [PLYM, [1.85, 50.95], [2.88, 50.77], [2.53, 50.72], [2.67, 49.88]], "k": "land"},
+           {"p": [PLYM] + VIA_SUEZ_OUT + [SYD, BRIS], "k": "unknown", "n": "Return on the Beltana, 1919: route not recorded"}],
+  "stops": [[SYD, "Sydney, 11 May 1916"], [[2.88, 50.77], "Messines, 1917"], [[2.53, 50.72], "Hazebrouck, 1918"], [[2.67, 49.88], "The Somme, Aug 1918"], [BRIS, "Home, July 1919"]]},
+ {"id": "dorothy", "y": "1920", "who": "Dorothy Mary Stainer", "ship": "Euripides", "c": "#E0A9B0",
+  "t": "Widowed in the war, the Bristol schoolmistress sails from London on 31 March 1920. Seven weeks later she marries John Lawton at Waverley, Sydney.",
+  "legs": [{"p": [[-2.59, 51.45], LONDON], "k": "land"}, {"p": [LONDON] + VIA_CAPE_OUT + [SYD], "k": "sea", "n": "Aberdeen Line, via the Cape"}, {"p": [SYD, [153.07, -28.0]], "k": "land"}],
+  "stops": [[[-2.59, 51.45], "Bristol"], [LONDON, "London, 31 Mar 1920"], [SYD, "Waverley, 18 May 1920"], [[153.07, -28.0], "Canungra"]]},
+ {"id": "phyllis", "y": "1920", "who": "Phyllis Nicholas", "ship": "Themistocles", "c": "#F2C97F",
+  "t": "Orphaned at eight, Phyllis, 9, and her brother Oliver, 10, sail alone, third class, from London on 2 July 1920. Their aunt in Oxley has paid £10 for their passages. They land at Brisbane on 27 August.",
+  "legs": [{"p": [[-3.34, 51.68], LONDON], "k": "land"}, {"p": [LONDON] + VIA_CAPE_OUT + [SYD, BRIS], "k": "sea", "n": "Aberdeen Line, via the Cape"}],
+  "stops": [[[-3.34, 51.68], "Mountain Ash, Wales"], [LONDON, "London, 2 Jul 1920"], [BRIS, "Brisbane, 27 Aug 1920"]]},
+ {"id": "ruth1937", "y": "1937", "who": "Ruth Herbert Lawton", "ship": "Orama out, Jervis Bay home", "c": "#B7A3C9",
+  "t": "At 81, widowed, John's mother travels alone to England for the Coronation and back. She is home in Brisbane on 19 July 1937.",
+  "legs": [{"p": [BRIS, SYD] + rev(VIA_SUEZ_OUT) + [PLYM, LONDON], "k": "sea", "n": "Out on the Orama, via Suez"}, {"p": [LONDON, PLYM] + VIA_SUEZ_OUT + [SYD, BRIS], "k": "unknown", "n": "Home on the Jervis Bay; route not recorded"}],
+  "stops": [[BRIS, "Brisbane, March 1937"], [LONDON, "London, the Coronation"], [SYD, "Sydney, 15 Jul 1937"]]},
+ {"id": "johnjr", "y": "1941–44", "who": "John Lawton Jr", "ship": "", "c": "#D9A04E",
+  "t": "He enlists in Brisbane in November 1941, learns to fly at Narromine and Bundaberg, goes to Britain in 1943 and joins No. 70 Squadron in Italy in February 1944. On 1 May 1944 his Wellington leaves Tortorella for Alessandria and does not come back.",
+  "legs": [{"p": [BRIS, [148.24, -32.23], [152.35, -24.87]], "k": "land"}, {"p": [[152.35, -24.87], [-1.5, 52.5]], "k": "unknown", "n": "To Britain, 1943: route not recorded"},
+           {"p": [[-1.5, 52.5], [15.6, 41.55]], "k": "unknown", "n": "To Italy, February 1944"}, {"p": [[15.6, 41.55], [8.6, 44.9]], "k": "air", "n": "The last flight, 1 May 1944"}],
+  "stops": [[BRIS, "Brisbane, Nov 1941"], [[148.24, -32.23], "Narromine"], [[152.35, -24.87], "Bundaberg"], [[-1.5, 52.5], "Britain, 1943"], [[15.6, 41.55], "Tortorella, Foggia"], [[8.6, 44.9], "Alessandria, 1 May 1944"]]},
+]
+jr_css = """
+.jr{max-width:1260px;margin:30px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:22px;align-items:start}
+.map{position:relative;background:#0E0A06;border-radius:3.2% / 5%;overflow:hidden;box-shadow:0 0 0 1px #000,0 30px 80px rgba(0,0,0,.55)}
+.map svg{display:block;width:100%;height:auto}
+.map .land{fill:#3A2C1D;stroke:#4E3B27;stroke-width:.5}
+.map .grat{fill:none;stroke:#2A1F14;stroke-width:.5}
+.map .sphere{fill:#120D08}
+.map .route{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.28;transition:opacity .4s}
+.map .route.unknown{stroke-dasharray:3 4}
+.map .route.air{stroke-dasharray:1 3;stroke-width:2.4}
+.map .on .route{opacity:1;stroke-width:2.4}
+.map .stop{opacity:0;transition:opacity .4s}
+.map .on .stop{opacity:1}
+.map .stop circle{stroke:#0E0A06;stroke-width:1.5}
+.map .stop text{font:italic 12px "IM Fell English",Georgia,serif;fill:var(--title);paint-order:stroke;stroke:#0E0A06;stroke-width:3px}
+.map .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--faint);font:italic 18px var(--fell)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.list button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:12px 14px;border-radius:8px;background:var(--panel);box-shadow:inset 0 0 0 1px #33271B;border-left:4px solid var(--c)}
+.list button:hover{background:var(--panel-2)}
+.list button[aria-pressed="true"]{background:#33261A;box-shadow:inset 0 0 0 1px var(--c)}
+.list .y{font:italic 16px var(--fell);color:var(--dim)}
+.list b{display:block;font:400 20px/1.25 var(--fell)}
+.list .s{font-size:14px;color:var(--dim)}
+.list p{display:none;margin:8px 0 0;font:16.5px/1.5 var(--fell);color:var(--title)}
+.list [aria-pressed="true"] p{display:block}
+.list .n{display:block;margin-top:6px;font-size:13.5px;color:var(--dim)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--dim)}
+.legend svg{vertical-align:middle;margin-right:6px}
+@media (max-width:900px){ .jr{grid-template-columns:1fr} }
+"""
+def ship(j): return "<span class=\"s\">" + E(j["ship"]) + "</span>" if j["ship"] else ""
+def build_journeys():
+    items = "".join(f'<li><button type="button" data-j="{j["id"]}" aria-pressed="false" style="--c:{j["c"]}"><span class="y">{E(j["y"])}</span><b>{E(j["who"])}</b>'
+                    f'{ship(j)}<p>{E(j["t"])}</p></button></li>' for j in JOURNEYS)
+    body = f"""<div class="jr">
+  <div><div class="map" id="map"><div class="msg" id="msg">Loading the map…</div></div>
+    <div class="legend" aria-hidden="true"><span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#D9A04E" stroke-width="2.4"/></svg>by sea or land</span>
+      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#D9A04E" stroke-width="2.4" stroke-dasharray="3 4"/></svg>route not recorded</span>
+      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#D9A04E" stroke-width="2.4" stroke-dasharray="1 3"/></svg>by air</span></div>
+    <p class="note">Routes follow the usual ports of the time; they are drawn to show the shape of each journey, not the exact track of the ship.</p></div>
+  <ol class="list" aria-label="Journeys">{items}<li><button type="button" data-j="all" aria-pressed="true" style="--c:var(--rule)"><b>All journeys</b><span class="s">Show every route at once</span></button></li></ol>
+</div>"""
+    scripts = ('<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>'
+               '<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>'
+               '<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>')
+    js = "const J=" + json.dumps(JOURNEYS, ensure_ascii=False) + """;
+const W=960,H=520, NS='http://www.w3.org/2000/svg';
+const proj=d3.geoNaturalEarth1().rotate([-75,0]).fitExtent([[6,6],[W-6,H-6]],{type:'Sphere'});
+const path=d3.geoPath(proj);
+const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
+const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'World map of the family journeys'});
+el('path',{d:path({type:'Sphere'}),class:'sphere'},svg);
+el('path',{d:path(d3.geoGraticule10()),class:'grat'},svg);
+const landG=el('g',{},svg), routesG=el('g',{},svg);
+const groups={};
+J.forEach(j=>{ const g=el('g',{'data-j':j.id},routesG); groups[j.id]=g;
+  j.legs.forEach(l=>{ const p=el('path',{d:path({type:'LineString',coordinates:l.p}),class:'route '+l.k,stroke:j.c},g); if(l.n){const t=el('title',{},p);t.textContent=l.n;} });
+  j.stops.forEach(([c,label],k)=>{ const [x,y]=proj(c); const s=el('g',{class:'stop'},g);
+    el('circle',{cx:x,cy:y,r:k===0||k===j.stops.length-1?4.5:3.2,fill:j.c},s);
+    const right = x < W-150; const t=el('text',{x:x+(right?8:-8),y:y+4,'text-anchor':right?'start':'end'},s); t.textContent=label; });
+});
+const map=document.getElementById('map'); map.appendChild(svg);
+fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json').then(r=>r.json()).then(w=>{
+  el('path',{d:path(topojson.feature(w,w.objects.land)),class:'land'},landG); document.getElementById('msg').remove();
+}).catch(()=>{ document.getElementById('msg').textContent='The coastlines could not be loaded; the routes are still shown.'; });
+const bs=[...document.querySelectorAll('[data-j]')].filter(b=>b.tagName==='BUTTON');
+function pick(id){
+  bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.j===id)));
+  Object.entries(groups).forEach(([k,g])=>{ const on=id==='all'||k===id; g.classList.toggle('on',on && id!=='all'); g.style.display=on?'':'none';
+    if(on && id!=='all' && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      g.querySelectorAll('.route').forEach(p=>{ const L=p.getTotalLength(); if(p.classList.contains('sea')||p.classList.contains('land')){
+        p.style.transition='none'; p.style.strokeDasharray=L; p.style.strokeDashoffset=L; p.getBoundingClientRect();
+        p.style.transition='stroke-dashoffset 2.4s ease'; p.style.strokeDashoffset=0; setTimeout(()=>{p.style.strokeDasharray='';p.style.transition='';},2500);} }); }
+  });
+  if(groups[id]) routesG.appendChild(groups[id]);
+}
+bs.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.j)));
+pick('all');
+"""
+    write("journeys", page("journeys", "Journeys", head("Across the world to Clara Street", "Journeys",
+          "The voyages that brought the family here, and the wars that took the men away. Pick a journey to follow it."), body, jr_css, js, scripts))
+
+# ---------------------------------------------------------------- GALLERY
+ROLLS = [
+ ("Canungra", [("/film/reel/1908_laheys_mill_workers.jpg", "Workers at Lahey's Mill, Canungra, about 1908", f"{SLQ}, neg. 86245"),
+               ("/film/reel/1913_canungra_dairy_hill.jpg", "Canungra from Dairy Hill, 1913", f"{SLQ}, neg. 195241"),
+               (IMG+"photos/1915_ambulance_canungra.jpg", "Ambulance officers at Canungra, about 1915; a J. Lawton among them", f"{SLQ}, neg. 47017"),
+               ("/film/reel/1918_canungra_mill.jpg", "Canungra Mill, about 1918", f"{SLQ}, neg. 12935")]),
+ ("Corinda", [("/test2/corinda_station_c1885.jpg", "Corinda station, about 1885", SLQ), ("/test2/corinda_station_bridge_c1890.jpg", "Corinda station and the bridge, about 1890", SLQ),
+              (IMG+"photos/1894_clewley_martindale_house.jpg", "“Clewley”, Corinda, 1894", SLQ), ("/film/reel/1916_corinda_mill_timber.jpg", "Brisbane Timbers mill, Corinda, about 1916", f"{SLQ}, neg. 90731"),
+              (IMG+"photos/1925_backyard_shed_corinda.jpg", "Men working on a car in a backyard shed, Corinda, about 1925", SLQ), (IMG+"photos/1931_francis_lookout_panorama.jpg", "From Francis Lookout, Corinda, 1931", SLQ)]),
+ ("Ships", [(IMG+"photos/ss_euripides.jpg", "The Euripides, Dorothy's ship in 1920", SLQ), (IMG+"photos/ss_themistocles_bulimba.jpg", "The Themistocles at Bulimba, Phyllis's ship in 1920", SLQ),
+            (IMG+"photos/awm_h18784_argyllshire.jpg", "HMAT Argyllshire, John's troopship in 1916", "Australian War Memorial H18784"), (IMG+"photos/awm_h02219_beltana.jpg", "The Beltana, which brought John home in 1919", "Australian War Memorial H02219")]),
+ ("War", [(IMG+"photos/awm_e02798_45th_battery_1918.jpg", "The 45th Battery in action, 31 July 1918", "Australian War Memorial E02798"), (IMG+"photos/iwm_cna2830_70sqn_wellington.jpg", "A No. 70 Squadron Wellington at Tortorella, 1944", "Imperial War Museum CNA 2830")]),
+ ("Family", [(IMG+"photos/1931_james_thomas_lawton.jpg", "James Thomas Lawton, 1931", "Brisbane Courier"), (IMG+"photos/1937_ruth_lawton_jervis_bay.jpg", "Ruth Herbert Lawton on the Jervis Bay, 1937", "Telegraph"),
+             (IMG+"photos/1918_thomas_lawton.jpg", "Thomas Lawton, 1918", "Queenslander Pictorial, SLQ"), (IMG+"photos/1941_john_lawton_jr.jpg", "John Lawton Jr", "National Archives of Australia")]),
+ ("The house", [("/images/house_1999_CoreLogic.jpg", "The house, 24 August 1999", "CoreLogic")]),
+]
+gal_css = """
+.roll{margin-top:34px}
+.roll h2{display:flex;align-items:baseline;gap:12px}
+.roll h2 span{font:15px var(--sans);color:var(--faint)}
+.sheet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+.sheet li{position:relative;min-width:0}
+.sheet .n{position:absolute;top:6px;left:9px;z-index:2;font:12px/1 var(--sans);color:#E8C07A;letter-spacing:.08em;text-shadow:0 1px 2px #000}
+.sheet .frame .g{aspect-ratio:4/3;border-radius:6% / 8%}
+.sheet .frame img{height:100%;object-fit:cover}
+.sheet figcaption{font-size:14.5px}
+"""
+def build_gallery():
+    body, k = "", 0
+    for name, items in ROLLS:
+        lis = ""
+        for s, t, cr in items:
+            k += 1
+            lis += f'<li><span class="n" aria-hidden="true">{k:02d}A</span>{frame(s, t, "<b>"+E(t)+".</b> "+E(cr)+".", "colour" if "1999" in s else "")}</li>'
+        body += f'<section class="roll" aria-label="{E(name)}"><h2>{E(name)} <span>{len(items)} frames</span></h2><div class="strip"><ul class="sheet">{lis}</ul></div></section>'
+    body = f'<div class="wrap">{body}</div>'
+    write("gallery", page("gallery", "Gallery", head("Contact sheets", "Gallery",
+          "Every photograph on the site, by roll. Open one to see it larger."), body, gal_css))
+
+# ---------------------------------------------------------------- DOCUMENTS
+DOCS = [
+ ("land", "The land", [
+   ("img", IMG+"docs/1823_oxley_field_book.jpg", "1823", "John Oxley's field book", "Queensland State Archives"),
+   ("img", IMG+"docs/1851_gazette_boyland_leases.jpg", "1851", "Lease sale results, Boyland's Pocket", "NSW Government Gazette"),
+   ("img", IMG+"docs/1862_courier_land_sale_lot28.jpg", "1862", "Crown land sale: lot 28 to A. M. Francis", "The Courier, via Trove"),
+   ("img", IMG+"docs/1864_oxley_creek_saw_mills.jpg", "1864", "The Oxley Creek Saw Mills for sale", "Brisbane Courier, via Trove"),
+   ("img", IMG+"docs/1904_valuation_appeal_martindale.jpg", "1904", "Sherwood Shire valuation appeals", "Telegraph, via Trove"),
+   ("img", IMG+"docs/1909_martindale_estate_ad.jpg", "1909", "The Martindale Estate auction", "Telegraph, via Trove"),
+   ("img", IMG+"docs/1909_land_sale_at_corinda.jpg", "1909", "Land sale at Corinda: the result", "Brisbane Courier, via Trove")]),
+ ("titles", "Titles and council", [
+   ("off", "", "1948", "Certificate of Title 475344, Vol 2419 Fol 84", "Title search; shows current owners"),
+   ("off", "", "1950", "BCC Detail Plan 1511: “Piawola”", "Brisbane City Council; rights to be checked"),
+   ("off", "", "1961", "Approval to convert the house into two flats", "Brisbane City Council records"),
+   ("off", "", "2003", "Survey plan SP160849", "Current title records"),
+   ("off", "", "2024", "Purchase documents", "Private")]),
+ ("family", "The family", [
+   ("img", IMG+"docs/1869_school_register_james_thomas.jpg", "1869", "School register: James Thomas Lawton, pupil no. 1", "Queensland State Archives"),
+   ("img", IMG+"docs/1912_roll_lawtons_canungra.jpg", "1912", "Electoral roll: the Lawtons at Canungra", "Commonwealth electoral roll"),
+   ("img", IMG+"docs/1919_nominated_immigrant_card.jpg", "1919", "Nominated immigrant card: Oliver and Phyllis Nicholas", "Queensland State Archives"),
+   ("off", "", "1920", "Marriage register: John Lawton and Dorothy Mary Stainer", "Copy from Ancestry; not for publishing"),
+   ("img", IMG+"docs/1926_roll_clara_st.jpg", "1926", "Electoral roll: “Clara st., Corinda”", "Commonwealth electoral roll"),
+   ("off", "", "1938", "Marriage certificate: John Lawton and Phyllis Nicholas", "Queensland BDM certificate"),
+   ("img", IMG+"docs/1939_roll_clara_st.jpg", "1939", "Electoral roll: John and Phyllis", "Commonwealth electoral roll"),
+   ("img", IMG+"docs/1943_courier_mail_john_lawton.jpg", "1943", "“Former cricketer dead”", "Courier-Mail, via Trove")]),
+ ("war", "The wars", [
+   ("img", IMG+"docs/aif_nominal_roll_21080.jpg", "1916", "AIF nominal roll: John Lawton, No. 21080", "Australian War Memorial"),
+   ("img", IMG+"docs/1944_orb_he343.jpg", "1944", "No. 70 Squadron record: Wellington HE343, 1 May 1944", "The National Archives (UK), AIR 27"),
+   ("off", "", "1945", "Joe Rey's liberation questionnaire", "Kept offline while his family is traced")]),
+]
+docs_css = """
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px}
+.dgrid .frame .g{aspect-ratio:4/3}
+.dgrid .frame img{height:100%;object-fit:cover;object-position:50% 0}
+.dgrid .y{display:block;font:italic 16px var(--fell);color:var(--amber-2);margin-top:8px}
+.dgrid h3{font-size:19px;margin:2px 0}
+.dgrid p{margin:0;font-size:14.5px;color:var(--dim)}
+.toc{max-width:1260px;margin:26px auto 0;display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:900px){ .dgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:440px){ .dgrid{grid-template-columns:1fr} }
+"""
+def build_documents():
+    toc = "".join(f'<a class="btn" href="#{k}">{E(n)}</a>' for k, n, _ in DOCS)
+    body = f'<nav class="toc" aria-label="Groups">{toc}</nav>'
+    for k, n, items in DOCS:
+        cards = ""
+        for kind, src, y, t, s in items:
+            if kind == "img":
+                w, h = size(src)
+                fig = (f'<figure class="frame doc"><button class="zoom" type="button" data-src="{src}" data-cap="{E("<b>"+t+",</b> "+y+". "+s+".")}" aria-label="Open: {E(t)}">'
+                       f'<span class="g"><img src="{src}" alt="{E(t)}" width="{w}" height="{h}" loading="lazy"></span></button></figure>')
+            else:
+                fig = f'<figure class="frame offline"><span class="g"><span>Kept offline</span></span></figure>'
+            cards += f'<article>{fig}<span class="y">{E(y)}</span><h3>{E(t)}</h3><p>{E(s)}</p></article>'
+        body += f'<section class="block" id="{k}" aria-labelledby="h-{k}"><h2 id="h-{k}">{E(n)}</h2><div class="dgrid">{cards}</div></section>'
+    write("documents", page("documents", "Documents", head("The paper trail", "Documents",
+          "The main records behind the story. The striped frames are documents that stay offline: private, current, or not ours to publish."), body, docs_css))
+
+# ---------------------------------------------------------------- OPEN QUESTIONS
+QS = [
+ ("Who owned the block before Phyllis, and who built the house?", "The title before 1948, Vol 1528 Fol 79, from Titles Queensland.", "High"),
+ ("When were the two half-blocks joined into one?", "Survey plan RP 63238.", "High"),
+ ("When did the Lawtons first and last appear in Clara Street?", "Post Office Directories 1920–1949; Brisbane street directories.", "High"),
+ ("Are there family photographs of the house?", "Descendants of Peter and Betty Lawton.", "High"),
+ ("Was John Lawton killed at the Laheys' Corinda mill in 1943?", "His death certificate; coroner's and inquest files at Queensland State Archives.", "Medium"),
+ ("The 1909 auction lithograph of the Martindale Estate", "John Oxley Library; Lindley, Lennon & Collins records.", "Medium"),
+ ("Where exactly did Wellington HE343 come down?", "Cascina Aulara, Alessandria: the comune and local archives.", "Medium"),
+ ("Is the Corley photograph of about 1970 really No. 37?", "Compare the roof with the 1961 and 1975 aerials.", "Medium"),
+ ("How do the Yerongpan descendants want their ancestors' images used?", "The Yerongpan Aboriginal Dancers; State Library First Nations team.", "Medium"),
+ ("Where does the name Piawola, or Pyawola, come from?", "Aboriginal house names in Australia; Lauterer's 1891 word lists.", "Low"),
+ ("Who was “S. Lawton” in the 1908 mill photograph?", "The original print and caption at the State Library.", "Low"),
+ ("Where did the name Clara Street come from?", "The subdivider of Subdivision A; council street-name records.", "Low"),
+]
+q_css = """
+.qs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.qs li{background:var(--panel);border-radius:8px;padding:16px 18px;box-shadow:inset 0 0 0 1px #33271B;position:relative}
+.qs b{display:block;font:400 21px/1.3 var(--fell);padding-right:80px}
+.qs span.w{display:block;margin-top:6px;color:var(--dim);font-size:15.5px}
+.qs .pr{position:absolute;top:14px;right:14px}
+.qs .High{--c:var(--amber-2)}.qs .Medium{--c:var(--c-land)}.qs .Low{--c:var(--c-sale)}
+@media (max-width:800px){ .qs{grid-template-columns:1fr} }
+"""
+def build_questions():
+    lis = "".join(f'<li><b>{E(q)}</b><span class="w">Where to look: {E(w)}</span><span class="tag pr {p}">{p}</span></li>' for q, w, p in QS)
+    body = f'<section class="block"><ol class="qs">{lis}</ol><p class="note" style="margin-top:16px">A selection of the open research leads. Readers who know the answer could write in: a contact form would go here.</p></section>'
+    write("questions", page("questions", "Open questions", head("What we still don't know", "Open questions",
+          "The gaps in the story, and where the answers might be found."), body, q_css))
+
+if __name__ == "__main__":
+    for b in (build_story, build_timeline, build_dial, build_land, build_maps, build_aerials, build_owners, build_people, build_journeys, build_gallery, build_documents, build_questions):
+        b()

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Journeys · Piawola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site/film.css">
+<style>
+
+.jr{max-width:1260px;margin:30px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:22px;align-items:start}
+.map{position:relative;background:#0E0A06;border-radius:3.2% / 5%;overflow:hidden;box-shadow:0 0 0 1px #000,0 30px 80px rgba(0,0,0,.55)}
+.map svg{display:block;width:100%;height:auto}
+.map .land{fill:#3A2C1D;stroke:#4E3B27;stroke-width:.5}
+.map .grat{fill:none;stroke:#2A1F14;stroke-width:.5}
+.map .sphere{fill:#120D08}
+.map .route{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.28;transition:opacity .4s}
+.map .route.unknown{stroke-dasharray:3 4}
+.map .route.air{stroke-dasharray:1 3;stroke-width:2.4}
+.map .on .route{opacity:1;stroke-width:2.4}
+.map .stop{opacity:0;transition:opacity .4s}
+.map .on .stop{opacity:1}
+.map .stop circle{stroke:#0E0A06;stroke-width:1.5}
+.map .stop text{font:italic 12px "IM Fell English",Georgia,serif;fill:var(--title);paint-order:stroke;stroke:#0E0A06;stroke-width:3px}
+.map .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--faint);font:italic 18px var(--fell)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.list button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:12px 14px;border-radius:8px;background:var(--panel);box-shadow:inset 0 0 0 1px #33271B;border-left:4px solid var(--c)}
+.list button:hover{background:var(--panel-2)}
+.list button[aria-pressed="true"]{background:#33261A;box-shadow:inset 0 0 0 1px var(--c)}
+.list .y{font:italic 16px var(--fell);color:var(--dim)}
+.list b{display:block;font:400 20px/1.25 var(--fell)}
+.list .s{font-size:14px;color:var(--dim)}
+.list p{display:none;margin:8px 0 0;font:16.5px/1.5 var(--fell);color:var(--title)}
+.list [aria-pressed="true"] p{display:block}
+.list .n{display:block;margin-top:6px;font-size:13.5px;color:var(--dim)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--dim)}
+.legend svg{vertical-align:middle;margin-right:6px}
+@media (max-width:900px){ .jr{grid-template-columns:1fr} }
+
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="top">
+  <a class="home" href="/">Piawola</a>
+  <nav aria-label="Sections"><ul><li><a href="/story/">Story</a></li><li><a href="/timeline/">Timeline</a></li><li><a href="/land/">Land</a></li><li><a href="/maps/">Maps</a></li><li><a href="/aerials/">Aerials</a></li><li><a href="/owners/">Owners</a></li><li><a href="/people/">People</a></li><li><a href="/journeys/" aria-current="page">Journeys</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/documents/">Documents</a></li><li><a href="/questions/">Open questions</a></li></ul></nav>
+</header>
+<main>
+<header class="head"><span class="orn" aria-hidden="true">❦</span><span class="reel">Across the world to Clara Street</span><h1>Journeys</h1><p>The voyages that brought the family here, and the wars that took the men away. Pick a journey to follow it.</p><span class="orn end" aria-hidden="true">❦</span></header>
+<div class="jr">
+  <div><div class="map" id="map"><div class="msg" id="msg">Loading the map…</div></div>
+    <div class="legend" aria-hidden="true"><span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#D9A04E" stroke-width="2.4"/></svg>by sea or land</span>
+      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#D9A04E" stroke-width="2.4" stroke-dasharray="3 4"/></svg>route not recorded</span>
+      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#D9A04E" stroke-width="2.4" stroke-dasharray="1 3"/></svg>by air</span></div>
+    <p class="note">Routes follow the usual ports of the time; they are drawn to show the shape of each journey, not the exact track of the ship.</p></div>
+  <ol class="list" aria-label="Journeys"><li><button type="button" data-j="lawtons" aria-pressed="false" style="--c:#D08A6E"><span class="y">1863–64</span><b>The Lawton family</b><span class="s">Light of the Age</span><p>James Thomas Lawton, about 7, comes from Staffordshire with his parents, brother and sister. His father dies at sea and is buried on the voyage; the family lands at Brisbane in January 1864.</p></button></li><li><button type="button" data-j="francis" aria-pressed="false" style="--c:#C9A86A"><span class="y">1862</span><b>Arthur and Angela Francis</b><p>The first buyers of Portion 98 come out from England in 1862 and camp in a tent at Corinda. After Arthur&#x27;s death in 1902 the family goes home to West Hoathly, Sussex.</p></button></li><li><button type="button" data-j="john1916" aria-pressed="false" style="--c:#8E9DB0"><span class="y">1916–19</span><b>John Lawton</b><span class="s">HMAT Argyllshire; home on the Beltana</span><p>Gunner No. 21080 embarks at Sydney on 11 May 1916 and joins the 45th Battery, 12th Army Field Artillery Brigade, on the Western Front. The brigade fought at Messines in 1917, in Flanders and on the Somme in 1918. He is home on the Beltana in July 1919.</p></button></li><li><button type="button" data-j="dorothy" aria-pressed="false" style="--c:#E0A9B0"><span class="y">1920</span><b>Dorothy Mary Stainer</b><span class="s">Euripides</span><p>Widowed in the war, the Bristol schoolmistress sails from London on 31 March 1920. Seven weeks later she marries John Lawton at Waverley, Sydney.</p></button></li><li><button type="button" data-j="phyllis" aria-pressed="false" style="--c:#F2C97F"><span class="y">1920</span><b>Phyllis Nicholas</b><span class="s">Themistocles</span><p>Orphaned at eight, Phyllis, 9, and her brother Oliver, 10, sail alone, third class, from London on 2 July 1920. Their aunt in Oxley has paid £10 for their passages. They land at Brisbane on 27 August.</p></button></li><li><button type="button" data-j="ruth1937" aria-pressed="false" style="--c:#B7A3C9"><span class="y">1937</span><b>Ruth Herbert Lawton</b><span class="s">Orama out, Jervis Bay home</span><p>At 81, widowed, John&#x27;s mother travels alone to England for the Coronation and back. She is home in Brisbane on 19 July 1937.</p></button></li><li><button type="button" data-j="johnjr" aria-pressed="false" style="--c:#D9A04E"><span class="y">1941–44</span><b>John Lawton Jr</b><p>He enlists in Brisbane in November 1941, learns to fly at Narromine and Bundaberg, goes to Britain in 1943 and joins No. 70 Squadron in Italy in February 1944. On 1 May 1944 his Wellington leaves Tortorella for Alessandria and does not come back.</p></button></li><li><button type="button" data-j="all" aria-pressed="true" style="--c:var(--rule)"><b>All journeys</b><span class="s">Show every route at once</span></button></li></ol>
+</div>
+</main>
+<footer class="foot">
+  Draft website for the history of 37 Clara Street, Corinda. Pictures are web copies of out-of-copyright or openly licensed material, credited where they appear; tinted for this page, the originals are untouched. Anything private or still in copyright is kept offline.
+  <nav aria-label="All sections"><a href="/story/">Story</a><a href="/timeline/">Timeline</a><a href="/land/">Land</a><a href="/maps/">Maps</a><a href="/aerials/">Aerials</a><a href="/owners/">Owners</a><a href="/people/">People</a><a href="/journeys/" aria-current="page">Journeys</a><a href="/gallery/">Gallery</a><a href="/documents/">Documents</a><a href="/questions/">Open questions</a></nav>
+  <span class="lbl">Landing page versions</span>
+  <nav aria-label="Landing page versions"><a href="/">Main page: film and frames</a><a href="/test1/">Draft 1: the film</a><a href="/test2/">Draft 2: the line</a><a href="/test3/">Draft 3: the album</a><a href="/test4/">Draft 4: the auction poster</a><a href="/test6/">Draft 6: the land</a><a href="/test7/">Draft 7: the people</a><a href="/plain/">Plain page</a></nav>
+</footer>
+<script src="/site/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script><script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script><script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+const J=[{"id": "lawtons", "y": "1863–64", "who": "The Lawton family", "ship": "Light of the Age", "c": "#D08A6E", "t": "James Thomas Lawton, about 7, comes from Staffordshire with his parents, brother and sister. His father dies at sea and is buried on the voyage; the family lands at Brisbane in January 1864.", "legs": [{"p": [[-2.0, 52.9], [-0.1, 51.5]], "k": "land"}, {"p": [[-0.1, 51.5], [-5.5, 49.5], [-17, 28], [-24, 15], [-15, 0], [18.4, -34.4], [60, -38], [100, -38], [116, -36], [130, -38.5], [146.5, -39.5], [151.21, -33.87], [153.03, -27.47]], "k": "sea", "n": "Sailing route of the time, via the Cape of Good Hope"}], "stops": [[[-2.0, 52.9], "Staffordshire"], [[153.03, -27.47], "Brisbane, Jan 1864"]]}, {"id": "francis", "y": "1862", "who": "Arthur and Angela Francis", "ship": "", "c": "#C9A86A", "t": "The first buyers of Portion 98 come out from England in 1862 and camp in a tent at Corinda. After Arthur's death in 1902 the family goes home to West Hoathly, Sussex.", "legs": [{"p": [[-0.05, 51.06], [-0.1, 51.5], [-5.5, 49.5], [-17, 28], [-24, 15], [-15, 0], [18.4, -34.4], [60, -38], [100, -38], [116, -36], [130, -38.5], [146.5, -39.5], [151.21, -33.87], [153.03, -27.47]], "k": "sea", "n": "Route not recorded: the usual way, via the Cape"}], "stops": [[[-0.05, 51.06], "West Hoathly, Sussex"], [[152.97, -27.53], "Corinda, 1862"]]}, {"id": "john1916", "y": "1916–19", "who": "John Lawton", "ship": "HMAT Argyllshire; home on the Beltana", "c": "#8E9DB0", "t": "Gunner No. 21080 embarks at Sydney on 11 May 1916 and joins the 45th Battery, 12th Army Field Artillery Brigade, on the Western Front. The brigade fought at Messines in 1917, in Flanders and on the Somme in 1918. He is home on the Beltana in July 1919.", "legs": [{"p": [[153.03, -27.47], [151.21, -33.87]], "k": "land"}, {"p": [[151.21, -33.87], [146.5, -39.5], [129, -36], [115.7, -32], [95, -10], [79.8, 6.9], [52, 12.5], [43.3, 12.6], [38.5, 20], [32.5, 29.9], [32.3, 31.3], [14, 36.2], [-5.6, 36], [-4.1, 50.3]], "k": "sea", "n": "Usual troopship route via Colombo and Suez; the exact route is not recorded"}, {"p": [[-4.1, 50.3], [1.85, 50.95], [2.88, 50.77], [2.53, 50.72], [2.67, 49.88]], "k": "land"}, {"p": [[-4.1, 50.3], [-5.6, 36], [14, 36.2], [32.3, 31.3], [32.5, 29.9], [38.5, 20], [43.3, 12.6], [52, 12.5], [79.8, 6.9], [95, -10], [115.7, -32], [129, -36], [146.5, -39.5], [151.21, -33.87], [153.03, -27.47]], "k": "unknown", "n": "Return on the Beltana, 1919: route not recorded"}], "stops": [[[151.21, -33.87], "Sydney, 11 May 1916"], [[2.88, 50.77], "Messines, 1917"], [[2.53, 50.72], "Hazebrouck, 1918"], [[2.67, 49.88], "The Somme, Aug 1918"], [[153.03, -27.47], "Home, July 1919"]]}, {"id": "dorothy", "y": "1920", "who": "Dorothy Mary Stainer", "ship": "Euripides", "c": "#E0A9B0", "t": "Widowed in the war, the Bristol schoolmistress sails from London on 31 March 1920. Seven weeks later she marries John Lawton at Waverley, Sydney.", "legs": [{"p": [[-2.59, 51.45], [-0.1, 51.5]], "k": "land"}, {"p": [[-0.1, 51.5], [-5.5, 49.5], [-17, 28], [-24, 15], [-15, 0], [18.4, -34.4], [60, -38], [100, -38], [116, -36], [130, -38.5], [146.5, -39.5], [151.21, -33.87]], "k": "sea", "n": "Aberdeen Line, via the Cape"}, {"p": [[151.21, -33.87], [153.07, -28.0]], "k": "land"}], "stops": [[[-2.59, 51.45], "Bristol"], [[-0.1, 51.5], "London, 31 Mar 1920"], [[151.21, -33.87], "Waverley, 18 May 1920"], [[153.07, -28.0], "Canungra"]]}, {"id": "phyllis", "y": "1920", "who": "Phyllis Nicholas", "ship": "Themistocles", "c": "#F2C97F", "t": "Orphaned at eight, Phyllis, 9, and her brother Oliver, 10, sail alone, third class, from London on 2 July 1920. Their aunt in Oxley has paid £10 for their passages. They land at Brisbane on 27 August.", "legs": [{"p": [[-3.34, 51.68], [-0.1, 51.5]], "k": "land"}, {"p": [[-0.1, 51.5], [-5.5, 49.5], [-17, 28], [-24, 15], [-15, 0], [18.4, -34.4], [60, -38], [100, -38], [116, -36], [130, -38.5], [146.5, -39.5], [151.21, -33.87], [153.03, -27.47]], "k": "sea", "n": "Aberdeen Line, via the Cape"}], "stops": [[[-3.34, 51.68], "Mountain Ash, Wales"], [[-0.1, 51.5], "London, 2 Jul 1920"], [[153.03, -27.47], "Brisbane, 27 Aug 1920"]]}, {"id": "ruth1937", "y": "1937", "who": "Ruth Herbert Lawton", "ship": "Orama out, Jervis Bay home", "c": "#B7A3C9", "t": "At 81, widowed, John's mother travels alone to England for the Coronation and back. She is home in Brisbane on 19 July 1937.", "legs": [{"p": [[153.03, -27.47], [151.21, -33.87], [146.5, -39.5], [129, -36], [115.7, -32], [95, -10], [79.8, 6.9], [52, 12.5], [43.3, 12.6], [38.5, 20], [32.5, 29.9], [32.3, 31.3], [14, 36.2], [-5.6, 36], [-4.1, 50.3], [-0.1, 51.5]], "k": "sea", "n": "Out on the Orama, via Suez"}, {"p": [[-0.1, 51.5], [-4.1, 50.3], [-5.6, 36], [14, 36.2], [32.3, 31.3], [32.5, 29.9], [38.5, 20], [43.3, 12.6], [52, 12.5], [79.8, 6.9], [95, -10], [115.7, -32], [129, -36], [146.5, -39.5], [151.21, -33.87], [153.03, -27.47]], "k": "unknown", "n": "Home on the Jervis Bay; route not recorded"}], "stops": [[[153.03, -27.47], "Brisbane, March 1937"], [[-0.1, 51.5], "London, the Coronation"], [[151.21, -33.87], "Sydney, 15 Jul 1937"]]}, {"id": "johnjr", "y": "1941–44", "who": "John Lawton Jr", "ship": "", "c": "#D9A04E", "t": "He enlists in Brisbane in November 1941, learns to fly at Narromine and Bundaberg, goes to Britain in 1943 and joins No. 70 Squadron in Italy in February 1944. On 1 May 1944 his Wellington leaves Tortorella for Alessandria and does not come back.", "legs": [{"p": [[153.03, -27.47], [148.24, -32.23], [152.35, -24.87]], "k": "land"}, {"p": [[152.35, -24.87], [-1.5, 52.5]], "k": "unknown", "n": "To Britain, 1943: route not recorded"}, {"p": [[-1.5, 52.5], [15.6, 41.55]], "k": "unknown", "n": "To Italy, February 1944"}, {"p": [[15.6, 41.55], [8.6, 44.9]], "k": "air", "n": "The last flight, 1 May 1944"}], "stops": [[[153.03, -27.47], "Brisbane, Nov 1941"], [[148.24, -32.23], "Narromine"], [[152.35, -24.87], "Bundaberg"], [[-1.5, 52.5], "Britain, 1943"], [[15.6, 41.55], "Tortorella, Foggia"], [[8.6, 44.9], "Alessandria, 1 May 1944"]]}];
+const W=960,H=520, NS='http://www.w3.org/2000/svg';
+const proj=d3.geoNaturalEarth1().rotate([-75,0]).fitExtent([[6,6],[W-6,H-6]],{type:'Sphere'});
+const path=d3.geoPath(proj);
+const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
+const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'World map of the family journeys'});
+el('path',{d:path({type:'Sphere'}),class:'sphere'},svg);
+el('path',{d:path(d3.geoGraticule10()),class:'grat'},svg);
+const landG=el('g',{},svg), routesG=el('g',{},svg);
+const groups={};
+J.forEach(j=>{ const g=el('g',{'data-j':j.id},routesG); groups[j.id]=g;
+  j.legs.forEach(l=>{ const p=el('path',{d:path({type:'LineString',coordinates:l.p}),class:'route '+l.k,stroke:j.c},g); if(l.n){const t=el('title',{},p);t.textContent=l.n;} });
+  j.stops.forEach(([c,label],k)=>{ const [x,y]=proj(c); const s=el('g',{class:'stop'},g);
+    el('circle',{cx:x,cy:y,r:k===0||k===j.stops.length-1?4.5:3.2,fill:j.c},s);
+    const right = x < W-150; const t=el('text',{x:x+(right?8:-8),y:y+4,'text-anchor':right?'start':'end'},s); t.textContent=label; });
+});
+const map=document.getElementById('map'); map.appendChild(svg);
+fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json').then(r=>r.json()).then(w=>{
+  el('path',{d:path(topojson.feature(w,w.objects.land)),class:'land'},landG); document.getElementById('msg').remove();
+}).catch(()=>{ document.getElementById('msg').textContent='The coastlines could not be loaded; the routes are still shown.'; });
+const bs=[...document.querySelectorAll('[data-j]')].filter(b=>b.tagName==='BUTTON');
+function pick(id){
+  bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.j===id)));
+  Object.entries(groups).forEach(([k,g])=>{ const on=id==='all'||k===id; g.classList.toggle('on',on && id!=='all'); g.style.display=on?'':'none';
+    if(on && id!=='all' && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      g.querySelectorAll('.route').forEach(p=>{ const L=p.getTotalLength(); if(p.classList.contains('sea')||p.classList.contains('land')){
+        p.style.transition='none'; p.style.strokeDasharray=L; p.style.strokeDashoffset=L; p.getBoundingClientRect();
+        p.style.transition='stroke-dashoffset 2.4s ease'; p.style.strokeDashoffset=0; setTimeout(()=>{p.style.strokeDasharray='';p.style.transition='';},2500);} }); }
+  });
+  if(groups[id]) routesG.appendChild(groups[id]);
+}
+bs.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.j)));
+pick('all');
+
+</script>
+</body>
+</html>

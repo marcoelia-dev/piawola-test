@@ -37,6 +37,15 @@ a{color:inherit}
   animation:grain .5s steps(5) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-7%,4%)}40%{transform:translate(5%,-6%)}60%{transform:translate(-3%,-9%)}80%{transform:translate(8%,3%)}100%{transform:translate(0,0)}}
 
+/* site menu, shared with the section pages */
+.top{max-width:1260px;margin:0 auto;display:flex;align-items:baseline;gap:8px 26px;flex-wrap:wrap;padding-block:16px 12px;border-bottom:1px solid #2E2217}
+.top .home{font:italic 400 27px/1 var(--fell);text-decoration:none;color:var(--title);flex:none}
+.top nav{flex:1 1 560px;min-width:0;overflow-x:auto;scrollbar-width:thin}
+.top nav ul{list-style:none;margin:0;padding:2px 0;display:flex;gap:4px 18px;flex-wrap:wrap}
+.top nav a{font:400 16px/1.6 var(--sans);color:var(--dim);text-decoration:none;white-space:nowrap}
+.top nav a:hover{color:var(--title)}
+@media (max-width:700px){ .top nav ul{flex-wrap:nowrap;padding-bottom:6px} }
+
 .screen{max-width:1260px;margin:0 auto;padding-block:clamp(18px,4vh,44px) 24px;
   display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:clamp(20px,3vw,44px);align-items:center}
 
@@ -143,6 +152,10 @@ footer a{color:var(--title)}
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
+<header class="top">
+  <a class="home" href="/" aria-current="page">Piawola</a>
+  <nav aria-label="Sections"><ul><li><a href="/story/">Story</a></li><li><a href="/timeline/">Timeline</a></li><li><a href="/land/">Land</a></li><li><a href="/maps/">Maps</a></li><li><a href="/aerials/">Aerials</a></li><li><a href="/owners/">Owners</a></li><li><a href="/people/">People</a></li><li><a href="/journeys/">Journeys</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/documents/">Documents</a></li><li><a href="/questions/">Open questions</a></li></ul></nav>
+</header>
 
 <main>
   <section class="screen">
@@ -183,17 +196,17 @@ footer a{color:var(--title)}
 
   <section class="story" aria-labelledby="story-h">
     <h2 id="story-h">The story of the house</h2>
-    <p class="lede">From the country before the grant to the house today. The lit frame is 1924, the year the house was built. Test page: the frames don't open yet.</p>
+    <p class="lede">From the country before the grant to the house today. The lit frame is 1924, the year the house was built. Open a frame to read that part of the story.</p>
     <div class="strip">
       <ol class="frames">
-        <li><a href="#"><span class="no">1</span><span class="yr">Before 1862</span><span class="nm">Country before the grant</span></a></li>
-        <li><a href="#"><span class="no">2</span><span class="yr">1862</span><span class="nm">Portion 98 and the Francis family</span></a></li>
-        <li><a href="#"><span class="no">3</span><span class="yr">1884</span><span class="nm">Railway, junction and suburb</span></a></li>
-        <li><a href="#"><span class="no">4</span><span class="yr">1919</span><span class="nm">From farm to house block</span></a></li>
-        <li class="lit"><a href="#"><span class="no">5</span><span class="yr">1924</span><span class="nm">The Lawtons build “Pyawola”</span></a></li>
-        <li><a href="#"><span class="no">6</span><span class="yr">1939</span><span class="nm">War comes to Clara Street</span></a></li>
-        <li><a href="#"><span class="no">7</span><span class="yr">1948</span><span class="nm">Phyllis Lawton’s house</span></a></li>
-        <li><a href="#"><span class="no">8</span><span class="yr">2002</span><span class="nm">Subdivision, raising and renovation</span></a></li>
+        <li><a href="/story/#reel-1"><span class="no">1</span><span class="yr">Before 1862</span><span class="nm">Country before the grant</span></a></li>
+        <li><a href="/story/#reel-2"><span class="no">2</span><span class="yr">1862</span><span class="nm">Portion 98 and the Francis family</span></a></li>
+        <li><a href="/story/#reel-3"><span class="no">3</span><span class="yr">1884</span><span class="nm">Railway, junction and suburb</span></a></li>
+        <li><a href="/story/#reel-4"><span class="no">4</span><span class="yr">1919</span><span class="nm">From farm to house block</span></a></li>
+        <li class="lit"><a href="/story/#reel-5"><span class="no">5</span><span class="yr">1924</span><span class="nm">The Lawtons build “Pyawola”</span></a></li>
+        <li><a href="/story/#reel-6"><span class="no">6</span><span class="yr">1939</span><span class="nm">War comes to Clara Street</span></a></li>
+        <li><a href="/story/#reel-7"><span class="no">7</span><span class="yr">1948</span><span class="nm">Phyllis Lawton’s house</span></a></li>
+        <li><a href="/story/#reel-8"><span class="no">8</span><span class="yr">2002</span><span class="nm">Subdivision, raising and renovation</span></a></li>
       </ol>
     </div>
     <div class="after">
