@@ -32,7 +32,7 @@ img{max-width:100%}
 .top nav a{font:400 16px/1.6 var(--sans);color:var(--dim);text-decoration:none;white-space:nowrap}
 .top nav a:hover{color:var(--title)}
 .top nav a[aria-current]{color:var(--amber)}
-@media (max-width:700px){ .top nav ul{flex-wrap:nowrap;padding-bottom:6px} }
+@media (max-width:700px){ .top{gap:4px 20px;padding-block:12px 8px} .top nav{flex-basis:100%;overflow:visible} .top nav ul{flex-wrap:wrap;gap:0 16px;padding:0} .top nav a{display:inline-block;padding:5px 0;font-size:15.5px} }
 
 /* intertitle page head */
 .head{max-width:860px;margin:clamp(26px,5vh,54px) auto 0;text-align:center;background:var(--card);
