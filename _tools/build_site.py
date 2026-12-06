@@ -661,7 +661,7 @@ JOURNEYS = [
   "legs": [{"p": [BRIS, SYD] + rev(VIA_SUEZ_OUT) + [PLYM, LONDON], "k": "sea", "o": 0.5, "n": "Out on the Orama, via Suez"}, {"p": [LONDON, PLYM] + VIA_SUEZ_OUT + [SYD, BRIS], "k": "unknown", "o": -1.5, "n": "Home on the Jervis Bay; route not recorded"}],
   "stops": [[BRIS, "Brisbane, March 1937"], [LONDON, "London, the Coronation"], [SYD, "Sydney, 15 Jul 1937"]]},
  {"id": "johnjr", "y": "1941–44", "who": "John Lawton Jr", "ship": "", "c": "#D9A04E",
-  "t": "He enlists in Brisbane in November 1941, learns to fly at Narromine and Bundaberg, goes to Britain in 1943 and joins No. 70 Squadron in Italy in February 1944. On 1 May 1944 his Wellington leaves Tortorella for Alessandria and does not come back.",
+  "t": "He enlists in Brisbane in November 1941, learns to fly at Narromine and Bundaberg, goes to Britain in 1943 and joins No. 70 Squadron in Italy in February 1944. From there he flies night raids on Bulgaria, Hungary and northern Italy. On 1 May 1944 his Wellington leaves Tortorella for Alessandria and does not come back.",
   "legs": [{"p": [BRIS, [148.24, -32.23], [152.35, -24.87]], "k": "land"}, {"p": [[152.35, -24.87], [-1.5, 52.5]], "k": "unknown", "n": "To Britain, 1943: route not recorded"},
            {"p": [[-1.5, 52.5], [15.6, 41.55]], "k": "unknown", "n": "To Italy, February 1944"}, {"p": [[15.6, 41.55], [8.6, 44.9]], "k": "air", "n": "The last flight, 1 May 1944"}],
   "stops": [[BRIS, "Brisbane, Nov 1941"], [[148.24, -32.23], "Narromine"], [[152.35, -24.87], "Bundaberg"], [[-1.5, 52.5], "Britain, 1943"], [[15.6, 41.55], "Tortorella, Foggia"], [[8.6, 44.9], "Alessandria, 1 May 1944"]]},
@@ -727,24 +727,32 @@ EUROPE = {
    {"c": [-4.18, 50.37], "n": "12", "t": "Devonport", "d": "2 Jun 1919", "x": "sails home on the Beltana.", "off": [-16, 18]}],
   "ctx": "From late 1914 the Western Front ran in trenches from the Belgian coast to Switzerland. John's battery fought in Flanders in 1917, helped hold the line near Hazebrouck after the German spring offensive of 1918, and followed the Allied advance that began at Amiens on 8 August 1918 and ended with the Armistice on 11 November."},
  "johnjr": {
-  "title": "Italy, 1944",
-  "box": [[6.0, 35.3], [19.0, 47.4]], "rot": [-0.5, -41],
+  "title": "Italy, Bulgaria and Hungary, 1944",
+  "box": [[6.0, 35.3], [25.6, 48.2]], "rot": [-0.5, -42],
   "fronts": [{"p": [[13.76, 41.22], [13.83, 41.49], [13.95, 41.62], [14.1, 41.78], [14.2, 41.95], [14.3, 42.15], [14.4, 42.35]],
               "label": "Gustav Line, May 1944", "sub": "the front across Italy", "lp": [14.62, 42.62], "anchor": "start"},
              {"p": [[12.5, 41.55], [12.62, 41.63], [12.8, 41.6], [12.9, 41.48], [12.82, 41.4], [12.6, 41.43], [12.5, 41.55]],
               "label": "Anzio beachhead", "sub": "", "lp": [12.35, 41.3], "anchor": "end"}],
-  "areas": [["German-held", [12.6, 46.05]], ["Allied-held", [16.5, 40.25]]],
+  "areas": [["German-held", [12.2, 46.35]], ["Allied-held", [16.5, 40.25]], ["Hungary", [17.4, 46.75]], ["Bulgaria", [24.6, 43.45]]],
   "legs": [{"p": [[-1.5, 52.5], [15.62, 41.55]], "k": "unknown", "n": "To Italy, early 1944: route not recorded"},
-           {"p": [[15.62, 41.55], [8.83, 45.82]], "k": "air", "o": -0.6, "n": "Varese raid, night of 1–2 April 1944"},
-           {"p": [[8.83, 45.82], [15.62, 41.55]], "k": "air", "o": -0.6, "n": "Back to Tortorella"},
+           {"p": [[15.62, 41.55], [23.32, 42.7]], "k": "air", "o": -0.6, "n": "Sofia raid, night of 15–16 March 1944"},
+           {"p": [[15.62, 41.55], [23.32, 42.7]], "k": "air", "o": 0.6, "n": "Sofia raid, night of 29–30 March 1944"},
+           {"p": [[15.62, 41.55], [8.83, 45.82]], "k": "air", "n": "Varese raid, night of 1–2 April 1944"},
+           {"p": [[15.62, 41.55], [19.07, 47.45]], "k": "air", "o": -0.6, "n": "Budapest raid, night of 3–4 April 1944"},
+           {"p": [[15.62, 41.55], [10.31, 43.55]], "k": "air", "n": "Leghorn raid, night of 14–15 April 1944"},
+           {"p": [[15.62, 41.55], [19.07, 47.45]], "k": "air", "o": 0.6, "n": "Budapest raid, night of 16–17 April 1944"},
            {"p": [[15.62, 41.55], [8.61, 44.91]], "k": "air", "n": "The last flight, 1 May 1944"}],
   "stops": [
    {"c": [-1.5, 52.5], "n": "", "t": "Britain", "d": "1943", "x": "further training; the places are not recorded.", "off": [0, 0]},
-   {"c": [15.62, 41.55], "n": "1", "t": "Tortorella, near Foggia", "d": "Feb 1944", "x": "joins the Wellingtons of No. 70 Squadron RAF.", "off": [0, 0]},
-   {"c": [8.83, 45.82], "n": "2", "t": "Varese", "d": "1–2 Apr 1944", "x": "captains Wellington \u201cD\u201d on a raid on a factory, with the crew he would die with.", "off": [-18, -14]},
-   {"c": [8.61, 44.91], "n": "3", "t": "Alessandria", "d": "1 May 1944", "x": "Wellington HE343, one of twelve sent against the railway yards, is shot down. He is 21.", "off": [-20, 14], "end": True},
+   {"c": [15.62, 41.55], "n": "1", "t": "Tortorella, near Foggia", "d": "Feb 1944", "x": "joins the Wellingtons of No. 70 Squadron RAF. Every raid below starts and ends here.", "off": [0, 0]},
+   {"c": [23.32, 42.7], "n": "2", "t": "Sofia, Bulgaria", "d": "15–16 and 29–30 Mar 1944", "x": "his first raid, as second pilot to Flight Lieutenant H. C. Bownas, on the railway yards; then back with his own crew in Wellington \u201cE\u201d, whose incendiaries fell on the town and the yards.", "off": [16, 16]},
+   {"c": [9.22, 45.48], "n": "", "t": "Milan", "d": "28–29 Mar 1944", "x": "sets out for the Lambrate railway yards but turns back when the port engine keeps cutting out; the bombs are dropped safe in the sea.", "off": [0, 0], "nomap": True},
+   {"c": [8.83, 45.82], "n": "3", "t": "Varese", "d": "1–2 Apr 1944", "x": "captains Wellington \u201cD\u201d on a raid on a factory, with the crew he would die with.", "off": [-18, -14]},
+   {"c": [19.07, 47.45], "n": "4", "t": "Budapest, Hungary", "d": "3–4 and 16–17 Apr 1944", "x": "the squadron's first raid on Hungary, on the Manfred Weiss works on Csepel Island (\u201ctwo bursts seen\u201d); two weeks later the railway yards, where the crew saw four very large fires.", "off": [-16, -14]},
+   {"c": [10.31, 43.55], "n": "5", "t": "Leghorn (Livorno)", "d": "14–15 Apr 1944", "x": "bombs the docks from 8,500 feet.", "off": [-18, 14]},
+   {"c": [8.61, 44.91], "n": "6", "t": "Alessandria", "d": "1 May 1944", "x": "Wellington HE343, one of twelve sent against the railway yards, is shot down. He is 21.", "off": [-20, 14], "end": True},
    {"c": [14.51, 35.9], "n": "", "t": "Malta", "d": "", "x": "his name is on the Malta Memorial; he has no known grave.", "off": [0, 0]}],
-  "ctx": "By spring 1944 the Allies held the south of Italy. The front ran across the peninsula on the Gustav Line at Cassino, with a second front at Anzio. From the airfields round Foggia, RAF Wellingtons bombed the railways of northern Italy by night, to cut the German armies' supplies. Ten days after HE343 was lost the Allies attacked at Cassino; Rome fell on 4 June."},
+  "ctx": "By spring 1944 the Allies held the south of Italy. The front ran across the peninsula on the Gustav Line at Cassino, with a second front at Anzio. From the airfields round Foggia, RAF Wellingtons bombed by night the railways of northern Italy, to cut the German armies' supplies, and the rail centres further east: Sofia, capital of Germany's ally Bulgaria, and Budapest, after Germany occupied Hungary on 19 March 1944 to keep it in the war. Ten days after HE343 was lost the Allies attacked at Cassino; Rome fell on 4 June."},
 }
 def europe_html(jid):
     e = EUROPE.get(jid)
@@ -918,7 +926,7 @@ for(const k in EU){ const e=EU[k], c=J.find(j=>j.id===k).c, g=el('g',{class:'eur
     const t=el('text',{class:'ftext','text-anchor':f.anchor},g); t.textContent=f.label; const s=el('text',{class:'ftext sub','text-anchor':f.anchor},g); s.textContent=f.sub;
     at(f.lp,(x,y)=>{ t.setAttribute('x',x); t.setAttribute('y',y); s.setAttribute('x',x); s.setAttribute('y',y+15); }); });
   e.legs.forEach(l=>{ const p=el('path',{class:'leg '+l.k,stroke:c},g); pathOf(p,()=>strand(l.p,l.o)); if(l.n){const t=el('title',{},p);t.textContent=l.n;} });
-  e.stops.forEach(s=>{ const dot=el('circle',{class:'pt',r:3,fill:c},g), ln=el('line',{class:'lead'},g), b=el('g',{class:'badge'},g);
+  e.stops.forEach(s=>{ if(s.nomap) return; const dot=el('circle',{class:'pt',r:3,fill:c},g), ln=el('line',{class:'lead'},g), b=el('g',{class:'badge'},g);
     const bc=el('circle',{r:s.n?(s.n.length>1?10:8.5):4.5,fill:s.n?c:'#EFE3C8'},b), bt=el('text',{'text-anchor':'middle'},b); bt.textContent=s.n;
     const nm=el('text',{class:'name'},g); nm.textContent=s.t; if(s.n==='12'){ nm.textContent=''; }
     let cr=null; if(s.end){ cr=el('path',{class:'cross'},g); }
