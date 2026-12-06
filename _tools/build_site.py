@@ -894,7 +894,7 @@ const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Map of the 
 pathOf(el('path',{class:'sphere'},svg),()=>path({type:'Sphere'}));
 pathOf(el('path',{class:'grat'},svg),()=>path(d3.geoGraticule10()));
 const landP=el('path',{class:'land'},svg); let landGeo=null, land50=null; // Antarctica is left out of the turned globe: rotated far from the pole its ring is read inside out and floods the map
-const noAnt=f=>({type:'Feature',geometry:{type:'MultiPolygon',coordinates:(f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates).filter(p=>Math.max(...p[0].map(c=>c[1]))>-60)}});
+const noAnt=fc=>({type:'Feature',geometry:{type:'MultiPolygon',coordinates:(fc.features||[fc]).flatMap(f=>f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates).filter(p=>Math.max(...p[0].map(c=>c[1]))>-60)}});
 let flying=false, landNA=null; pathOf(landP,()=>!landGeo?'':path(view==='eu'||flying?((!flying&&land50)||landNA):landGeo));
 const worldG=el('g',{class:'world'},svg), laneG=el('g',{},worldG), routesG=el('g',{},worldG), labelG=el('g',{class:'lanelabel'},worldG), euroG=el('g',{},svg);
 const lanes={};
