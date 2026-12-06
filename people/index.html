@@ -23,6 +23,17 @@
 .p.key b,.p.key span{color:#1C130B}
 .couple{display:flex;align-items:center;gap:6px}
 .couple i{font:italic 18px var(--fell);color:var(--dim)}
+@media (max-width:760px){
+  /* on a phone each generation folds into rows; John and his two wives come first, on one line each */
+  .tree{overflow:visible}
+  .tree .gen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+  .tree .gen > li{min-width:0;display:flex}
+  .tree .gen > li:has(.couple){grid-column:1/-1;order:-1}
+  .couple{flex-direction:column;align-items:stretch;gap:2px;width:100%}
+  .couple i{text-align:center;font-size:16px}
+  .p{display:block;width:100%;min-width:0;padding:7px 8px}
+  .p b{font-size:16px}
+}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .who{min-width:0}
 .who .frame .g{aspect-ratio:3/4}
