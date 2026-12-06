@@ -127,8 +127,7 @@ REELS = [
    "Dorothy died in 1937, and in January 1938 John married Phyllis Nicholas, a clerk from Oxley who had come from Wales as a child. John Jr, a sawmill hand like his father, enlisted in the RAAF in November 1941 and trained as a pilot. Peter served as a navigator with No. 454 Squadron in the Mediterranean.",
    "On 16 July 1943 John Lawton died as the result of an accident; where it happened is still unclear. On the night of 1 May 1944 John Jr took off from Italy in Wellington HE343 to bomb the marshalling yards at Alessandria. The squadron record says only that “after leaving base nothing further was heard”. He was 21, and has no known grave."],
   [frame(IMG+"photos/1941_john_lawton_jr.jpg", "Portrait of John Lawton junior from his RAAF file", "<b>John Lawton Jr,</b> RAAF 414705. National Archives of Australia."),
-   frame(IMG+"photos/iwm_cna2830_70sqn_wellington.jpg", "A No. 70 Squadron Wellington bomber at Tortorella, Italy", "<b>A No. 70 Squadron Wellington</b> at Tortorella, Italy, 1944. Imperial War Museum, CNA 2830."),
-   frame(IMG+"docs/1943_courier_mail_john_lawton.jpg", "Courier-Mail notice, Former cricketer dead, July 1943", "<b>“Former cricketer dead”,</b> Courier-Mail, 21 July 1943.", "doc")],
+   frame(IMG+"photos/iwm_cna2830_70sqn_wellington.jpg", "A No. 70 Squadron Wellington bomber at Tortorella, Italy", "<b>A No. 70 Squadron Wellington</b> at Tortorella, Italy, 1944. Imperial War Museum, CNA 2830.")],
   [("Journeys", "/journeys/"), ("People", "/people/")]),
  ("7", "1948–2002", "Phyllis Lawton's house", [
    "On 2 July 1948 the title passed to “Phyllis Lawton, Widow”. In 1961 she had the single-storey timber house added to and converted into two flats. The rolls of 1959 and 1969 list her at 37 Clara Street, the second time with a tenant of one of the flats.",
@@ -1046,8 +1045,7 @@ DOCS = [
    ("off", "", "1920", "Marriage register: John Lawton and Dorothy Mary Stainer", "Copy from Ancestry; not for publishing"),
    ("img", IMG+"docs/1926_roll_clara_st.jpg", "1926", "Electoral roll: “Clara st., Corinda”", "Commonwealth electoral roll"),
    ("off", "", "1938", "Marriage certificate: John Lawton and Phyllis Nicholas", "Queensland BDM certificate"),
-   ("img", IMG+"docs/1939_roll_clara_st.jpg", "1939", "Electoral roll: John and Phyllis", "Commonwealth electoral roll"),
-   ("img", IMG+"docs/1943_courier_mail_john_lawton.jpg", "1943", "“Former cricketer dead”", "Courier-Mail, via Trove")]),
+   ("img", IMG+"docs/1939_roll_clara_st.jpg", "1939", "Electoral roll: John and Phyllis", "Commonwealth electoral roll")]),
  ("war", "The wars", [
    ("img", IMG+"docs/aif_nominal_roll_21080.jpg", "1916", "AIF nominal roll: John Lawton, No. 21080", "Australian War Memorial"),
    ("img", IMG+"docs/1944_orb_he343.jpg", "1944", "No. 70 Squadron record: Wellington HE343, 1 May 1944", "The National Archives (UK), AIR 27"),
