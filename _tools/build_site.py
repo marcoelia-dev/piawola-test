@@ -692,38 +692,126 @@ VESSELS = {
  "johnjr": [(IMG+"photos/iwm_cna2830_70sqn_wellington.jpg", "A No. 70 Squadron Wellington", "Tortorella, 1944; not HE343 itself. Imperial War Museum CNA 2830")],
 }
 NO_VESSEL = {"lawtons": "No picture of the Light of the Age found yet.", "francis": "Their ship is not recorded."}
+
+# ---- Europe close-ups for the two wars. Places follow John's AIF dossier (NAA B2455, transcribed in D10) and
+# John Jr's squadron record (AIR 27/617); "probably" marks places reconstructed from his brigade, not named in the file.
+# Each stop: c = [lon, lat]; n = number on the map ("" = not part of the itinerary); t = place; d = when; x = what;
+# off = where the numbered badge sits, in px from the place, so close places stay readable.
+EUROPE = {
+ "john1916": {
+  "title": "England, France and Flanders, 1916–1919",
+  "box": [[-4.6, 49.25], [3.9, 51.8]], "rot": [-0.5, -50.5],
+  "fronts": [{"p": [[2.73, 51.15], [2.85, 51.05], [2.88, 50.97], [2.93, 50.9], [2.96, 50.84], [2.91, 50.79], [2.93, 50.73], [2.92, 50.66],
+                    [2.85, 50.58], [2.78, 50.5], [2.8, 50.4], [2.78, 50.3], [2.75, 50.18], [2.7, 50.06], [2.72, 49.95], [2.8, 49.82],
+                    [2.79, 49.7], [2.95, 49.58], [3.2, 49.45], [3.5, 49.42], [3.8, 49.42], [4.05, 49.27], [4.6, 49.22]],
+              "label": "The Western Front, 1915–17", "sub": "approximate line of the trenches", "lp": [3.35, 49.62], "anchor": "start"}],
+  "areas": [["England", [-2.9, 51.95]], ["France", [0.9, 49.75]], ["Belgium", [3.55, 51.05]], ["German-held", [3.45, 50.3]]],
+  "legs": [{"p": [[-4.18, 50.37], [-1.81, 51.2], [-1.4, 50.9]], "k": "land"},
+           {"p": [[-1.4, 50.9], [0.6, 50.3], [2.88, 50.69]], "k": "unknown", "n": "Across the Channel, Dec 1916: port not recorded"},
+           {"p": [[2.88, 50.69], [2.9, 50.77], [2.98, 50.87], [2.54, 50.72], [2.66, 49.87]], "k": "land"},
+           {"p": [[2.66, 49.87], [-0.48, 51.6]], "k": "unknown", "n": "On leave in England, Nov 1918"},
+           {"p": [[-0.48, 51.6], [0.11, 49.49]], "k": "unknown", "n": "Back to the brigade in France, then to Le Havre"},
+           {"p": [[0.11, 49.49], [-1.4, 50.9], [-2.14, 51.18], [-4.18, 50.37]], "k": "sea"}],
+  "stops": [
+   {"c": [-4.18, 50.37], "n": "1", "t": "Devonport", "d": "10 Jul 1916", "x": "lands from the Argyllshire.", "off": [-16, -16]},
+   {"c": [-1.81, 51.2], "n": "2", "t": "Salisbury Plain", "d": "Jul–Dec 1916", "x": "training in England (probably here: the camp is not named in his file).", "off": [8, -22]},
+   {"c": [-1.4, 50.9], "n": "3", "t": "Southampton", "d": "29–31 Dec 1916", "x": "crosses to France.", "off": [16, 16]},
+   {"c": [2.88, 50.69], "n": "4", "t": "Armentières", "d": "Jan 1917", "x": "his first weeks at the front, probably in this sector.", "off": [28, 26]},
+   {"c": [2.9, 50.77], "n": "5", "t": "Messines", "d": "June 1917", "x": "the battle of 7 June, with the 45th Battery.", "off": [34, 4]},
+   {"c": [2.98, 50.87], "n": "6", "t": "Ypres", "d": "Sep–Oct 1917", "x": "Third Ypres (Passchendaele), probably Broodseinde and Poelcappelle.", "off": [28, -22]},
+   {"c": [2.54, 50.72], "n": "7", "t": "Hazebrouck", "d": "Apr–Jul 1918", "x": "holding the line after the German spring offensive, now a driver.", "off": [-30, -20]},
+   {"c": [2.66, 49.87], "n": "8", "t": "Morcourt, the Somme", "d": "Aug 1918", "x": "the Amiens offensive, which began on 8 August.", "off": [26, 14]},
+   {"c": [-0.48, 51.6], "n": "9", "t": "Harefield", "d": "Nov 1918", "x": "in hospital on leave in England when the war ends on 11 November.", "off": [14, -18]},
+   {"c": [0.11, 49.49], "n": "10", "t": "Le Havre", "d": "Apr 1919", "x": "leaves France.", "off": [-18, 18]},
+   {"c": [-2.14, 51.18], "n": "11", "t": "Sutton Veny", "d": "Apr–May 1919", "x": "waiting for a ship home.", "off": [-26, -14]},
+   {"c": [-4.18, 50.37], "n": "12", "t": "Devonport", "d": "2 Jun 1919", "x": "sails home on the Beltana.", "off": [-16, 18]}],
+  "ctx": "From late 1914 the Western Front ran in trenches from the Belgian coast to Switzerland. John's battery fought in Flanders in 1917, helped hold the line near Hazebrouck after the German spring offensive of 1918, and followed the Allied advance that began at Amiens on 8 August 1918 and ended with the Armistice on 11 November."},
+ "johnjr": {
+  "title": "Britain and Italy, 1943–1944",
+  "box": [[-6, 35.6], [18.5, 54.6]], "rot": [-6, -45],
+  "fronts": [{"p": [[13.76, 41.22], [13.83, 41.49], [13.95, 41.62], [14.1, 41.78], [14.2, 41.95], [14.3, 42.15], [14.4, 42.35]],
+              "label": "Gustav Line, May 1944", "sub": "the front across Italy", "lp": [14.75, 42.45], "anchor": "start"},
+             {"p": [[12.5, 41.55], [12.62, 41.63], [12.8, 41.6], [12.9, 41.48], [12.82, 41.4], [12.6, 41.43], [12.5, 41.55]],
+              "label": "Anzio beachhead", "sub": "", "lp": [12.35, 41.3], "anchor": "end"}],
+  "areas": [["German-held", [10.6, 44.25]], ["Allied-held", [16.2, 40.2]]],
+  "legs": [{"p": [[-1.5, 52.5], [15.62, 41.55]], "k": "unknown", "n": "To Italy, early 1944: route not recorded"},
+           {"p": [[15.62, 41.55], [8.83, 45.82]], "k": "air", "o": -0.6, "n": "Varese raid, night of 1–2 April 1944"},
+           {"p": [[8.83, 45.82], [15.62, 41.55]], "k": "air", "o": -0.6, "n": "Back to Tortorella"},
+           {"p": [[15.62, 41.55], [8.61, 44.91]], "k": "air", "n": "The last flight, 1 May 1944"}],
+  "stops": [
+   {"c": [-1.5, 52.5], "n": "1", "t": "Britain", "d": "1943", "x": "further training; the places are not recorded.", "off": [0, 0]},
+   {"c": [15.62, 41.55], "n": "2", "t": "Tortorella, near Foggia", "d": "Feb 1944", "x": "joins the Wellingtons of No. 70 Squadron RAF.", "off": [0, 0]},
+   {"c": [8.83, 45.82], "n": "3", "t": "Varese", "d": "1–2 Apr 1944", "x": "captains Wellington \u201cD\u201d on a raid on a factory, with the crew he would die with.", "off": [-18, -14]},
+   {"c": [8.61, 44.91], "n": "4", "t": "Alessandria", "d": "1 May 1944", "x": "Wellington HE343, one of twelve sent against the railway yards, is shot down. He is 21.", "off": [-20, 14], "end": True},
+   {"c": [14.51, 35.9], "n": "", "t": "Malta", "d": "", "x": "his name is on the Malta Memorial; he has no known grave.", "off": [0, 0]}],
+  "ctx": "By spring 1944 the Allies held the south of Italy. The front ran across the peninsula on the Gustav Line at Cassino, with a second front at Anzio. From the airfields round Foggia, RAF Wellingtons bombed the railways of northern Italy by night, to cut the German armies' supplies. Ten days after HE343 was lost the Allies attacked at Cassino; Rome fell on 4 June."},
+}
+def europe_html(jid):
+    e = EUROPE.get(jid)
+    if not e:
+        return ""
+    lis = "".join(f'<li{" class=nonum" if not s["n"] else ""}>' + (f'<span class="k">{s["n"]}</span>' if s["n"] else '<span class="k">·</span>')
+                  + f'<b>{E(s["t"])}</b>{", " + E(s["d"]) if s["d"] else ""}: {E(s["x"])}</li>' for s in EUROPE[jid]["stops"])
+    return (f'<button class="btn eu-go" type="button" data-eu="{jid}">Close up on Europe</button>'
+            f'<ol class="itin" aria-label="In Europe">{lis}</ol><p class="ctx"><b>The war around them.</b> {E(e["ctx"])}</p>')
 def vessel_plate(jid):
     v = VESSELS.get(jid, [])
+    eu = europe_html(jid)
     if not v:
-        return f'<div class="plate"><p class="none">{E(NO_VESSEL.get(jid, ""))}</p></div>'
+        return f'<div class="plate">{eu}<p class="none">{E(NO_VESSEL.get(jid, ""))}</p></div>'
     figs = "".join(frame(src, name, f"<b>{E(name)}.</b> {E(cr)}.", "fit") for src, name, cr in v)
-    return f'<div class="plate"><div class="pics">{figs}</div></div>'
+    return f'<div class="plate">{eu}<div class="pics">{figs}</div></div>'
 jr_css = """
 .jr{max-width:1260px;margin:30px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:22px;align-items:start}
-.map{position:relative;background:#0E0A06;border-radius:3.2% / 5%;overflow:hidden;box-shadow:0 0 0 1px #000,0 30px 80px rgba(0,0,0,.55)}
+.map{position:relative;background:#241B12;border-radius:3.2% / 5%;overflow:hidden;box-shadow:0 0 0 1px #000,0 30px 80px rgba(0,0,0,.5)}
 .map svg{display:block;width:100%;height:auto}
-.map .land{fill:#3A2C1D;stroke:#4E3B27;stroke-width:.5}
-.map .grat{fill:none;stroke:#2A1F14;stroke-width:.5}
-.map .sphere{fill:#120D08}
-.map .lane{fill:none;stroke:#F2C97F;stroke-width:22;stroke-linecap:round;stroke-linejoin:round;opacity:.07}
-.map .lane.hi{opacity:.16}
-.map .lanelabel text{font:italic 17px "IM Fell English",Georgia,serif;fill:var(--title);paint-order:stroke;stroke:#0E0A06;stroke-width:4px}
-.map .lanelabel text.sub{font:13px "Alegreya Sans",system-ui,sans-serif;fill:var(--dim)}
-.map .route{fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.85;transition:opacity .4s}
+.map .sphere{fill:#33291F}
+.map .grat{fill:none;stroke:#43372A;stroke-width:.5}
+.map .land{fill:#6E5A3E;stroke:#8C7552;stroke-width:.6}
+.map.eu .grat{opacity:.5}
+.map .lane{fill:none;stroke:#FFE2A8;stroke-width:22;stroke-linecap:round;stroke-linejoin:round;opacity:.1}
+.map .lane.hi{opacity:.2}
+.map text{paint-order:stroke;stroke:#1E160E;stroke-linejoin:round}
+.map .lanelabel text{font:italic 17px "IM Fell English",Georgia,serif;fill:var(--title);stroke-width:4px}
+.map .lanelabel text.sub{font:13px "Alegreya Sans",system-ui,sans-serif;fill:#D9C9A8}
+.map .route{fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.9;transition:opacity .4s}
 .map .route.unknown{stroke-dasharray:3 4}
-.map .route.air{stroke-dasharray:1 3;stroke-width:2.4}
-.map .on .route{opacity:1;stroke-width:2.4}
-.map .ghost .route{opacity:.16}
+.map .route.air{stroke-dasharray:1 3.5;stroke-width:2.4}
+.map .on .route{opacity:1;stroke-width:2.6}
+.map .ghost .route{opacity:.2}
 .map .ghost .stop{display:none}
 .map .stop{opacity:0;transition:opacity .4s}
 .map .on .stop{opacity:1}
-.map .stop circle{stroke:#0E0A06;stroke-width:1.5}
-.map .stop text{font:italic 12px "IM Fell English",Georgia,serif;fill:var(--title);paint-order:stroke;stroke:#0E0A06;stroke-width:3px}
+.map .stop circle{stroke:#1E160E;stroke-width:1.5}
+.map .stop text{font:italic 12.5px "IM Fell English",Georgia,serif;fill:var(--title);stroke-width:3px}
+.map .world,.map .euro{transition:opacity .5s}
+.map.eu .world{opacity:0;pointer-events:none}
+.map .euro{opacity:0;pointer-events:none}
+.map.eu .euro.show{opacity:1}
+.map .euro .front{fill:none;stroke:#C8553D;stroke-width:3;stroke-linejoin:round;stroke-dasharray:7 3 2 3;opacity:.95}
+.map .euro .front.area{fill:rgba(200,85,61,.18)}
+.map .euro .ftext{font:italic 15px "IM Fell English",Georgia,serif;fill:#F0B39F;stroke-width:4px}
+.map .euro .ftext.sub{font:12.5px "Alegreya Sans",system-ui,sans-serif;fill:#D9C9A8}
+.map .euro .area-t{font:italic 17px "IM Fell English",Georgia,serif;fill:#D9C9A8;stroke-width:3px;opacity:.85}
+.map .euro .leg{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.map .euro .leg.unknown{stroke-dasharray:4 5}
+.map .euro .leg.air{stroke-dasharray:1 4.5;stroke-width:3}
+.map .euro .pt{stroke:#1E160E;stroke-width:1}
+.map .euro .lead{stroke:#EFE3C8;stroke-width:.8;opacity:.7}
+.map .euro .badge circle{stroke:#1E160E;stroke-width:1.5}
+.map .euro .badge text{font:600 11.5px "Alegreya Sans",system-ui,sans-serif;fill:#1C130B;stroke:none}
+.map .euro .name{font:italic 13.5px "IM Fell English",Georgia,serif;fill:var(--title);stroke-width:3.5px}
+.map .euro .cross{stroke:#F0B39F;stroke-width:2.6;stroke-linecap:round}
+.map .ttl{position:absolute;left:14px;top:10px;margin:0;font:italic 18px/1.2 var(--fell);color:var(--title);text-shadow:0 1px 3px #000;opacity:0;transition:opacity .5s;pointer-events:none;max-width:60%}
+.map.eu .ttl{opacity:1}
+.map .zc{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.map .zc[hidden]{display:none}
+.map .zc .btn{background:rgba(24,17,11,.85);font-size:13.5px;padding:4px 11px}
 .map .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--faint);font:italic 18px var(--fell)}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .list li{border-radius:8px}
-.list button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:12px 14px;border-radius:8px;background:var(--panel);box-shadow:inset 0 0 0 1px #33271B;border-left:4px solid var(--c)}
-.list button:hover{background:var(--panel-2)}
+.list button:not(.btn):not(.zoom){all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:12px 14px;border-radius:8px;background:var(--panel);box-shadow:inset 0 0 0 1px #33271B;border-left:4px solid var(--c)}
+.list button:not(.btn):not(.zoom):hover{background:var(--panel-2)}
 .list li:has(> button[aria-pressed="true"]){background:#33261A;box-shadow:inset 0 0 0 1px var(--c)}
 .list li:has(> button[aria-pressed="true"]) > button{background:none;box-shadow:none;border-radius:8px 8px 0 0}
 .list .plate{display:none;padding:2px 14px 14px;border-left:4px solid var(--c);border-radius:0 0 0 8px}
@@ -731,19 +819,27 @@ jr_css = """
 .list .pics{display:grid;gap:12px}
 .list .plate figcaption{font-size:14px;line-height:1.4}
 .list .plate figcaption b{display:inline;font:inherit;font-style:normal}
+.list .eu-go{margin:0 0 10px}
+.list .itin{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:5px;font:14.5px/1.4 var(--sans);color:var(--dim)}
+.list .itin li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 6px;border-radius:0}
+.list .itin .k{grid-row:span 2;align-self:start;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c);color:#1C130B;font:600 11px/1 var(--sans);margin-top:1px}
+.list .itin .nonum .k{background:none;color:var(--dim);font-size:16px}
+.list .itin b{display:inline;font:inherit;color:var(--title)}
+.list .ctx{margin:0 0 12px;font:15px/1.5 var(--fell);color:var(--title);padding:10px 12px;background:rgba(200,85,61,.1);border-left:2px solid #C8553D}
+.list .ctx b{display:inline;font:inherit;font-style:italic;color:#F0B39F}
 .jr > div:first-child{position:sticky;top:12px}
 @media (max-width:900px){ .jr > div:first-child{position:static} }
 .list .plate .none{margin:0;font:italic 15px/1.4 var(--fell);color:var(--faint)}
 .list .lane-n{display:block;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font:15px/1.45 var(--sans);color:var(--amber-2)}
 .list .y{font:italic 16px var(--fell);color:var(--dim)}
-.list b{display:block;font:400 20px/1.25 var(--fell)}
+.list button b{display:block;font:400 20px/1.25 var(--fell)}
 .list .s{font-size:14px;color:var(--dim)}
-.list p{display:none;margin:8px 0 0;font:16.5px/1.5 var(--fell);color:var(--title)}
+.list button p{display:none;margin:8px 0 0;font:16.5px/1.5 var(--fell);color:var(--title)}
 .list [aria-pressed="true"] p{display:block}
-.list .n{display:block;margin-top:6px;font-size:13.5px;color:var(--dim)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--dim)}
 .legend svg{vertical-align:middle;margin-right:6px}
 @media (max-width:900px){ .jr{grid-template-columns:1fr} }
+@media (max-width:600px){ .map .ttl{font-size:14px} .map .zc .btn{font-size:12.5px;padding:3px 9px} }
 """
 def ship(j): return "<span class=\"s\">" + E(j["ship"]) + "</span>" if j["ship"] else ""
 def build_journeys():
@@ -753,22 +849,34 @@ def build_journeys():
     items = "".join(f'<li style="--c:{j["c"]}"><button type="button" data-j="{j["id"]}" aria-pressed="false"><span class="y">{E(j["y"])}</span><b>{E(j["who"])}</b>'
                     f'{ship(j)}<p>{E(j["t"])}{note(j)}</p></button>{vessel_plate(j["id"])}</li>' for j in JOURNEYS)
     body = f"""<div class="jr">
-  <div><div class="map" id="map"><div class="msg" id="msg">Loading the map…</div></div>
-    <div class="legend" aria-hidden="true"><span><svg width="34" height="14"><line x1="7" y1="7" x2="27" y2="7" stroke="#F2C97F" stroke-opacity=".16" stroke-width="14" stroke-linecap="round"/><line x1="2" y1="5" x2="32" y2="5" stroke="#D08A6E" stroke-width="1.6"/><line x1="2" y1="9" x2="32" y2="9" stroke="#F2C97F" stroke-width="1.6"/></svg>a route shared by several voyages, one strand each</span>
+  <div><div class="map" id="map"><div class="msg" id="msg">Loading the map…</div><p class="ttl" id="ttl"></p>
+      <div class="zc" id="zc" hidden><button class="btn" type="button" data-v="world" aria-pressed="true">World</button><button class="btn" type="button" data-v="eu" aria-pressed="false">Europe</button></div></div>
+    <div class="legend" aria-hidden="true"><span><svg width="34" height="14"><line x1="7" y1="7" x2="27" y2="7" stroke="#FFE2A8" stroke-opacity=".25" stroke-width="14" stroke-linecap="round"/><line x1="2" y1="5" x2="32" y2="5" stroke="#D08A6E" stroke-width="1.6"/><line x1="2" y1="9" x2="32" y2="9" stroke="#F2C97F" stroke-width="1.6"/></svg>a route shared by several voyages, one strand each</span>
       <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#D9A04E" stroke-width="2.4"/></svg>by sea or land</span>
       <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#D9A04E" stroke-width="2.4" stroke-dasharray="3 4"/></svg>route not recorded</span>
-      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#D9A04E" stroke-width="2.4" stroke-dasharray="1 3"/></svg>by air</span></div>
-    <p class="note">Routes follow the usual ports of the time; they are drawn to show the shape of each journey, not the exact track of the ship.</p></div>
+      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#D9A04E" stroke-width="2.4" stroke-dasharray="1 3"/></svg>by air</span>
+      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#C8553D" stroke-width="3" stroke-dasharray="7 3 2 3"/></svg>front line</span></div>
+    <p class="note">Routes follow the usual ports of the time; they are drawn to show the shape of each journey, not the exact track of the ship. Front lines are approximate.</p></div>
   <ol class="list" aria-label="Journeys">{items}<li style="--c:var(--rule)"><button type="button" data-j="all" aria-pressed="true"><b>All journeys</b><span class="s">Show every route at once</span></button></li></ol>
 </div>"""
     scripts = ('<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>'
                '<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>'
                '<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>')
-    js = "const J=" + json.dumps(JOURNEYS, ensure_ascii=False) + ";\nconst LANES=" + json.dumps(LANES, ensure_ascii=False) + """;
-const W=960,H=520, NS='http://www.w3.org/2000/svg';
-const proj=d3.geoNaturalEarth1().rotate([-75,0]).fitExtent([[6,6],[W-6,H-6]],{type:'Sphere'});
-const path=d3.geoPath(proj);
+    js = ("const J=" + json.dumps(JOURNEYS, ensure_ascii=False) + ";\nconst LANES=" + json.dumps(LANES, ensure_ascii=False)
+          + ";\nconst EU=" + json.dumps(EUROPE, ensure_ascii=False) + JOURNEYS_JS)
+    write("journeys", page("journeys", "Journeys", head("Across the world to Clara Street", "Journeys",
+          "The voyages that brought the family here, and the wars that took the men away. Pick a journey to follow it."), body, jr_css, js, scripts))
+JOURNEYS_JS = r""";
+const W=960,H=520, NS='http://www.w3.org/2000/svg', RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const proj=d3.geoNaturalEarth1(), path=d3.geoPath(proj);
+// the two views: the world, and a close-up for each war journey
+function stateFor(rot,fit){ proj.rotate(rot); fit?proj.fitExtent([[24,24],[W-24,H-24]],fit):proj.fitExtent([[6,6],[W-6,H-6]],{type:'Sphere'}); return {r:proj.rotate().slice(0,2),s:proj.scale(),t:proj.translate()}; }
+const WORLD=stateFor([-75,0]);
+const ZOOM={}; for(const k in EU){ const b=EU[k].box; ZOOM[k]=stateFor(EU[k].rot,{type:'MultiPoint',coordinates:[b[0],[b[1][0],b[0][1]],b[1],[b[0][0],b[1][1]]]}); }
+function setState(s){ proj.rotate(s.r).scale(s.s).translate(s.t); }
+setState(WORLD);
 const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
+const draws=[]; const redraw=()=>draws.forEach(f=>f());
 // a route as a projected line; off moves it sideways by off strands (3.4 px each), so voyages on one lane run side by side
 function strand(c,off){
   const pts=[];
@@ -778,43 +886,90 @@ function strand(c,off){
   const out=S?pts.map((p,i)=>{ const a=pts[Math.max(0,i-1)], b=pts[Math.min(pts.length-1,i+1)], dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy)||1; return [p[0]-dy/L*S,p[1]+dx/L*S]; }):pts;
   return 'M'+out.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L');
 }
-const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'World map of the family journeys'});
-el('path',{d:path({type:'Sphere'}),class:'sphere'},svg);
-el('path',{d:path(d3.geoGraticule10()),class:'grat'},svg);
-const landG=el('g',{},svg), laneG=el('g',{},svg), routesG=el('g',{},svg), labelG=el('g',{class:'lanelabel'},svg);
+const pathOf=(e,f)=>{ draws.push(()=>e.setAttribute('d',f())); };
+const at=(c,f)=>{ draws.push(()=>{ const [x,y]=proj(c); f(x,y); }); };
+const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Map of the family journeys'});
+pathOf(el('path',{class:'sphere'},svg),()=>path({type:'Sphere'}));
+pathOf(el('path',{class:'grat'},svg),()=>path(d3.geoGraticule10()));
+const landP=el('path',{class:'land'},svg); let landGeo=null, land50=null; pathOf(landP,()=>landGeo?path(land50||landGeo):'');
+const worldG=el('g',{class:'world'},svg), laneG=el('g',{},worldG), routesG=el('g',{},worldG), labelG=el('g',{class:'lanelabel'},worldG), euroG=el('g',{},svg);
 const lanes={};
-LANES.forEach(L=>{ lanes[L.id]=el('path',{d:strand(L.p,0),class:'lane'},laneG);
-  const [x,y]=proj(L.label); const t=el('text',{x,y,'text-anchor':L.anchor},labelG); t.textContent=L.name;
-  const s=el('text',{x,y:y+17,'text-anchor':L.anchor,class:'sub'},labelG); s.textContent=L.sub; });
+LANES.forEach(L=>{ const p=el('path',{class:'lane'},laneG); lanes[L.id]=p; pathOf(p,()=>strand(L.p,0));
+  const t=el('text',{'text-anchor':L.anchor},labelG); t.textContent=L.name;
+  const s=el('text',{'text-anchor':L.anchor,class:'sub'},labelG); s.textContent=L.sub;
+  at(L.label,(x,y)=>{ t.setAttribute('x',x); t.setAttribute('y',y); s.setAttribute('x',x); s.setAttribute('y',y+17); }); });
 const groups={};
 J.forEach(j=>{ const g=el('g',{'data-j':j.id},routesG); groups[j.id]=g;
-  j.legs.forEach(l=>{ const p=el('path',{d:strand(l.p,l.o),class:'route '+l.k,stroke:j.c},g); if(l.n){const t=el('title',{},p);t.textContent=l.n;} });
-  j.stops.forEach(([c,label],k)=>{ const [x,y]=proj(c); const s=el('g',{class:'stop'},g);
-    el('circle',{cx:x,cy:y,r:k===0||k===j.stops.length-1?4.5:3.2,fill:j.c},s);
-    const right = x < W-150; const t=el('text',{x:x+(right?8:-8),y:y+4,'text-anchor':right?'start':'end'},s); t.textContent=label; });
+  j.legs.forEach(l=>{ const p=el('path',{class:'route '+l.k,stroke:j.c},g); pathOf(p,()=>strand(l.p,l.o)); if(l.n){const t=el('title',{},p);t.textContent=l.n;} });
+  j.stops.forEach(([c,label],k)=>{ const s=el('g',{class:'stop'},g);
+    const ci=el('circle',{r:k===0||k===j.stops.length-1?4.5:3.2,fill:j.c},s), t=el('text',{},s); t.textContent=label;
+    at(c,(x,y)=>{ ci.setAttribute('cx',x); ci.setAttribute('cy',y); const right=x<W-150; t.setAttribute('x',x+(right?8:-8)); t.setAttribute('y',y+4); t.setAttribute('text-anchor',right?'start':'end'); }); });
 });
-const map=document.getElementById('map'); map.appendChild(svg);
+// the close-ups: front lines, areas, the legs in Europe and numbered places
+const euro={};
+for(const k in EU){ const e=EU[k], c=J.find(j=>j.id===k).c, g=el('g',{class:'euro'},euroG); euro[k]=g;
+  e.areas.forEach(([name,p])=>{ const t=el('text',{class:'area-t','text-anchor':'middle'},g); t.textContent=name; at(p,(x,y)=>{t.setAttribute('x',x);t.setAttribute('y',y);}); });
+  e.fronts.forEach(f=>{ const closed=f.p.length>2&&f.p[0][0]===f.p[f.p.length-1][0]&&f.p[0][1]===f.p[f.p.length-1][1];
+    const p=el('path',{class:'front'+(closed?' area':'')},g); pathOf(p,()=>strand(f.p,0)+(closed?'Z':''));
+    const t=el('text',{class:'ftext','text-anchor':f.anchor},g); t.textContent=f.label; const s=el('text',{class:'ftext sub','text-anchor':f.anchor},g); s.textContent=f.sub;
+    at(f.lp,(x,y)=>{ t.setAttribute('x',x); t.setAttribute('y',y); s.setAttribute('x',x); s.setAttribute('y',y+15); }); });
+  e.legs.forEach(l=>{ const p=el('path',{class:'leg '+l.k,stroke:c},g); pathOf(p,()=>strand(l.p,l.o)); if(l.n){const t=el('title',{},p);t.textContent=l.n;} });
+  e.stops.forEach(s=>{ const dot=el('circle',{class:'pt',r:3,fill:c},g), ln=el('line',{class:'lead'},g), b=el('g',{class:'badge'},g);
+    const bc=el('circle',{r:s.n?(s.n.length>1?10:8.5):4.5,fill:s.n?c:'#EFE3C8'},b), bt=el('text',{'text-anchor':'middle'},b); bt.textContent=s.n;
+    const nm=el('text',{class:'name'},g); nm.textContent=s.t; if(s.n==='12'){ nm.textContent=''; }
+    let cr=null; if(s.end){ cr=el('path',{class:'cross'},g); }
+    at(s.c,(x,y)=>{ const [dx,dy]=s.off, bx=x+dx, by=y+dy; dot.setAttribute('cx',x); dot.setAttribute('cy',y);
+      ln.setAttribute('x1',x); ln.setAttribute('y1',y); ln.setAttribute('x2',bx); ln.setAttribute('y2',by); ln.style.display=(dx||dy)?'':'none';
+      bc.setAttribute('cx',bx); bc.setAttribute('cy',by); bt.setAttribute('x',bx); bt.setAttribute('y',by+4);
+      const right=dx>=0; nm.setAttribute('x',bx+(right?13:-13)); nm.setAttribute('y',by+4.5); nm.setAttribute('text-anchor',right?'start':'end');
+      if(cr) cr.setAttribute('d',`M${x-6},${y-6}L${x+6},${y+6}M${x+6},${y-6}L${x-6},${y+6}`); }); });
+}
+const map=document.getElementById('map'); map.appendChild(svg); redraw();
+const ttl=document.getElementById('ttl'), zc=document.getElementById('zc'), zbs=[...zc.querySelectorAll('button')];
 fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json').then(r=>r.json()).then(w=>{
-  el('path',{d:path(topojson.feature(w,w.objects.land)),class:'land'},landG); document.getElementById('msg').remove();
+  landGeo=topojson.feature(w,w.objects.land); redraw(); document.getElementById('msg').remove();
 }).catch(()=>{ document.getElementById('msg').textContent='The coastlines could not be loaded; the routes are still shown.'; });
-const bs=[...document.querySelectorAll('[data-j]')].filter(b=>b.tagName==='BUTTON');
+// finer coastlines for the close-ups, loaded the first time one is opened
+let fine=null; const getFine=()=>fine||(fine=fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json').then(r=>r.json()).then(w=>{ land50=topojson.feature(w,w.objects.land); }).catch(()=>{}));
+let cur=WORLD, anim=0, view='world', sel='all', timer=null;
+function fly(to,done){
+  const from={r:proj.rotate().slice(0,2),s:proj.scale(),t:proj.translate()}; cancelAnimationFrame(anim);
+  if(RM){ setState(to); cur=to; redraw(); done&&done(); return; }
+  const t0=performance.now(), D=1700, e=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const step=now=>{ const k=e(Math.min(1,(now-t0)/D));
+    setState({r:[from.r[0]+(to.r[0]-from.r[0])*k, from.r[1]+(to.r[1]-from.r[1])*k], s:from.s*Math.pow(to.s/from.s,k), t:[from.t[0]+(to.t[0]-from.t[0])*k, from.t[1]+(to.t[1]-from.t[1])*k]});
+    redraw(); if(k<1) anim=requestAnimationFrame(step); else { cur=to; done&&done(); } };
+  anim=requestAnimationFrame(step);
+}
+function drawIn(paths){ if(RM) return; paths.forEach(p=>{ if(p.classList.contains('unknown')||p.classList.contains('air')) return; const L=p.getTotalLength();
+  p.style.transition='none'; p.style.strokeDasharray=L; p.style.strokeDashoffset=L; p.getBoundingClientRect();
+  p.style.transition='stroke-dashoffset 2.2s ease'; p.style.strokeDashoffset=0; setTimeout(()=>{p.style.strokeDasharray='';p.style.transition='';},2300); }); }
+function setView(v){
+  view=v; zbs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+  Object.values(euro).forEach(g=>g.classList.remove('show'));
+  if(v==='eu' && EU[sel]){ map.classList.add('eu'); ttl.textContent=EU[sel].title; getFine().then(redraw);
+    fly(ZOOM[sel],()=>{ redraw(); euro[sel].classList.add('show'); drawIn([...euro[sel].querySelectorAll('.leg')]); }); }
+  else { map.classList.remove('eu'); fly(WORLD); }
+}
+const bs=[...document.querySelectorAll('.list button[data-j]')];
 function pick(id){
+  sel=id; clearTimeout(timer);
   bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.j===id)));
+  zc.hidden=!EU[id];
+  if(view==='eu'){ map.classList.remove('eu'); Object.values(euro).forEach(g=>g.classList.remove('show')); view='world'; zbs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v==='world'))); cancelAnimationFrame(anim); setState(WORLD); cur=WORLD; redraw(); }
   // the other journeys stay on the map, faint, so a shared route shows as shared
   LANES.forEach(L=>lanes[L.id].classList.toggle('hi',L.who.includes(id)));
   Object.entries(groups).forEach(([k,g])=>{ const on=id==='all'||k===id; g.classList.toggle('on',on && id!=='all'); g.classList.toggle('ghost',!on);
-    if(on && id!=='all' && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-      g.querySelectorAll('.route').forEach(p=>{ const L=p.getTotalLength(); if(p.classList.contains('sea')||p.classList.contains('land')){
-        p.style.transition='none'; p.style.strokeDasharray=L; p.style.strokeDashoffset=L; p.getBoundingClientRect();
-        p.style.transition='stroke-dashoffset 2.4s ease'; p.style.strokeDashoffset=0; setTimeout(()=>{p.style.strokeDasharray='';p.style.transition='';},2500);} }); }
-  });
+    if(on && id!=='all') drawIn([...g.querySelectorAll('.route')]); });
   if(groups[id]) routesG.appendChild(groups[id]);
+  // a war journey: once the route has drawn, close in on Europe
+  if(EU[id]) timer=setTimeout(()=>{ if(sel===id && view==='world') setView('eu'); }, RM?600:2900);
 }
 bs.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.j)));
+zbs.forEach(b=>b.addEventListener('click',()=>{ clearTimeout(timer); setView(b.dataset.v); }));
+document.querySelectorAll('.eu-go').forEach(b=>b.addEventListener('click',()=>{ clearTimeout(timer); if(sel!==b.dataset.eu) pick(b.dataset.eu); clearTimeout(timer); setView('eu'); document.getElementById('map').scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); }));
 pick('all');
 """
-    write("journeys", page("journeys", "Journeys", head("Across the world to Clara Street", "Journeys",
-          "The voyages that brought the family here, and the wars that took the men away. Pick a journey to follow it."), body, jr_css, js, scripts))
 
 # ---------------------------------------------------------------- GALLERY
 ROLLS = [
