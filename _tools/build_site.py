@@ -877,6 +877,7 @@ const ZOOM={}; for(const k in EU){ const b=EU[k].box; ZOOM[k]=stateFor(EU[k].rot
 function setState(s){ proj.rotate(s.r).scale(s.s).translate(s.t); }
 setState(WORLD);
 const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
+let view='world';
 const draws=[]; const redraw=()=>draws.forEach(f=>f());
 // a route as a projected line; off moves it sideways by off strands (3.4 px each), so voyages on one lane run side by side
 function strand(c,off){
@@ -892,7 +893,9 @@ const at=(c,f)=>{ draws.push(()=>{ const [x,y]=proj(c); f(x,y); }); };
 const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Map of the family journeys'});
 pathOf(el('path',{class:'sphere'},svg),()=>path({type:'Sphere'}));
 pathOf(el('path',{class:'grat'},svg),()=>path(d3.geoGraticule10()));
-const landP=el('path',{class:'land'},svg); let landGeo=null, land50=null; let flying=false; pathOf(landP,()=>landGeo?path((!flying&&land50)||landGeo):'');
+const landP=el('path',{class:'land'},svg); let landGeo=null, land50=null; // Antarctica is left out of the turned globe: rotated far from the pole its ring is read inside out and floods the map
+const noAnt=f=>({type:'Feature',geometry:{type:'MultiPolygon',coordinates:(f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates).filter(p=>Math.max(...p[0].map(c=>c[1]))>-60)}});
+let flying=false, landNA=null; pathOf(landP,()=>!landGeo?'':path(view==='eu'||flying?((!flying&&land50)||landNA):landGeo));
 const worldG=el('g',{class:'world'},svg), laneG=el('g',{},worldG), routesG=el('g',{},worldG), labelG=el('g',{class:'lanelabel'},worldG), euroG=el('g',{},svg);
 const lanes={};
 LANES.forEach(L=>{ const p=el('path',{class:'lane'},laneG); lanes[L.id]=p; pathOf(p,()=>strand(L.p,0));
@@ -928,11 +931,11 @@ for(const k in EU){ const e=EU[k], c=J.find(j=>j.id===k).c, g=el('g',{class:'eur
 const map=document.getElementById('map'); map.appendChild(svg); redraw();
 const ttl=document.getElementById('ttl'), zc=document.getElementById('zc'), zbs=[...zc.querySelectorAll('button')];
 fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json').then(r=>r.json()).then(w=>{
-  landGeo=topojson.feature(w,w.objects.land); redraw(); document.getElementById('msg').remove();
+  landGeo=topojson.feature(w,w.objects.land); landNA=noAnt(landGeo); redraw(); document.getElementById('msg').remove();
 }).catch(()=>{ document.getElementById('msg').textContent='The coastlines could not be loaded; the routes are still shown.'; });
 // finer coastlines for the close-ups, loaded the first time one is opened
-let fine=null; const getFine=()=>fine||(fine=fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json').then(r=>r.json()).then(w=>{ land50=topojson.feature(w,w.objects.land); }).catch(()=>{}));
-let cur=WORLD, anim=0, view='world', sel='all', timer=null;
+let fine=null; const getFine=()=>fine||(fine=fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json').then(r=>r.json()).then(w=>{ land50=noAnt(topojson.feature(w,w.objects.land)); }).catch(()=>{}));
+let cur=WORLD, anim=0, sel='all', timer=null;
 function fly(to,done){ flying=false;
   const from={r:proj.rotate().slice(0,2),s:proj.scale(),t:proj.translate()}; cancelAnimationFrame(anim);
   if(RM){ setState(to); cur=to; redraw(); done&&done(); return; }
