@@ -727,22 +727,22 @@ EUROPE = {
    {"c": [-4.18, 50.37], "n": "12", "t": "Devonport", "d": "2 Jun 1919", "x": "sails home on the Beltana.", "off": [-16, 18]}],
   "ctx": "From late 1914 the Western Front ran in trenches from the Belgian coast to Switzerland. John's battery fought in Flanders in 1917, helped hold the line near Hazebrouck after the German spring offensive of 1918, and followed the Allied advance that began at Amiens on 8 August 1918 and ended with the Armistice on 11 November."},
  "johnjr": {
-  "title": "Britain and Italy, 1943–1944",
-  "box": [[-6, 35.6], [18.5, 54.6]], "rot": [-6, -45],
+  "title": "Italy, 1944",
+  "box": [[6.6, 35.7], [18.8, 46.4]], "rot": [-12.7, -41],
   "fronts": [{"p": [[13.76, 41.22], [13.83, 41.49], [13.95, 41.62], [14.1, 41.78], [14.2, 41.95], [14.3, 42.15], [14.4, 42.35]],
-              "label": "Gustav Line, May 1944", "sub": "the front across Italy", "lp": [14.75, 42.45], "anchor": "start"},
+              "label": "Gustav Line, May 1944", "sub": "the front across Italy", "lp": [14.62, 42.62], "anchor": "start"},
              {"p": [[12.5, 41.55], [12.62, 41.63], [12.8, 41.6], [12.9, 41.48], [12.82, 41.4], [12.6, 41.43], [12.5, 41.55]],
               "label": "Anzio beachhead", "sub": "", "lp": [12.35, 41.3], "anchor": "end"}],
-  "areas": [["German-held", [10.6, 44.25]], ["Allied-held", [16.2, 40.2]]],
+  "areas": [["German-held", [11.75, 45.45]], ["Allied-held", [16.5, 40.25]]],
   "legs": [{"p": [[-1.5, 52.5], [15.62, 41.55]], "k": "unknown", "n": "To Italy, early 1944: route not recorded"},
            {"p": [[15.62, 41.55], [8.83, 45.82]], "k": "air", "o": -0.6, "n": "Varese raid, night of 1–2 April 1944"},
            {"p": [[8.83, 45.82], [15.62, 41.55]], "k": "air", "o": -0.6, "n": "Back to Tortorella"},
            {"p": [[15.62, 41.55], [8.61, 44.91]], "k": "air", "n": "The last flight, 1 May 1944"}],
   "stops": [
-   {"c": [-1.5, 52.5], "n": "1", "t": "Britain", "d": "1943", "x": "further training; the places are not recorded.", "off": [0, 0]},
-   {"c": [15.62, 41.55], "n": "2", "t": "Tortorella, near Foggia", "d": "Feb 1944", "x": "joins the Wellingtons of No. 70 Squadron RAF.", "off": [0, 0]},
-   {"c": [8.83, 45.82], "n": "3", "t": "Varese", "d": "1–2 Apr 1944", "x": "captains Wellington \u201cD\u201d on a raid on a factory, with the crew he would die with.", "off": [-18, -14]},
-   {"c": [8.61, 44.91], "n": "4", "t": "Alessandria", "d": "1 May 1944", "x": "Wellington HE343, one of twelve sent against the railway yards, is shot down. He is 21.", "off": [-20, 14], "end": True},
+   {"c": [-1.5, 52.5], "n": "", "t": "Britain", "d": "1943", "x": "further training; the places are not recorded.", "off": [0, 0]},
+   {"c": [15.62, 41.55], "n": "1", "t": "Tortorella, near Foggia", "d": "Feb 1944", "x": "joins the Wellingtons of No. 70 Squadron RAF.", "off": [0, 0]},
+   {"c": [8.83, 45.82], "n": "2", "t": "Varese", "d": "1–2 Apr 1944", "x": "captains Wellington \u201cD\u201d on a raid on a factory, with the crew he would die with.", "off": [-18, -14]},
+   {"c": [8.61, 44.91], "n": "3", "t": "Alessandria", "d": "1 May 1944", "x": "Wellington HE343, one of twelve sent against the railway yards, is shot down. He is 21.", "off": [-20, 14], "end": True},
    {"c": [14.51, 35.9], "n": "", "t": "Malta", "d": "", "x": "his name is on the Malta Memorial; he has no known grave.", "off": [0, 0]}],
   "ctx": "By spring 1944 the Allies held the south of Italy. The front ran across the peninsula on the Gustav Line at Cassino, with a second front at Anzio. From the airfields round Foggia, RAF Wellingtons bombed the railways of northern Italy by night, to cut the German armies' supplies. Ten days after HE343 was lost the Allies attacked at Cassino; Rome fell on 4 June."},
 }
@@ -751,7 +751,7 @@ def europe_html(jid):
     if not e:
         return ""
     lis = "".join(f'<li{" class=nonum" if not s["n"] else ""}>' + (f'<span class="k">{s["n"]}</span>' if s["n"] else '<span class="k">·</span>')
-                  + f'<b>{E(s["t"])}</b>{", " + E(s["d"]) if s["d"] else ""}: {E(s["x"])}</li>' for s in EUROPE[jid]["stops"])
+                  + f'<span><b>{E(s["t"])}</b>{", " + E(s["d"]) if s["d"] else ""}: {E(s["x"])}</span></li>' for s in EUROPE[jid]["stops"])
     return (f'<button class="btn eu-go" type="button" data-eu="{jid}">Close up on Europe</button>'
             f'<ol class="itin" aria-label="In Europe">{lis}</ol><p class="ctx"><b>The war around them.</b> {E(e["ctx"])}</p>')
 def vessel_plate(jid):
@@ -807,6 +807,7 @@ jr_css = """
 .map .zc{position:absolute;right:10px;top:10px;display:flex;gap:6px}
 .map .zc[hidden]{display:none}
 .map .zc .btn{background:rgba(24,17,11,.85);font-size:13.5px;padding:4px 11px}
+.map .zc .btn[aria-pressed="true"]{background:var(--amber);color:#1C130B}
 .map .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--faint);font:italic 18px var(--fell)}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .list li{border-radius:8px}
@@ -822,7 +823,7 @@ jr_css = """
 .list .eu-go{margin:0 0 10px}
 .list .itin{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:5px;font:14.5px/1.4 var(--sans);color:var(--dim)}
 .list .itin li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 6px;border-radius:0}
-.list .itin .k{grid-row:span 2;align-self:start;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c);color:#1C130B;font:600 11px/1 var(--sans);margin-top:1px}
+.list .itin .k{align-self:start;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c);color:#1C130B;font:600 11px/1 var(--sans);margin-top:1px}
 .list .itin .nonum .k{background:none;color:var(--dim);font-size:16px}
 .list .itin b{display:inline;font:inherit;color:var(--title)}
 .list .ctx{margin:0 0 12px;font:15px/1.5 var(--fell);color:var(--title);padding:10px 12px;background:rgba(200,85,61,.1);border-left:2px solid #C8553D}
