@@ -677,7 +677,7 @@ LANES = [
 def lane_note(jid):
     for L in LANES:
         if jid in L["who"]:
-            others = [f'{j["who"]} in {j["y"]}' for j in JOURNEYS if j["id"] in L["who"] and j["id"] != jid]
+            others = [f'{j["who"].replace("The ", "the ", 1)} in {j["y"]}' for j in JOURNEYS if j["id"] in L["who"] and j["id"] != jid]
             names = others[0] if len(others) == 1 else ", ".join(others[:-1]) + " and " + others[-1]
             return f'Same route, {L["via"]}, as {names}' + (", both ways." if L["both"] else ".")
     return ""
