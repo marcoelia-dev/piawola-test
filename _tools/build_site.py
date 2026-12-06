@@ -704,8 +704,8 @@ EUROPE = {
   "fronts": [{"p": [[2.73, 51.15], [2.85, 51.05], [2.88, 50.97], [2.93, 50.9], [2.96, 50.84], [2.91, 50.79], [2.93, 50.73], [2.92, 50.66],
                     [2.85, 50.58], [2.78, 50.5], [2.8, 50.4], [2.78, 50.3], [2.75, 50.18], [2.7, 50.06], [2.72, 49.95], [2.8, 49.82],
                     [2.79, 49.7], [2.95, 49.58], [3.2, 49.45], [3.5, 49.42], [3.8, 49.42], [4.05, 49.27], [4.6, 49.22]],
-              "label": "The Western Front, 1915–17", "sub": "approximate line of the trenches", "lp": [3.35, 49.62], "anchor": "start"}],
-  "areas": [["England", [-2.9, 51.95]], ["France", [0.9, 49.75]], ["Belgium", [3.55, 51.05]], ["German-held", [3.45, 50.3]]],
+              "label": "The Western Front, 1915–17", "sub": "approximate line of the trenches", "lp": [3.75, 49.4], "anchor": "end"}],
+  "areas": [["England", [-3.2, 50.85]], ["France", [0.9, 49.75]], ["Belgium", [3.55, 51.05]], ["German-held", [3.45, 50.3]]],
   "legs": [{"p": [[-4.18, 50.37], [-1.81, 51.2], [-1.4, 50.9]], "k": "land"},
            {"p": [[-1.4, 50.9], [0.6, 50.3], [2.88, 50.69]], "k": "unknown", "n": "Across the Channel, Dec 1916: port not recorded"},
            {"p": [[2.88, 50.69], [2.9, 50.77], [2.98, 50.87], [2.54, 50.72], [2.66, 49.87]], "k": "land"},
@@ -869,7 +869,7 @@ def build_journeys():
           "The voyages that brought the family here, and the wars that took the men away. Pick a journey to follow it."), body, jr_css, js, scripts))
 JOURNEYS_JS = r""";
 const W=960,H=520, NS='http://www.w3.org/2000/svg', RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const proj=d3.geoNaturalEarth1(), path=d3.geoPath(proj);
+const proj=d3.geoNaturalEarth1().clipExtent([[-10,-10],[W+10,H+10]]), path=d3.geoPath(proj);
 // the two views: the world, and a close-up for each war journey
 function stateFor(rot,fit){ proj.rotate(rot); fit?proj.fitExtent([[24,24],[W-24,H-24]],fit):proj.fitExtent([[6,6],[W-6,H-6]],{type:'Sphere'}); return {r:proj.rotate().slice(0,2),s:proj.scale(),t:proj.translate()}; }
 const WORLD=stateFor([-75,0]);
@@ -892,7 +892,7 @@ const at=(c,f)=>{ draws.push(()=>{ const [x,y]=proj(c); f(x,y); }); };
 const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Map of the family journeys'});
 pathOf(el('path',{class:'sphere'},svg),()=>path({type:'Sphere'}));
 pathOf(el('path',{class:'grat'},svg),()=>path(d3.geoGraticule10()));
-const landP=el('path',{class:'land'},svg); let landGeo=null, land50=null; pathOf(landP,()=>landGeo?path(land50||landGeo):'');
+const landP=el('path',{class:'land'},svg); let landGeo=null, land50=null; let flying=false; pathOf(landP,()=>landGeo?path((!flying&&land50)||landGeo):'');
 const worldG=el('g',{class:'world'},svg), laneG=el('g',{},worldG), routesG=el('g',{},worldG), labelG=el('g',{class:'lanelabel'},worldG), euroG=el('g',{},svg);
 const lanes={};
 LANES.forEach(L=>{ const p=el('path',{class:'lane'},laneG); lanes[L.id]=p; pathOf(p,()=>strand(L.p,0));
@@ -933,13 +933,14 @@ fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json').then(r=>r
 // finer coastlines for the close-ups, loaded the first time one is opened
 let fine=null; const getFine=()=>fine||(fine=fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json').then(r=>r.json()).then(w=>{ land50=topojson.feature(w,w.objects.land); }).catch(()=>{}));
 let cur=WORLD, anim=0, view='world', sel='all', timer=null;
-function fly(to,done){
+function fly(to,done){ flying=false;
   const from={r:proj.rotate().slice(0,2),s:proj.scale(),t:proj.translate()}; cancelAnimationFrame(anim);
   if(RM){ setState(to); cur=to; redraw(); done&&done(); return; }
+  flying=true;
   const t0=performance.now(), D=1700, e=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   const step=now=>{ const k=e(Math.min(1,(now-t0)/D));
     setState({r:[from.r[0]+(to.r[0]-from.r[0])*k, from.r[1]+(to.r[1]-from.r[1])*k], s:from.s*Math.pow(to.s/from.s,k), t:[from.t[0]+(to.t[0]-from.t[0])*k, from.t[1]+(to.t[1]-from.t[1])*k]});
-    redraw(); if(k<1) anim=requestAnimationFrame(step); else { cur=to; done&&done(); } };
+    if(k<1){ redraw(); anim=requestAnimationFrame(step); } else { flying=false; cur=to; redraw(); done&&done(); } };
   anim=requestAnimationFrame(step);
 }
 function drawIn(paths){ if(RM) return; paths.forEach(p=>{ if(p.classList.contains('unknown')||p.classList.contains('air')) return; const L=p.getTotalLength();
