@@ -58,7 +58,7 @@ h3{font:400 22px/1.25 var(--fell);margin:0 0 4px;text-wrap:balance}
 
 /* a photograph or document in a film gate */
 .frame{margin:0;min-width:0}
-.frame .g{position:relative;overflow:hidden;border-radius:3.2% / 4.2%;background:#000;box-shadow:0 0 0 1px #000,0 18px 44px rgba(0,0,0,.5)}
+.frame .g{display:block;position:relative;overflow:hidden;border-radius:3.2% / 4.2%;background:#000;box-shadow:0 0 0 1px #000,0 18px 44px rgba(0,0,0,.5)}
 .frame .g::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(10,6,2,.5) 100%)}
 .frame img{display:block;width:100%;height:auto;filter:sepia(.55) contrast(1.08) brightness(.92)}
 .frame.doc img{filter:sepia(.25) contrast(1.02)}

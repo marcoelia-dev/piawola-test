@@ -89,7 +89,7 @@ QI = "State of Queensland, QImagery, CC BY 4.0"
 # ---------------------------------------------------------------- STORY
 REELS = [
  ("1", "Before 1862", "Country before the grant", [
-   "Long before it was a street address, this ground was Yuggera (Jagera) country. The Yerongpan clan held the sandy country between Brisbane and Ipswich. Oxley Creek, a few hundred metres east of the house, was Benarrawa, and early settlers reported bora rings where Corinda station now stands.",
+   "Long before it was a street address, this ground was Yuggera (Jagera) country. The Yerongpan clan held the sandy country between Brisbane and Ipswich. Oxley Creek, a few hundred metres east of the house, was Benarrawa, and early settlers reported a bora ring on the site of Corinda station, about 600 metres away.",
    "In 1823 John Oxley came up the river and described the reaches below Corinda as “low open forest, good Grass and Iron Bark Trees”. On 11 September 1851 Thomas Boyland took the grazing leases of 4,040 acres on and near Oxley's Creek, and the country became known as Boyland's Pocket."],
   [frame(IMG+"maps/1823_oxley_plan_river.jpg", "John Oxley's plan of the Brisbane River, 1823 to 1825", "<b>Plan of the River Brisbane,</b> John Oxley, 1823–25. National Library of Australia.", "doc"),
    frame(IMG+"docs/1823_oxley_field_book.jpg", "A page of John Oxley's field book, December 1823", "<b>Oxley's field book,</b> 2 December 1823, the reach below Corinda. Queensland State Archives.", "doc"),
@@ -190,7 +190,7 @@ CATS = {"land": ("Land", "var(--c-land)"), "region": ("Corinda", "var(--c-region
         "war": ("War", "var(--c-war)"), "house": ("House", "var(--c-house)"), "title": ("Title", "var(--c-title)"), "sale": ("Sale", "var(--c-sale)")}
 ERAS = [("Before the house", 1800, 1923), ("The Lawtons' house", 1924, 1947), ("Phyllis Lawton's house", 1948, 2001), ("Since 2002", 2002, 2100)]
 EVENTS = [
- ("before 1823", 1800, "land", "Yuggera country. The Yerongpan clan; Oxley Creek is Benarrawa; bora rings where Corinda station now stands."),
+ ("before 1823", 1800, "land", "Yuggera country. The Yerongpan clan; Oxley Creek is Benarrawa; a bora ring is reported on the site of Corinda station."),
  ("1823", 1823, "region", "John Oxley comes up the river and reports “rich lands & fine timber”."),
  ("11 Sep 1851", 1851, "land", "Thomas Boyland takes the leases of 4,040 acres on and near Oxley's Creek: Boyland's Pocket."),
  ("26 Feb 1862", 1862, "land", "Arthur Morley Francis buys Portion 98, 33 acres, at £1 1s an acre."),
@@ -418,7 +418,7 @@ def build_land():
              + frame(IMG+"maps/1919_rodmarton_clara_street_detail.jpg", "Clara Street on the 1919 Rodmarton Estate plan", "<b>Clara Street, 1919,</b> on the Rodmarton Estate plan. State Library of Queensland.", "doc")
              + offline("BCC Detail Plan 1511, 1950", "Council plan that names the house “Piawola”. Rights to be checked.") + '</div></section>')
     write("land", page("land", "Land", head("How a farm became a house block", "Land",
-          "One description, six layers of land: from Yuggera country to the 494 square metres the house stands on today.",
+          "One description, seven layers of land: from Yuggera country to the 494 square metres the house stands on today.",
           'Another version: <a href="/test6/">draft 6, the land</a>, on a survey sheet.'), body, land_css))
 
 # ---------------------------------------------------------------- MAPS
@@ -471,11 +471,11 @@ AERIALS = [
  ("1994", "1994", "The first colour survey here, five years before the 1999 photograph.", QI + "."),
 ]
 aer_css = """
-.proj{max-width:1100px;margin:30px auto 0}
+.proj{max-width:min(1100px,calc((100vh - 190px) * 4 / 3));min-width:min(100%,560px);margin:30px auto 0}
 .gate{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:3.2% / 4.2%;background:#000;box-shadow:0 0 0 1px #000,0 30px 80px rgba(0,0,0,.55)}
 .gate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.35) contrast(1.06);opacity:0;transition:opacity 1s}
 .gate img.on{opacity:1}
-.gate .yr{position:absolute;left:18px;top:12px;z-index:2;font:italic 400 clamp(40px,6vw,70px)/1 var(--fell);color:var(--title);text-shadow:0 2px 8px rgba(0,0,0,.9)}
+.gate .yr{position:absolute;right:22px;bottom:14px;z-index:2;font:italic 400 clamp(40px,6vw,70px)/1 var(--fell);color:var(--title);text-shadow:0 2px 8px rgba(0,0,0,.9)}
 .gate::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(10,6,2,.55) 100%);pointer-events:none}
 .under{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:baseline;margin-top:10px}
 .under p{margin:0;font:italic 17px/1.4 var(--fell);color:var(--dim);flex:1 1 300px}
