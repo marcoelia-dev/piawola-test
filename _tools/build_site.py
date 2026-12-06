@@ -636,29 +636,29 @@ def rev(a): return list(reversed(a))
 JOURNEYS = [
  {"id": "lawtons", "y": "1863–64", "who": "The Lawton family", "ship": "Light of the Age", "c": "#D08A6E",
   "t": "James Thomas Lawton, about 7, comes from Staffordshire with his parents, brother and sister. His father dies at sea and is buried on the voyage; the family lands at Brisbane in January 1864.",
-  "legs": [{"p": [[-2.0, 52.9], LONDON], "k": "land"}, {"p": [LONDON] + VIA_CAPE_OUT + [SYD, BRIS], "k": "sea", "n": "Sailing route of the time, via the Cape of Good Hope"}],
+  "legs": [{"p": [[-2.0, 52.9], LONDON], "k": "land"}, {"p": [LONDON] + VIA_CAPE_OUT + [SYD, BRIS], "k": "sea", "o": -0.5, "n": "Sailing route of the time, via the Cape of Good Hope"}],
   "stops": [[[-2.0, 52.9], "Staffordshire"], [BRIS, "Brisbane, Jan 1864"]]},
  {"id": "francis", "y": "1862", "who": "Arthur and Angela Francis", "ship": "", "c": "#C9A86A",
   "t": "The first buyers of Portion 98 come out from England in 1862 and camp in a tent at Corinda. After Arthur's death in 1902 the family goes home to West Hoathly, Sussex.",
-  "legs": [{"p": [[-0.05, 51.06], LONDON] + VIA_CAPE_OUT + [SYD, BRIS], "k": "sea", "n": "Route not recorded: the usual way, via the Cape"}],
+  "legs": [{"p": [[-0.05, 51.06], LONDON] + VIA_CAPE_OUT + [SYD, BRIS], "k": "sea", "o": -1.5, "n": "Route not recorded: the usual way, via the Cape"}],
   "stops": [[[-0.05, 51.06], "West Hoathly, Sussex"], [[152.97, -27.53], "Corinda, 1862"]]},
  {"id": "john1916", "y": "1916–19", "who": "John Lawton", "ship": "HMAT Argyllshire; home on the Beltana", "c": "#8E9DB0",
   "t": "Gunner No. 21080 embarks at Sydney on 11 May 1916 and joins the 45th Battery, 12th Army Field Artillery Brigade, on the Western Front. The brigade fought at Messines in 1917, in Flanders and on the Somme in 1918. He is home on the Beltana in July 1919.",
-  "legs": [{"p": [BRIS, SYD], "k": "land"}, {"p": [SYD] + rev(VIA_SUEZ_OUT) + [PLYM], "k": "sea", "n": "Usual troopship route via Colombo and Suez; the exact route is not recorded"},
+  "legs": [{"p": [BRIS, SYD], "k": "land"}, {"p": [SYD] + rev(VIA_SUEZ_OUT) + [PLYM], "k": "sea", "o": -1.5, "n": "Usual troopship route via Colombo and Suez; the exact route is not recorded"},
            {"p": [PLYM, [1.85, 50.95], [2.88, 50.77], [2.53, 50.72], [2.67, 49.88]], "k": "land"},
-           {"p": [PLYM] + VIA_SUEZ_OUT + [SYD, BRIS], "k": "unknown", "n": "Return on the Beltana, 1919: route not recorded"}],
+           {"p": [PLYM] + VIA_SUEZ_OUT + [SYD, BRIS], "k": "unknown", "o": 0.5, "n": "Return on the Beltana, 1919: route not recorded"}],
   "stops": [[SYD, "Sydney, 11 May 1916"], [[2.88, 50.77], "Messines, 1917"], [[2.53, 50.72], "Hazebrouck, 1918"], [[2.67, 49.88], "The Somme, Aug 1918"], [BRIS, "Home, July 1919"]]},
  {"id": "dorothy", "y": "1920", "who": "Dorothy Mary Stainer", "ship": "Euripides", "c": "#E0A9B0",
   "t": "Widowed in the war, the Bristol schoolmistress sails from London on 31 March 1920. Seven weeks later she marries John Lawton at Waverley, Sydney.",
-  "legs": [{"p": [[-2.59, 51.45], LONDON], "k": "land"}, {"p": [LONDON] + VIA_CAPE_OUT + [SYD], "k": "sea", "n": "Aberdeen Line, via the Cape"}, {"p": [SYD, [153.07, -28.0]], "k": "land"}],
+  "legs": [{"p": [[-2.59, 51.45], LONDON], "k": "land"}, {"p": [LONDON] + VIA_CAPE_OUT + [SYD], "k": "sea", "o": 0.5, "n": "Aberdeen Line, via the Cape"}, {"p": [SYD, [153.07, -28.0]], "k": "land"}],
   "stops": [[[-2.59, 51.45], "Bristol"], [LONDON, "London, 31 Mar 1920"], [SYD, "Waverley, 18 May 1920"], [[153.07, -28.0], "Canungra"]]},
  {"id": "phyllis", "y": "1920", "who": "Phyllis Nicholas", "ship": "Themistocles", "c": "#F2C97F",
   "t": "Orphaned at eight, Phyllis, 9, and her brother Oliver, 10, sail alone, third class, from London on 2 July 1920. Their aunt in Oxley has paid £10 for their passages. They land at Brisbane on 27 August.",
-  "legs": [{"p": [[-3.34, 51.68], LONDON], "k": "land"}, {"p": [LONDON] + VIA_CAPE_OUT + [SYD, BRIS], "k": "sea", "n": "Aberdeen Line, via the Cape"}],
+  "legs": [{"p": [[-3.34, 51.68], LONDON], "k": "land"}, {"p": [LONDON] + VIA_CAPE_OUT + [SYD, BRIS], "k": "sea", "o": 1.5, "n": "Aberdeen Line, via the Cape"}],
   "stops": [[[-3.34, 51.68], "Mountain Ash, Wales"], [LONDON, "London, 2 Jul 1920"], [BRIS, "Brisbane, 27 Aug 1920"]]},
  {"id": "ruth1937", "y": "1937", "who": "Ruth Herbert Lawton", "ship": "Orama out, Jervis Bay home", "c": "#B7A3C9",
   "t": "At 81, widowed, John's mother travels alone to England for the Coronation and back. She is home in Brisbane on 19 July 1937.",
-  "legs": [{"p": [BRIS, SYD] + rev(VIA_SUEZ_OUT) + [PLYM, LONDON], "k": "sea", "n": "Out on the Orama, via Suez"}, {"p": [LONDON, PLYM] + VIA_SUEZ_OUT + [SYD, BRIS], "k": "unknown", "n": "Home on the Jervis Bay; route not recorded"}],
+  "legs": [{"p": [BRIS, SYD] + rev(VIA_SUEZ_OUT) + [PLYM, LONDON], "k": "sea", "o": 0.5, "n": "Out on the Orama, via Suez"}, {"p": [LONDON, PLYM] + VIA_SUEZ_OUT + [SYD, BRIS], "k": "unknown", "o": -1.5, "n": "Home on the Jervis Bay; route not recorded"}],
   "stops": [[BRIS, "Brisbane, March 1937"], [LONDON, "London, the Coronation"], [SYD, "Sydney, 15 Jul 1937"]]},
  {"id": "johnjr", "y": "1941–44", "who": "John Lawton Jr", "ship": "", "c": "#D9A04E",
   "t": "He enlists in Brisbane in November 1941, learns to fly at Narromine and Bundaberg, goes to Britain in 1943 and joins No. 70 Squadron in Italy in February 1944. On 1 May 1944 his Wellington leaves Tortorella for Alessandria and does not come back.",
@@ -666,6 +666,38 @@ JOURNEYS = [
            {"p": [[-1.5, 52.5], [15.6, 41.55]], "k": "unknown", "n": "To Italy, February 1944"}, {"p": [[15.6, 41.55], [8.6, 44.9]], "k": "air", "n": "The last flight, 1 May 1944"}],
   "stops": [[BRIS, "Brisbane, Nov 1941"], [[148.24, -32.23], "Narromine"], [[152.35, -24.87], "Bundaberg"], [[-1.5, 52.5], "Britain, 1943"], [[15.6, 41.55], "Tortorella, Foggia"], [[8.6, 44.9], "Alessandria, 1 May 1944"]]},
 ]
+# Shared sea lanes: several journeys followed the same route. Each journey's leg on a lane is drawn as its own
+# strand ("o" = which strand, in steps of about 3 px), side by side like cables, over a faint band for the lane.
+LANES = [
+ {"id": "cape", "name": "The Cape route", "sub": "4 voyages, 1862–1920", "via": "round the Cape", "both": False,
+  "p": [LONDON] + VIA_CAPE_OUT + [SYD], "label": [-15, -21], "anchor": "end", "who": ["francis", "lawtons", "dorothy", "phyllis"]},
+ {"id": "suez", "name": "The Suez route", "sub": "4 voyages, 1916–1937", "via": "through Suez", "both": True,
+  "p": [PLYM] + VIA_SUEZ_OUT + [SYD], "label": [71, -9], "anchor": "middle", "who": ["john1916", "ruth1937"]},
+]
+def lane_note(jid):
+    for L in LANES:
+        if jid in L["who"]:
+            others = [f'{j["who"]} in {j["y"]}' for j in JOURNEYS if j["id"] in L["who"] and j["id"] != jid]
+            names = others[0] if len(others) == 1 else ", ".join(others[:-1]) + " and " + others[-1]
+            return f'Same route, {L["via"]}, as {names}' + (", both ways." if L["both"] else ".")
+    return ""
+# The vessel for each journey: web copies of out-of-copyright photographs only.
+VESSELS = {
+ "lawtons": [], "francis": [],
+ "john1916": [(IMG+"photos/awm_h18784_argyllshire.jpg", "HMAT Argyllshire", "Out in 1916. Australian War Memorial H18784"),
+              (IMG+"photos/awm_h02219_beltana.jpg", "The Beltana", "Home in 1919, here at Pinkenba, Brisbane. Australian War Memorial H02219")],
+ "dorothy": [(IMG+"photos/ss_euripides.jpg", "The Euripides", "Aberdeen Line. State Library of Queensland")],
+ "phyllis": [(IMG+"photos/ss_themistocles_bulimba.jpg", "The Themistocles", "At Bulimba Wharf, Brisbane. State Library of Queensland")],
+ "ruth1937": [(IMG+"photos/1937_ruth_lawton_jervis_bay.jpg", "Ruth on the Jervis Bay", "Home in July 1937. Telegraph, 19 Jul 1937")],
+ "johnjr": [(IMG+"photos/iwm_cna2830_70sqn_wellington.jpg", "A No. 70 Squadron Wellington", "Tortorella, 1944; not HE343 itself. Imperial War Museum CNA 2830")],
+}
+NO_VESSEL = {"lawtons": "No picture of the Light of the Age found yet.", "francis": "Their ship is not recorded."}
+def vessel_plate(jid):
+    v = VESSELS.get(jid, [])
+    if not v:
+        return f'<div class="plate"><p class="none">{E(NO_VESSEL.get(jid, ""))}</p></div>'
+    figs = "".join(frame(src, name, f"<b>{E(name)}.</b> {E(cr)}.", "fit") for src, name, cr in v)
+    return f'<div class="plate"><div class="pics">{figs}</div></div>'
 jr_css = """
 .jr{max-width:1260px;margin:30px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:22px;align-items:start}
 .map{position:relative;background:#0E0A06;border-radius:3.2% / 5%;overflow:hidden;box-shadow:0 0 0 1px #000,0 30px 80px rgba(0,0,0,.55)}
@@ -673,19 +705,33 @@ jr_css = """
 .map .land{fill:#3A2C1D;stroke:#4E3B27;stroke-width:.5}
 .map .grat{fill:none;stroke:#2A1F14;stroke-width:.5}
 .map .sphere{fill:#120D08}
-.map .route{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.28;transition:opacity .4s}
+.map .lane{fill:none;stroke:#F2C97F;stroke-width:22;stroke-linecap:round;stroke-linejoin:round;opacity:.07}
+.map .lane.hi{opacity:.16}
+.map .lanelabel text{font:italic 17px "IM Fell English",Georgia,serif;fill:var(--title);paint-order:stroke;stroke:#0E0A06;stroke-width:4px}
+.map .lanelabel text.sub{font:13px "Alegreya Sans",system-ui,sans-serif;fill:var(--dim)}
+.map .route{fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.85;transition:opacity .4s}
 .map .route.unknown{stroke-dasharray:3 4}
 .map .route.air{stroke-dasharray:1 3;stroke-width:2.4}
 .map .on .route{opacity:1;stroke-width:2.4}
+.map .ghost .route{opacity:.16}
+.map .ghost .stop{display:none}
 .map .stop{opacity:0;transition:opacity .4s}
 .map .on .stop{opacity:1}
 .map .stop circle{stroke:#0E0A06;stroke-width:1.5}
 .map .stop text{font:italic 12px "IM Fell English",Georgia,serif;fill:var(--title);paint-order:stroke;stroke:#0E0A06;stroke-width:3px}
 .map .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--faint);font:italic 18px var(--fell)}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.list li{border-radius:8px}
 .list button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:12px 14px;border-radius:8px;background:var(--panel);box-shadow:inset 0 0 0 1px #33271B;border-left:4px solid var(--c)}
 .list button:hover{background:var(--panel-2)}
-.list button[aria-pressed="true"]{background:#33261A;box-shadow:inset 0 0 0 1px var(--c)}
+.list li:has(> button[aria-pressed="true"]){background:#33261A;box-shadow:inset 0 0 0 1px var(--c)}
+.list li:has(> button[aria-pressed="true"]) > button{background:none;box-shadow:none;border-radius:8px 8px 0 0}
+.list .plate{display:none;padding:2px 14px 14px;border-left:4px solid var(--c);border-radius:0 0 0 8px}
+.list li:has(> button[aria-pressed="true"]) .plate{display:block}
+.list .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}
+.list .plate figcaption{font-size:14px;line-height:1.4}
+.list .plate .none{margin:0;font:italic 15px/1.4 var(--fell);color:var(--faint)}
+.list .lane-n{display:block;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font:15px/1.45 var(--sans);color:var(--amber-2)}
 .list .y{font:italic 16px var(--fell);color:var(--dim)}
 .list b{display:block;font:400 20px/1.25 var(--fell)}
 .list .s{font-size:14px;color:var(--dim)}
@@ -698,31 +744,48 @@ jr_css = """
 """
 def ship(j): return "<span class=\"s\">" + E(j["ship"]) + "</span>" if j["ship"] else ""
 def build_journeys():
-    items = "".join(f'<li><button type="button" data-j="{j["id"]}" aria-pressed="false" style="--c:{j["c"]}"><span class="y">{E(j["y"])}</span><b>{E(j["who"])}</b>'
-                    f'{ship(j)}<p>{E(j["t"])}</p></button></li>' for j in JOURNEYS)
+    def note(j):
+        n = lane_note(j["id"])
+        return f'<span class="lane-n">{E(n)}</span>' if n else ""
+    items = "".join(f'<li style="--c:{j["c"]}"><button type="button" data-j="{j["id"]}" aria-pressed="false"><span class="y">{E(j["y"])}</span><b>{E(j["who"])}</b>'
+                    f'{ship(j)}<p>{E(j["t"])}{note(j)}</p></button>{vessel_plate(j["id"])}</li>' for j in JOURNEYS)
     body = f"""<div class="jr">
   <div><div class="map" id="map"><div class="msg" id="msg">Loading the map…</div></div>
-    <div class="legend" aria-hidden="true"><span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#D9A04E" stroke-width="2.4"/></svg>by sea or land</span>
+    <div class="legend" aria-hidden="true"><span><svg width="34" height="14"><line x1="7" y1="7" x2="27" y2="7" stroke="#F2C97F" stroke-opacity=".16" stroke-width="14" stroke-linecap="round"/><line x1="2" y1="5" x2="32" y2="5" stroke="#D08A6E" stroke-width="1.6"/><line x1="2" y1="9" x2="32" y2="9" stroke="#F2C97F" stroke-width="1.6"/></svg>a route shared by several voyages, one strand each</span>
+      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#D9A04E" stroke-width="2.4"/></svg>by sea or land</span>
       <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#D9A04E" stroke-width="2.4" stroke-dasharray="3 4"/></svg>route not recorded</span>
       <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#D9A04E" stroke-width="2.4" stroke-dasharray="1 3"/></svg>by air</span></div>
     <p class="note">Routes follow the usual ports of the time; they are drawn to show the shape of each journey, not the exact track of the ship.</p></div>
-  <ol class="list" aria-label="Journeys">{items}<li><button type="button" data-j="all" aria-pressed="true" style="--c:var(--rule)"><b>All journeys</b><span class="s">Show every route at once</span></button></li></ol>
+  <ol class="list" aria-label="Journeys">{items}<li style="--c:var(--rule)"><button type="button" data-j="all" aria-pressed="true"><b>All journeys</b><span class="s">Show every route at once</span></button></li></ol>
 </div>"""
     scripts = ('<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>'
                '<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>'
                '<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>')
-    js = "const J=" + json.dumps(JOURNEYS, ensure_ascii=False) + """;
+    js = "const J=" + json.dumps(JOURNEYS, ensure_ascii=False) + ";\nconst LANES=" + json.dumps(LANES, ensure_ascii=False) + """;
 const W=960,H=520, NS='http://www.w3.org/2000/svg';
 const proj=d3.geoNaturalEarth1().rotate([-75,0]).fitExtent([[6,6],[W-6,H-6]],{type:'Sphere'});
 const path=d3.geoPath(proj);
 const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
+// a route as a projected line; off moves it sideways by off strands (3.4 px each), so voyages on one lane run side by side
+function strand(c,off){
+  const pts=[];
+  for(let i=0;i<c.length-1;i++){ const ip=d3.geoInterpolate(c[i],c[i+1]), n=Math.max(2,Math.ceil(d3.geoDistance(c[i],c[i+1])*90/Math.PI));
+    for(let k=i?1:0;k<=n;k++) pts.push(proj(ip(k/n))); }
+  const S=3.4*(off||0);
+  const out=S?pts.map((p,i)=>{ const a=pts[Math.max(0,i-1)], b=pts[Math.min(pts.length-1,i+1)], dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy)||1; return [p[0]-dy/L*S,p[1]+dx/L*S]; }):pts;
+  return 'M'+out.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L');
+}
 const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'World map of the family journeys'});
 el('path',{d:path({type:'Sphere'}),class:'sphere'},svg);
 el('path',{d:path(d3.geoGraticule10()),class:'grat'},svg);
-const landG=el('g',{},svg), routesG=el('g',{},svg);
+const landG=el('g',{},svg), laneG=el('g',{},svg), routesG=el('g',{},svg), labelG=el('g',{class:'lanelabel'},svg);
+const lanes={};
+LANES.forEach(L=>{ lanes[L.id]=el('path',{d:strand(L.p,0),class:'lane'},laneG);
+  const [x,y]=proj(L.label); const t=el('text',{x,y,'text-anchor':L.anchor},labelG); t.textContent=L.name;
+  const s=el('text',{x,y:y+17,'text-anchor':L.anchor,class:'sub'},labelG); s.textContent=L.sub; });
 const groups={};
 J.forEach(j=>{ const g=el('g',{'data-j':j.id},routesG); groups[j.id]=g;
-  j.legs.forEach(l=>{ const p=el('path',{d:path({type:'LineString',coordinates:l.p}),class:'route '+l.k,stroke:j.c},g); if(l.n){const t=el('title',{},p);t.textContent=l.n;} });
+  j.legs.forEach(l=>{ const p=el('path',{d:strand(l.p,l.o),class:'route '+l.k,stroke:j.c},g); if(l.n){const t=el('title',{},p);t.textContent=l.n;} });
   j.stops.forEach(([c,label],k)=>{ const [x,y]=proj(c); const s=el('g',{class:'stop'},g);
     el('circle',{cx:x,cy:y,r:k===0||k===j.stops.length-1?4.5:3.2,fill:j.c},s);
     const right = x < W-150; const t=el('text',{x:x+(right?8:-8),y:y+4,'text-anchor':right?'start':'end'},s); t.textContent=label; });
@@ -734,7 +797,9 @@ fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json').then(r=>r
 const bs=[...document.querySelectorAll('[data-j]')].filter(b=>b.tagName==='BUTTON');
 function pick(id){
   bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.j===id)));
-  Object.entries(groups).forEach(([k,g])=>{ const on=id==='all'||k===id; g.classList.toggle('on',on && id!=='all'); g.style.display=on?'':'none';
+  // the other journeys stay on the map, faint, so a shared route shows as shared
+  LANES.forEach(L=>lanes[L.id].classList.toggle('hi',L.who.includes(id)));
+  Object.entries(groups).forEach(([k,g])=>{ const on=id==='all'||k===id; g.classList.toggle('on',on && id!=='all'); g.classList.toggle('ghost',!on);
     if(on && id!=='all' && !matchMedia('(prefers-reduced-motion: reduce)').matches){
       g.querySelectorAll('.route').forEach(p=>{ const L=p.getTotalLength(); if(p.classList.contains('sea')||p.classList.contains('land')){
         p.style.transition='none'; p.style.strokeDasharray=L; p.style.strokeDashoffset=L; p.getBoundingClientRect();
