@@ -728,7 +728,7 @@ EUROPE = {
   "ctx": "From late 1914 the Western Front ran in trenches from the Belgian coast to Switzerland. John's battery fought in Flanders in 1917, helped hold the line near Hazebrouck after the German spring offensive of 1918, and followed the Allied advance that began at Amiens on 8 August 1918 and ended with the Armistice on 11 November."},
  "johnjr": {
   "title": "Italy, 1944",
-  "box": [[6.6, 35.7], [18.8, 46.4]], "rot": [-12.7, -41],
+  "box": [[6.6, 35.7], [18.8, 46.4]], "rot": [-0.5, -41],
   "fronts": [{"p": [[13.76, 41.22], [13.83, 41.49], [13.95, 41.62], [14.1, 41.78], [14.2, 41.95], [14.3, 42.15], [14.4, 42.35]],
               "label": "Gustav Line, May 1944", "sub": "the front across Italy", "lp": [14.62, 42.62], "anchor": "start"},
              {"p": [[12.5, 41.55], [12.62, 41.63], [12.8, 41.6], [12.9, 41.48], [12.82, 41.4], [12.6, 41.43], [12.5, 41.55]],
