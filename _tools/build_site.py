@@ -728,8 +728,11 @@ jr_css = """
 .list li:has(> button[aria-pressed="true"]) > button{background:none;box-shadow:none;border-radius:8px 8px 0 0}
 .list .plate{display:none;padding:2px 14px 14px;border-left:4px solid var(--c);border-radius:0 0 0 8px}
 .list li:has(> button[aria-pressed="true"]) .plate{display:block}
-.list .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}
+.list .pics{display:grid;gap:12px}
 .list .plate figcaption{font-size:14px;line-height:1.4}
+.list .plate figcaption b{display:inline;font:inherit;font-style:normal}
+.jr > div:first-child{position:sticky;top:12px}
+@media (max-width:900px){ .jr > div:first-child{position:static} }
 .list .plate .none{margin:0;font:italic 15px/1.4 var(--fell);color:var(--faint)}
 .list .lane-n{display:block;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font:15px/1.45 var(--sans);color:var(--amber-2)}
 .list .y{font:italic 16px var(--fell);color:var(--dim)}
