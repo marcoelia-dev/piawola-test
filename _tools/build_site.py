@@ -733,7 +733,7 @@ EUROPE = {
               "label": "Gustav Line, May 1944", "sub": "the front across Italy", "lp": [13.55, 40.9], "anchor": "end"},
              {"p": [[12.5, 41.55], [12.62, 41.63], [12.8, 41.6], [12.9, 41.48], [12.82, 41.4], [12.6, 41.43], [12.5, 41.55]],
               "label": "Anzio beachhead", "sub": "", "lp": [12.3, 41.85], "anchor": "end"}],
-  "areas": [["German-held", [12.2, 46.35]], ["Allied-held", [16.5, 40.25]], ["Hungary", [20.9, 46.55]], ["Bulgaria", [24.6, 43.45]]],
+  "areas": [["German-held", [12.2, 46.35]], ["Allied-held", [16.1, 39.45]], ["Hungary", [20.9, 46.55]], ["Bulgaria", [24.6, 43.45]]],
   "legs": [{"p": [[-1.5, 52.5], [15.62, 41.55]], "k": "unknown", "n": "To Italy, early 1944: route not recorded"},
            {"p": [[15.62, 41.55], [23.32, 42.7]], "k": "air", "o": -0.6, "n": "Sofia raid, night of 15–16 March 1944"},
            {"p": [[15.62, 41.55], [23.32, 42.7]], "k": "air", "o": 0.6, "n": "Sofia raid, night of 29–30 March 1944"},
