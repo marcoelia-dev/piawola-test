@@ -869,7 +869,7 @@ def build_journeys():
           "The voyages that brought the family here, and the wars that took the men away. Pick a journey to follow it."), body, jr_css, js, scripts))
 JOURNEYS_JS = r""";
 const W=960,H=520, NS='http://www.w3.org/2000/svg', RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const proj=d3.geoNaturalEarth1().clipExtent([[-10,-10],[W+10,H+10]]), path=d3.geoPath(proj);
+const proj=d3.geoNaturalEarth1(), path=d3.geoPath(proj);
 // the two views: the world, and a close-up for each war journey
 function stateFor(rot,fit){ proj.rotate(rot); fit?proj.fitExtent([[24,24],[W-24,H-24]],fit):proj.fitExtent([[6,6],[W-6,H-6]],{type:'Sphere'}); return {r:proj.rotate().slice(0,2),s:proj.scale(),t:proj.translate()}; }
 const WORLD=stateFor([-75,0]);
