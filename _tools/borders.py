@@ -1,5 +1,6 @@
 import json, sys, collections
 src, out, x0, y0, x1, y1 = sys.argv[1], sys.argv[2], *map(float, sys.argv[3:7])
+drop = sys.argv[7].split("|") if len(sys.argv) > 7 else None  # e.g. "France|German Empire|48.5": that border is redrawn by hand
 g = json.load(open(src, encoding="utf-8"))
 R = lambda c: (round(c[0], 3), round(c[1], 3))
 inb = lambda p: x0 <= p[0] <= x1 and y0 <= p[1] <= y1
@@ -16,6 +17,8 @@ for i, f in enumerate(g["features"]):
                 if a != b and (inb(a) or inb(b)):
                     segs[frozenset((a, b))].add(i)
 shared = [tuple(s) for s, owners in segs.items() if len(owners) >= 2 and len(s) == 2]
+if drop:
+    shared = [sg for sg in shared if not ({names[o] for o in segs[frozenset(sg)]} == {drop[0], drop[1]} and min(sg[0][1], sg[1][1]) > float(drop[2]))]
 pairs = collections.Counter(tuple(sorted(str(names[o]) for o in segs[frozenset(s)])) for s in shared)
 # join shared segments into polylines
 adj = collections.defaultdict(list)
