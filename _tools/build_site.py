@@ -866,7 +866,7 @@ jr_css = """
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--dim)}
 .legend svg{vertical-align:middle;margin-right:6px}
 @media (max-width:900px){ .jr{grid-template-columns:1fr} }
-@media (max-width:600px){ .map .ttl{font-size:14px} .map .zc .btn{font-size:12.5px;padding:3px 9px} }
+@media (max-width:600px){ .map .ttl{font-size:14px} .map .ttl small{display:none} .map .zc .btn{font-size:12.5px;padding:3px 9px} }
 """
 def ship(j): return "<span class=\"s\">" + E(j["ship"]) + "</span>" if j["ship"] else ""
 def build_journeys():
