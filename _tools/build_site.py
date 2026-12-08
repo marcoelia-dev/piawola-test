@@ -980,7 +980,7 @@ for(const k in EU){ const e=EU[k], c=J.find(j=>j.id===k).c, g=el('g',{class:'eur
   const cg=el('g',{'clip-path':`url(#lc-${k})`},g), byName={};
   e.countries.forEach(c=>{ const geo={type:'MultiPolygon',coordinates:c.c.map(rewind)}; byName[c.n]=byName[c.n]?{type:'MultiPolygon',coordinates:byName[c.n].coordinates.concat(geo.coordinates)}:geo; const p=el('path',{class:'ctry',fill:GC[c.g]},cg); heavy(()=>p.setAttribute('d',path(geo))); });
   (e.zones||[]).forEach((z,i)=>{ const geo={type:'MultiPolygon',coordinates:z.p.map(r=>rewind([r]))}, p=el('path',{class:'ctry',fill:GC[z.g]},cg); heavy(()=>p.setAttribute('d',path(geo)));
-    if(z.seam){ const sm=el('path',{fill:'none',stroke:z.seam.c,'stroke-width':2.5,'stroke-linejoin':'round'},cg); heavy(()=>sm.setAttribute('d',path({type:'LineString',coordinates:z.seam.p})))); }
+    if(z.seam){ const sm=el('path',{fill:'none',stroke:z.seam.c,'stroke-width':2.5,'stroke-linejoin':'round'},cg); heavy(()=>sm.setAttribute('d',path({type:'LineString',coordinates:z.seam.p}))); }
     if(!z.clip) return; const cp=el('clipPath',{id:`zc-${k}-${i}`},defs), cpp=el('path',{},cp); p.setAttribute('clip-path',`url(#zc-${k}-${i})`); heavy(()=>cpp.setAttribute('d',path(byName[z.clip]))); });
   pathOf(el('path',{class:'border'},g),()=>path({type:'MultiLineString',coordinates:e.borders}));
   e.areas.forEach(([name,p])=>{ const t=el('text',{class:'area-t','text-anchor':'middle'},g); t.textContent=name; at(p,(x,y)=>{t.setAttribute('x',x);t.setAttribute('y',y);}); });
