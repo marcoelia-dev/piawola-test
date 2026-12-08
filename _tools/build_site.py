@@ -699,8 +699,12 @@ NO_VESSEL = {"lawtons": "No picture of the Light of the Age found yet.", "franci
 EUROPE = {
  "john1916": {
   "title": "England, France and Flanders, 1916–1919",
-  "box": [[-5.0, 48.6], [6.5, 52.6]], "rot": [-0.75, -50.6], "borders": "1914",
-  "bnote": "Country borders of 1914",
+  "box": [[-5.0, 48.6], [6.5, 52.6]], "rot": [-0.75, -50.6], "borders": "1914", "countries": "1914", "focus": [1.0, 50.5],
+  "bnote": "Country borders of 1914; colours show the two sides in 1916–18",
+  "zones": [{"g": "o", "clip": "France", "p": [[[2.73, 51.15], [2.85, 51.05], [2.88, 50.97], [2.93, 50.9], [2.96, 50.84], [2.91, 50.79], [2.93, 50.73], [2.92, 50.66],
+            [2.85, 50.58], [2.78, 50.5], [2.8, 50.4], [2.78, 50.3], [2.75, 50.18], [2.7, 50.06], [2.72, 49.95], [2.8, 49.82], [2.79, 49.7], [2.95, 49.58], [3.2, 49.45],
+            [3.5, 49.42], [3.8, 49.42], [4.05, 49.27], [4.6, 49.22], [4.95, 49.2], [5.3, 49.25], [5.45, 49.2], [5.6, 49.08], [5.55, 48.92], [5.75, 48.92], [6.05, 48.88],
+            [6.35, 48.75], [6.75, 48.6], [7.0, 48.35], [7.05, 48.05], [7.15, 47.75], [7.17, 47.5], [7.17, 47.3], [9.5, 47.3], [9.5, 51.5], [2.6, 51.5], [2.73, 51.15]]]}],
   "fronts": [{"p": [[2.73, 51.15], [2.85, 51.05], [2.88, 50.97], [2.93, 50.9], [2.96, 50.84], [2.91, 50.79], [2.93, 50.73], [2.92, 50.66],
                     [2.85, 50.58], [2.78, 50.5], [2.8, 50.4], [2.78, 50.3], [2.75, 50.18], [2.7, 50.06], [2.72, 49.95], [2.8, 49.82],
                     [2.79, 49.7], [2.95, 49.58], [3.2, 49.45], [3.5, 49.42], [3.8, 49.42], [4.05, 49.27], [4.6, 49.22], [4.95, 49.2], [5.3, 49.25], [5.45, 49.2], [5.6, 49.08],
@@ -735,15 +739,25 @@ EUROPE = {
   "ctx": "From late 1914 the Western Front ran in trenches from the Belgian coast to Switzerland. John's battery fought in Flanders in 1917, helped hold the line near Hazebrouck after the German spring offensive of 1918, and followed the Allied advance that began at Amiens on 8 August 1918 and ended with the Armistice on 11 November."},
  "johnjr": {
   "title": "Italy, Bulgaria and Hungary, 1944",
-  "box": [[-3.5, 33.8], [28.0, 55.2]], "rot": [-13, -44.5], "borders": "1938",
-  "bnote": "Country borders of 1938; by 1944 many were occupied or redrawn",
+  "box": [[-3.0, 33.6], [33.0, 60.6]], "rot": [-15, -47.5], "borders": "1938", "countries": "1938", "focus": [16.0, 44.0],
+  "bnote": "Country borders of 1938; colours show the sides in April 1944",
   "fronts": [{"p": [[13.76, 41.22], [13.83, 41.49], [13.95, 41.62], [14.1, 41.78], [14.2, 41.95], [14.3, 42.15], [14.4, 42.35]],
               "label": "Gustav Line, May 1944", "sub": "the front across Italy", "lp": [13.55, 40.9], "anchor": "end"},
              {"p": [[12.5, 41.55], [12.62, 41.63], [12.8, 41.6], [12.9, 41.48], [12.82, 41.4], [12.6, 41.43], [12.5, 41.55]],
               "label": "Anzio beachhead", "sub": "", "lp": [12.3, 41.85], "anchor": "end"},
-             {"p": [[25.3, 50.1], [25.0, 49.3], [24.85, 48.85], [25.05, 48.4], [25.4, 47.95], [26.2, 47.55], [26.75, 47.3], [27.05, 47.2],
+             {"p": [[28.2, 59.38], [27.7, 58.95], [27.5, 58.4], [28.1, 57.9], [28.4, 57.35], [28.9, 56.8], [29.6, 56.2], [30.0, 55.7], [30.4, 55.25],
+                    [30.8, 54.6], [31.0, 54.0], [30.6, 53.5], [30.1, 53.0], [29.4, 52.3], [28.3, 52.05], [27.0, 51.9], [25.6, 51.5], [24.9, 51.2], [25.2, 50.6],
+                    [25.3, 50.1], [25.0, 49.3], [24.85, 48.85], [25.05, 48.4], [25.4, 47.95], [26.2, 47.55], [26.75, 47.3], [27.05, 47.2],
                     [27.5, 47.3], [27.9, 47.2], [28.3, 47.1], [29.15, 47.27], [29.6, 46.8], [30.1, 46.35]],
-              "label": "Eastern Front, April 1944", "sub": "the Red Army reaches Romania", "lp": [27.8, 48.9], "anchor": "start"}],
+              "label": "Eastern Front, April 1944", "sub": "from the Baltic to the Black Sea; approximate", "lp": [31.8, 54.6], "anchor": "start"}],
+  "zones": [{"g": "a", "clip": "Italy", "p": [[[13.76, 41.22], [13.0, 40.5], [11.6, 38.4], [11.6, 36.2], [18.9, 36.2], [18.9, 40.6], [16.3, 42.45], [14.45, 42.36],
+                  [14.4, 42.35], [14.3, 42.15], [14.2, 41.95], [14.1, 41.78], [13.95, 41.62], [13.83, 41.49], [13.76, 41.22]],
+                 [[7.9, 38.7], [10.2, 38.7], [10.2, 41.4], [7.9, 41.4], [7.9, 38.7]]]},
+            {"g": "a", "clip": "France", "p": [[[8.4, 41.3], [9.8, 41.3], [9.8, 43.1], [8.4, 43.1], [8.4, 41.3]]]},
+            {"g": "o", "clip": "USSR", "p": [[[28.2, 59.38], [27.7, 58.95], [27.5, 58.4], [28.1, 57.9], [28.4, 57.35], [28.9, 56.8], [29.6, 56.2], [30.0, 55.7], [30.4, 55.25],
+                    [30.8, 54.6], [31.0, 54.0], [30.6, 53.5], [30.1, 53.0], [29.4, 52.3], [28.3, 52.05], [27.0, 51.9], [25.6, 51.5], [24.9, 51.2], [25.2, 50.6],
+                    [25.3, 50.1], [25.0, 49.3], [24.85, 48.85], [25.05, 48.4], [25.4, 47.95], [26.2, 47.55], [26.75, 47.3], [27.05, 47.2],
+                    [27.5, 47.3], [27.9, 47.2], [28.3, 47.1], [29.15, 47.27], [29.6, 46.8], [30.1, 46.35], [30.1, 45.6], [21.0, 45.6], [21.0, 60.8], [28.2, 60.8], [28.2, 59.38]]]}],
   "areas": [["German-held", [12.3, 45.55]], ["Allied-held", [16.1, 39.45]], ["Hungary", [20.9, 46.55]], ["Bulgaria", [24.6, 43.45]],
             ["Germany", [10.6, 49.7]], ["Switzerland, neutral", [7.9, 46.9]], ["France", [4.9, 45.2]], ["Yugoslavia, occupied", [18.0, 44.45]],
             ["Albania", [19.95, 39.75]], ["Greece, occupied", [22.6, 38.85]], ["Romania", [25.0, 45.85]], ["Turkey, neutral", [31.5, 39.6]], ["Spain, neutral", [-3.5, 40.2]], ["Slovakia", [19.4, 48.75]], ["Poland, occupied", [20.5, 50.9]], ["Tunisia", [9.4, 34.9]]],
@@ -765,10 +779,11 @@ EUROPE = {
    {"c": [10.31, 43.55], "n": "5", "t": "Leghorn (Livorno)", "d": "14–15 Apr 1944", "x": "bombs the docks from 8,500 feet.", "off": [-18, 14]},
    {"c": [8.61, 44.91], "n": "6", "t": "Alessandria", "d": "1 May 1944", "x": "Wellington HE343, one of twelve sent against the railway yards, is shot down. He is 21.", "off": [-20, 14], "end": True},
    {"c": [14.51, 35.9], "n": "", "t": "Malta", "d": "", "x": "his name is on the Malta Memorial; he has no known grave.", "off": [0, 0]}],
-  "ctx": "By spring 1944 the Allies held the south of Italy. The front ran across the peninsula on the Gustav Line at Cassino, with a second front at Anzio. From the airfields round Foggia, RAF Wellingtons bombed by night the railways of northern Italy, to cut the German armies' supplies, and the rail centres further east: Sofia, capital of Germany's ally Bulgaria, and Budapest, after Germany occupied Hungary on 19 March 1944 to keep it in the war. Ten days after HE343 was lost the Allies attacked at Cassino; Rome fell on 4 June. In the east the Red Army had reached Romania by April."},
+  "ctx": "By spring 1944 the Allies held the south of Italy. The front ran across the peninsula on the Gustav Line at Cassino, with a second front at Anzio. From the airfields round Foggia, RAF Wellingtons bombed by night the railways of northern Italy, to cut the German armies' supplies, and the rail centres further east: Sofia, capital of Germany's ally Bulgaria, and Budapest, after Germany occupied Hungary on 19 March 1944 to keep it in the war. Ten days after HE343 was lost the Allies attacked at Cassino; Rome fell on 4 June. In the east the front ran from the Baltic to the Black Sea, and by April the Red Army had reached Romania."},
 }
 for _e in EUROPE.values():
     _e["borders"] = json.load(open(pathlib.Path(__file__).with_name(f"borders_{_e['borders']}.json"), encoding="utf-8"))["coordinates"]
+    _e["countries"] = json.load(open(pathlib.Path(__file__).with_name(f"countries_{_e['countries']}.json"), encoding="utf-8"))
 def europe_html(jid):
     e = EUROPE.get(jid)
     if not e:
@@ -814,6 +829,12 @@ jr_css = """
 .map .euro .front{fill:none;stroke:#B4362A;stroke-width:3;stroke-linejoin:round;stroke-dasharray:7 3 2 3;opacity:.95}
 .map .euro .front.area{fill:rgba(180,54,42,.14)}
 .map .euro .front.late{stroke:#D9772E;stroke-width:2.2;stroke-dasharray:3 3;opacity:.95}
+.map .euro .ctry{stroke:none;opacity:.92}
+.map .pan{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.map .pan::-webkit-scrollbar{display:none}
+.map .panhint{display:none;position:absolute;left:10px;bottom:8px;margin:0;font:13px var(--sans);color:var(--dim);background:rgba(246,238,220,.9);padding:2px 8px;border-radius:999px;pointer-events:none}
+.legend .sw{display:inline-block;width:14px;height:11px;border-radius:2px;vertical-align:-1px;margin-right:5px;box-shadow:inset 0 0 0 1px rgba(67,49,31,.25)}
+.legend .row{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
 .map .euro .border{fill:none;stroke:#7A6143;stroke-width:1;stroke-dasharray:5 2.5 1.2 2.5;opacity:.75}
 .map .euro .ftext{font:italic 15px "IM Fell English",Georgia,serif;fill:#9C2E22;stroke-width:4px}
 .map .euro .ftext.sub{font:12.5px "Alegreya Sans",system-ui,sans-serif;fill:#6B5539}
@@ -866,6 +887,7 @@ jr_css = """
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--dim)}
 .legend svg{vertical-align:middle;margin-right:6px}
 @media (max-width:900px){ .jr{grid-template-columns:1fr} }
+@media (max-width:700px){ .map.eu .pan svg{width:1000px;max-width:none} .map.eu .panhint{display:block} }
 @media (max-width:600px){ .map .ttl{font-size:14px} .map .ttl small{display:none} .map .zc .btn{font-size:12.5px;padding:3px 9px} }
 """
 def ship(j): return "<span class=\"s\">" + E(j["ship"]) + "</span>" if j["ship"] else ""
@@ -883,7 +905,8 @@ def build_journeys():
       <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#6B5539" stroke-width="2.4" stroke-dasharray="3 4"/></svg>route not recorded</span>
       <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#6B5539" stroke-width="2.4" stroke-dasharray="1 3"/></svg>by air</span>
       <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#B4362A" stroke-width="3" stroke-dasharray="7 3 2 3"/></svg>front line</span>
-      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#8A7050" stroke-width="1.4" stroke-dasharray="5 2.5 1.2 2.5"/></svg>country border at the time (close-ups)</span></div>
+      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#8A7050" stroke-width="1.4" stroke-dasharray="5 2.5 1.2 2.5"/></svg>country border at the time (close-ups)</span>
+      <span class="row">In the close-ups: <span><i class="sw" style="background:#B3C99A"></i>Allies</span><span><i class="sw" style="background:#D5E1C4"></i>held by the Allies</span><span><i class="sw" style="background:#D99C86"></i>Germany</span><span><i class="sw" style="background:#E6BBA8"></i>Germany's allies</span><span><i class="sw" style="background:#F1DACE"></i>occupied by Germany</span><span><i class="sw" style="background:#DDD7C9"></i>neutral</span></span></div>
     <p class="note">Routes follow the usual ports of the time; they are drawn to show the shape of each journey, not the exact track of the ship. Front lines are approximate. Close-up borders: <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a>, André Ourednik (GPL-3.0).</p></div>
   <ol class="list" aria-label="Journeys">{items}<li style="--c:var(--rule)"><button type="button" data-j="all" aria-pressed="true"><b>All journeys</b><span class="s">Show every route at once</span></button></li></ol>
 </div>"""
@@ -938,7 +961,16 @@ J.forEach(j=>{ const g=el('g',{'data-j':j.id},routesG); groups[j.id]=g;
 });
 // the close-ups: front lines, areas, the legs in Europe and numbered places
 const euro={};
+const GC={A:'#B3C99A',a:'#D5E1C4',X:'#D99C86',x:'#E6BBA8',o:'#F1DACE',n:'#DDD7C9'};
+const rewind=poly=>d3.geoArea({type:'Polygon',coordinates:poly})>2*Math.PI?poly.map(r=>r.slice().reverse()):poly;
 for(const k in EU){ const e=EU[k], c=J.find(j=>j.id===k).c, g=el('g',{class:'euro'},euroG); euro[k]=g;
+  // countries coloured by side, cut to the coastline; drawn only when this close-up is open
+  const heavy=f=>draws.push(()=>{ if(flying||view!=='eu'||sel!==k) return; f(); });
+  const defs=el('defs',{},g), lc=el('clipPath',{id:'lc-'+k},defs), lcp=el('path',{},lc); heavy(()=>lcp.setAttribute('d',landGeo?path(land50||landNA):''));
+  const cg=el('g',{'clip-path':`url(#lc-${k})`},g), byName={};
+  e.countries.forEach(c=>{ const geo={type:'MultiPolygon',coordinates:c.c.map(rewind)}; byName[c.n]=geo; const p=el('path',{class:'ctry',fill:GC[c.g]},cg); heavy(()=>p.setAttribute('d',path(geo))); });
+  (e.zones||[]).forEach((z,i)=>{ const cp=el('clipPath',{id:`zc-${k}-${i}`},defs), cpp=el('path',{},cp); heavy(()=>cpp.setAttribute('d',path(byName[z.clip])));
+    const geo={type:'MultiPolygon',coordinates:z.p.map(r=>rewind([r]))}, p=el('path',{class:'ctry',fill:GC[z.g],'clip-path':`url(#zc-${k}-${i})`},cg); heavy(()=>p.setAttribute('d',path(geo))); });
   pathOf(el('path',{class:'border'},g),()=>path({type:'MultiLineString',coordinates:e.borders}));
   e.areas.forEach(([name,p])=>{ const t=el('text',{class:'area-t','text-anchor':'middle'},g); t.textContent=name; at(p,(x,y)=>{t.setAttribute('x',x);t.setAttribute('y',y);}); });
   e.fronts.forEach(f=>{ const closed=f.p.length>2&&f.p[0][0]===f.p[f.p.length-1][0]&&f.p[0][1]===f.p[f.p.length-1][1];
@@ -956,7 +988,10 @@ for(const k in EU){ const e=EU[k], c=J.find(j=>j.id===k).c, g=el('g',{class:'eur
       const right=dx>=0; nm.setAttribute('x',bx+(right?13:-13)); nm.setAttribute('y',by+4.5); nm.setAttribute('text-anchor',right?'start':'end');
       if(cr) cr.setAttribute('d',`M${x-6},${y-6}L${x+6},${y+6}M${x+6},${y-6}L${x-6},${y+6}`); }); });
 }
-const map=document.getElementById('map'); map.appendChild(svg); redraw();
+const map=document.getElementById('map'), pan=document.createElement('div'); pan.className='pan'; pan.appendChild(svg); map.appendChild(pan);
+const hint=document.createElement('p'); hint.className='panhint'; hint.textContent='Drag sideways to see more'; map.appendChild(hint); redraw();
+// on a phone the close-up is drawn wider than the screen: centre it on the places of the journey
+const centrePan=()=>{ if(view!=='eu'||!EU[sel]||svg.clientWidth<=pan.clientWidth+2) return; const [fx]=proj(EU[sel].focus); pan.scrollLeft=fx*svg.clientWidth/W-pan.clientWidth/2; };
 const ttl=document.getElementById('ttl'), zc=document.getElementById('zc'), zbs=[...zc.querySelectorAll('button')];
 fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json').then(r=>r.json()).then(w=>{
   landGeo=topojson.feature(w,w.objects.land); landNA=noAnt(landGeo); redraw(); document.getElementById('msg').remove();
@@ -981,7 +1016,7 @@ function setView(v){
   view=v; zbs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
   Object.values(euro).forEach(g=>g.classList.remove('show'));
   if(v==='eu' && EU[sel]){ map.classList.add('eu'); ttl.textContent=EU[sel].title; const sm=document.createElement('small'); sm.textContent=EU[sel].bnote; ttl.appendChild(sm); getFine().then(redraw);
-    fly(ZOOM[sel],()=>{ redraw(); euro[sel].classList.add('show'); drawIn([...euro[sel].querySelectorAll('.leg')]); }); }
+    fly(ZOOM[sel],()=>{ redraw(); centrePan(); euro[sel].classList.add('show'); drawIn([...euro[sel].querySelectorAll('.leg')]); }); }
   else { map.classList.remove('eu'); fly(WORLD); }
 }
 const bs=[...document.querySelectorAll('.list button[data-j]')];
