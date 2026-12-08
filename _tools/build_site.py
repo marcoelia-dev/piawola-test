@@ -60,7 +60,7 @@ def page(slug, title, head, body, css="", js="", scripts=""):
   Draft website for the history of 37 Clara Street, Corinda. Pictures are web copies of out-of-copyright or openly licensed material, credited where they appear; tinted for this page, the originals are untouched. Anything private or still in copyright is kept offline.
   <nav aria-label="All sections">{foot_nav}</nav>
   <span class="lbl">Landing page versions</span>
-  <nav aria-label="Landing page versions"><a href="/">Main page: film and frames</a><a href="/test1/">Draft 1: the film</a><a href="/test2/">Draft 2: the line</a><a href="/test3/">Draft 3: the album</a><a href="/test4/">Draft 4: the auction poster</a><a href="/test6/">Draft 6: the land</a><a href="/test7/">Draft 7: the people</a><a href="/test8/">Draft 8: film in daylight</a><a href="/plain/">Plain page</a></nav>
+  <nav aria-label="Landing page versions"><a href="/">Main page: film and frames</a><a href="/test1/">Draft 1: the film</a><a href="/test2/">Draft 2: the line</a><a href="/test3/">Draft 3: the album</a><a href="/test4/">Draft 4: the auction poster</a><a href="/test6/">Draft 6: the land</a><a href="/test7/">Draft 7: the people</a><a href="/test8/">Draft 8: the dark reel</a><a href="/plain/">Plain page</a></nav>
 </footer>
 <script src="/site/site.js"></script>
 {scripts}
@@ -157,8 +157,8 @@ story_css = """
 .reel .prose{grid-column:2}
 .jump{max-width:1260px;margin:26px auto 0}
 .jump ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
-.jump a{display:block;text-decoration:none;padding:10px 10px 9px;border-radius:7% / 12%;background:linear-gradient(160deg,#2A1F15,#1B140D);box-shadow:inset 0 0 0 1px #33271B;height:100%}
-.jump a:hover{background:linear-gradient(160deg,#3A2B1C,#241A11)}
+.jump a{display:block;text-decoration:none;padding:10px 10px 9px;border-radius:7% / 12%;background:linear-gradient(160deg,#F1E6CF,#DCC7A2);box-shadow:inset 0 0 0 1px #C9B48C;height:100%}
+.jump a:hover{background:linear-gradient(160deg,#FBF4E4,#E9D8B8)}
 .jump .y{display:block;font:italic 19px/1.1 var(--fell)}
 .jump .t{display:block;font:14px/1.3 var(--sans);color:var(--dim);margin-top:4px}
 .jump .lit a{background:radial-gradient(ellipse at 50% 40%,#F2C97F,#C98E3E 75%,#A06C28)}
@@ -240,16 +240,16 @@ timeline_css = """
 .era h2{font-size:26px;margin:0 0 12px;padding-left:126px}
 .era ol{list-style:none;margin:0;padding:0;position:relative}
 /* the film strip running down the page */
-.era ol::before{content:"";position:absolute;left:100px;top:0;bottom:0;width:18px;background:#0D0906;
-  box-shadow:inset 0 0 0 1px #2A1F14;
-  background-image:repeating-linear-gradient(transparent 0 7px,#3B2E21 7px 15px,transparent 15px 22px);background-size:6px 100%;background-repeat:repeat-y;background-position:6px 0}
+.era ol::before{content:"";position:absolute;left:100px;top:0;bottom:0;width:18px;background:#43311F;
+  box-shadow:inset 0 0 0 1px #2B1D11;
+  background-image:repeating-linear-gradient(transparent 0 7px,var(--stock) 7px 15px,transparent 15px 22px);background-size:6px 100%;background-repeat:repeat-y;background-position:6px 0}
 .ev{display:grid;grid-template-columns:90px 36px minmax(0,1fr);gap:0 0;align-items:start;padding:7px 0}
 .ev .d{font:italic 17px/1.3 var(--fell);color:var(--dim);text-align:right;padding-right:6px}
 .ev .dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin:4px 0 0 13px;position:relative;z-index:1;box-shadow:0 0 0 3px var(--stock)}
 .ev .t{font:18px/1.45 var(--fell);padding-left:12px}
 .ev .t .tag{margin-left:8px;vertical-align:2px}
 .ev.house .t{color:var(--amber-2)}
-.ev.house .dot{width:18px;height:18px;margin:2px 0 0 11px;box-shadow:0 0 0 3px var(--stock),0 0 18px rgba(242,201,127,.6)}
+.ev.house .dot{width:18px;height:18px;margin:2px 0 0 11px;box-shadow:0 0 0 3px var(--stock),0 0 18px rgba(201,142,62,.7)}
 .ev[hidden]{display:none}
 @media (max-width:600px){
   .era h2{padding-left:0}
@@ -306,10 +306,10 @@ DIAL = [
 ]
 dial_css = """
 .dial{max-width:1100px;margin:30px auto 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 40px;align-items:center}
-.gate{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:3.2% / 4.2%;background:#000;box-shadow:0 0 0 1px #000,0 30px 80px rgba(0,0,0,.55)}
+.gate{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:3.2% / 4.2%;background:#2A1D11;box-shadow:0 0 0 1px #6B5539,0 24px 56px rgba(67,49,31,.36)}
 .gate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.6) contrast(1.1) brightness(.9);opacity:0;transition:opacity .8s}
 .gate img.on{opacity:1}
-.gate::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(10,6,2,.6) 100%);pointer-events:none}
+.gate::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(43,29,17,.4) 100%);pointer-events:none}
 .gate .empty{position:absolute;inset:0;display:grid;place-items:center;font:italic 20px var(--fell);color:var(--faint)}
 .counter{font:italic 400 clamp(64px,9vw,120px)/.9 var(--fell);color:var(--amber-2);font-variant-numeric:lining-nums}
 .said{font:22px/1.45 var(--fell);margin:14px 0 8px;min-height:3em}
@@ -369,7 +369,7 @@ land_css = """
 .layers .arp{display:block;margin-top:6px;font-size:15px;color:var(--title)}
 .layers li.here h3{color:var(--amber-2)}
 .titles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.titles div{background:var(--panel);border-radius:6px;padding:12px 14px;box-shadow:inset 0 0 0 1px #33271B}
+.titles div{background:var(--panel);border-radius:6px;padding:12px 14px;box-shadow:inset 0 0 0 1px #C9B48C}
 .titles .y{display:block;font:italic 18px var(--fell);color:var(--amber-2)}
 .titles b{display:block;font:400 17px/1.3 var(--fell);margin:4px 0}
 .titles span{font-size:14.5px;color:var(--dim)}
@@ -379,14 +379,14 @@ land_css = """
 """
 def sq(inner, dashed=False):
     da = ' stroke-dasharray="4 4"' if dashed else ""
-    return (f'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" fill="#0D0906" stroke="var(--rule)" stroke-width="1.2"{da}/>{inner}</svg>')
+    return (f'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" fill="var(--panel)" stroke="var(--rule)" stroke-width="1.2"{da}/>{inner}</svg>')
 A = 'fill="var(--amber)" fill-opacity=".2" stroke="var(--amber-2)" stroke-width="1.4"'
 T = 'font-family="IM Fell English,Georgia,serif" font-size="11" fill="var(--dim)" text-anchor="middle"'
 LAYERS = [
  ("before 1823", "Yuggera country", "Yerongpan clan land; Oxley Creek was Benarrawa.", "No surveyed boundary",
-  sq('<path d="M62 2 C 70 22, 52 36, 66 52 S 58 82, 74 98" fill="none" stroke="#7E9BB0" stroke-width="2"/>', True), ""),
+  sq('<path d="M62 2 C 70 22, 52 36, 66 52 S 58 82, 74 98" fill="none" stroke="#5E7F98" stroke-width="2"/>', True), ""),
  ("1851", "Boyland's Pocket", "Grazing leases taken by Thomas Boyland on 11 September 1851.", "4,040 acres",
-  sq(f'<path d="M70 1 C 76 24, 62 40, 74 58 S 66 84, 80 99" fill="none" stroke="#7E9BB0" stroke-width="1.6"/><rect x="47" y="40" width="9" height="9" {A}/>'), ""),
+  sq(f'<path d="M70 1 C 76 24, 62 40, 74 58 S 66 84, 80 99" fill="none" stroke="#5E7F98" stroke-width="1.6"/><rect x="47" y="40" width="9" height="9" {A}/>'), ""),
  ("1862", "Portion 98, Parish of Oxley", "Bought by Arthur Morley Francis at £1 1s an acre.", "33 acres · 33.0.0",
   sq(f'<rect x="20" y="30" width="11.7" height="11.7" {A}/>'), ""),
  ("by 1904", "Subdivision A", "Held by C. C. Martindale. Its area is not yet known.", "Area not yet found",
@@ -471,17 +471,17 @@ AERIALS = [
 ]
 aer_css = """
 .proj{max-width:min(1100px,calc((100vh - 190px) * 4 / 3));min-width:min(100%,560px);margin:30px auto 0}
-.gate{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:3.2% / 4.2%;background:#000;box-shadow:0 0 0 1px #000,0 30px 80px rgba(0,0,0,.55)}
+.gate{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:3.2% / 4.2%;background:#2A1D11;box-shadow:0 0 0 1px #6B5539,0 24px 56px rgba(67,49,31,.36)}
 .gate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.35) contrast(1.06);opacity:0;transition:opacity 1s}
 .gate img.on{opacity:1}
-.gate .yr{position:absolute;right:22px;bottom:14px;z-index:2;font:italic 400 clamp(40px,6vw,70px)/1 var(--fell);color:var(--title);text-shadow:0 2px 8px rgba(0,0,0,.9)}
-.gate::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(10,6,2,.55) 100%);pointer-events:none}
+.gate .yr{position:absolute;right:22px;bottom:14px;z-index:2;font:italic 400 clamp(40px,6vw,70px)/1 var(--fell);color:#F7EEDC;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+.gate::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(43,29,17,.38) 100%);pointer-events:none}
 .under{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:baseline;margin-top:10px}
 .under p{margin:0;font:italic 17px/1.4 var(--fell);color:var(--dim);flex:1 1 300px}
 .under p b{font-style:normal;font-weight:400;color:var(--title)}
 .years{margin-top:18px}
 .years ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
-.years button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-radius:7% / 12%;overflow:hidden;box-shadow:inset 0 0 0 1px #33271B;background:#1B140D}
+.years button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-radius:7% / 12%;overflow:hidden;box-shadow:inset 0 0 0 1px #C9B48C;background:var(--panel)}
 .years button img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:sepia(.5) brightness(.75)}
 .years button span{display:block;text-align:center;font:italic 16px/1.6 var(--fell);color:var(--dim)}
 .years button[aria-current="true"]{box-shadow:0 0 0 2px var(--amber)}
@@ -528,7 +528,7 @@ OWNERS = [
 owners_css = """
 .chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .chain li{min-width:0}
-.chain .f{height:100%;display:flex;flex-direction:column;gap:6px;padding:16px 16px 14px;border-radius:7% / 9%;background:linear-gradient(160deg,#2A1F15,#1B140D);box-shadow:inset 0 0 0 1px #33271B;position:relative}
+.chain .f{height:100%;display:flex;flex-direction:column;gap:6px;padding:16px 16px 14px;border-radius:7% / 9%;background:linear-gradient(160deg,#F1E6CF,#DCC7A2);box-shadow:inset 0 0 0 1px #C9B48C;position:relative}
 .chain .no{position:absolute;top:8px;right:12px;font:italic 13px var(--fell);color:var(--faint)}
 .chain .y{font:italic 19px/1.2 var(--fell);color:var(--dim)}
 .chain h3{font-size:24px;margin:2px 0}
@@ -536,9 +536,9 @@ owners_css = """
 .chain .h{margin-top:auto;padding-top:6px;font-size:14.5px;color:var(--dim)}
 .chain .lit .f{background:radial-gradient(ellipse at 50% 40%,#F2C97F,#C98E3E 75%,#A06C28);box-shadow:0 0 26px rgba(217,160,78,.3)}
 .chain .lit .f *{color:#1C130B}
-.chain .gap .f{background:repeating-linear-gradient(135deg,#120D08 0 10px,#16100A 10px 20px)}
+.chain .gap .f{background:repeating-linear-gradient(135deg,#E2D1B1 0 10px,#EADCC2 10px 20px)}
 .chain .gap h3{color:var(--faint);font-style:italic}
-.chain .priv .f{background:#120D08}
+.chain .priv .f{background:#E2D1B1}
 @media (max-width:900px){ .chain{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:480px){ .chain{grid-template-columns:1fr} }
 """
@@ -562,7 +562,7 @@ people_css = """
 .tree .gen{display:flex;justify-content:center;gap:14px;flex-wrap:nowrap;min-width:max-content;position:relative;padding-top:22px}
 .tree .gen::before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:1px solid var(--rule)}
 .tree .gen.first{padding-top:0}.tree .gen.first::before{display:none}
-.p{display:inline-block;background:var(--panel);border-radius:6px;padding:8px 12px;box-shadow:inset 0 0 0 1px #33271B;text-align:center;min-width:120px}
+.p{display:inline-block;background:var(--panel);border-radius:6px;padding:8px 12px;box-shadow:inset 0 0 0 1px #C9B48C;text-align:center;min-width:120px}
 .p b{display:block;font:400 17px/1.25 var(--fell)}
 .p span{font-size:13.5px;color:var(--dim)}
 .p.key{background:radial-gradient(ellipse at 50% 40%,#F2C97F,#C98E3E 75%,#A06C28)}
@@ -818,9 +818,9 @@ jr_css = """
 .map .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--faint);font:italic 18px var(--fell)}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .list li{border-radius:8px}
-.list button:not(.btn):not(.zoom){all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:12px 14px;border-radius:8px;background:var(--panel);box-shadow:inset 0 0 0 1px #33271B;border-left:4px solid var(--c)}
+.list button:not(.btn):not(.zoom){all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:12px 14px;border-radius:8px;background:var(--panel);box-shadow:inset 0 0 0 1px #C9B48C;border-left:4px solid var(--c)}
 .list button:not(.btn):not(.zoom):hover{background:var(--panel-2)}
-.list li:has(> button[aria-pressed="true"]){background:#33261A;box-shadow:inset 0 0 0 1px var(--c)}
+.list li:has(> button[aria-pressed="true"]){background:var(--panel-2);box-shadow:inset 0 0 0 1px var(--c)}
 .list li:has(> button[aria-pressed="true"]) > button{background:none;box-shadow:none;border-radius:8px 8px 0 0}
 .list .plate{display:none;padding:2px 14px 14px;border-left:4px solid var(--c);border-radius:0 0 0 8px}
 .list li:has(> button[aria-pressed="true"]) .plate{display:block}
@@ -833,8 +833,8 @@ jr_css = """
 .list .itin .k{align-self:start;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c);color:#1C130B;font:600 11px/1 var(--sans);margin-top:1px}
 .list .itin .nonum .k{background:none;color:var(--dim);font-size:16px}
 .list .itin b{display:inline;font:inherit;color:var(--title)}
-.list .ctx{margin:0 0 12px;font:15px/1.5 var(--fell);color:var(--title);padding:10px 12px;background:rgba(200,85,61,.1);border-left:2px solid #C8553D}
-.list .ctx b{display:inline;font:inherit;font-style:italic;color:#F0B39F}
+.list .ctx{margin:0 0 12px;font:15px/1.5 var(--fell);color:var(--title);padding:10px 12px;background:rgba(200,85,61,.1);border-left:2px solid #B4472F}
+.list .ctx b{display:inline;font:inherit;font-style:italic;color:#9C3B26}
 .jr > div:first-child{position:sticky;top:12px}
 @media (max-width:900px){ .jr > div:first-child{position:static} }
 .list .plate .none{margin:0;font:italic 15px/1.4 var(--fell);color:var(--faint)}
@@ -859,10 +859,10 @@ def build_journeys():
     body = f"""<div class="jr">
   <div><div class="map" id="map"><div class="msg" id="msg">Loading the map…</div><p class="ttl" id="ttl"></p>
       <div class="zc" id="zc" hidden><button class="btn" type="button" data-v="world" aria-pressed="true">World</button><button class="btn" type="button" data-v="eu" aria-pressed="false">Europe</button></div></div>
-    <div class="legend" aria-hidden="true"><span><svg width="34" height="14"><line x1="7" y1="7" x2="27" y2="7" stroke="#FFE2A8" stroke-opacity=".25" stroke-width="14" stroke-linecap="round"/><line x1="2" y1="5" x2="32" y2="5" stroke="#D08A6E" stroke-width="1.6"/><line x1="2" y1="9" x2="32" y2="9" stroke="#F2C97F" stroke-width="1.6"/></svg>a route shared by several voyages, one strand each</span>
-      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#D9A04E" stroke-width="2.4"/></svg>by sea or land</span>
-      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#D9A04E" stroke-width="2.4" stroke-dasharray="3 4"/></svg>route not recorded</span>
-      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#D9A04E" stroke-width="2.4" stroke-dasharray="1 3"/></svg>by air</span>
+    <div class="legend" aria-hidden="true"><span><svg width="34" height="14"><line x1="7" y1="7" x2="27" y2="7" stroke="#8A6A3A" stroke-opacity=".22" stroke-width="14" stroke-linecap="round"/><line x1="2" y1="5" x2="32" y2="5" stroke="#D08A6E" stroke-width="1.6"/><line x1="2" y1="9" x2="32" y2="9" stroke="#C98E3E" stroke-width="1.6"/></svg>a route shared by several voyages, one strand each</span>
+      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#B57B32" stroke-width="2.4"/></svg>by sea or land</span>
+      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#B57B32" stroke-width="2.4" stroke-dasharray="3 4"/></svg>route not recorded</span>
+      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#B57B32" stroke-width="2.4" stroke-dasharray="1 3"/></svg>by air</span>
       <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#C8553D" stroke-width="3" stroke-dasharray="7 3 2 3"/></svg>front line</span></div>
     <p class="note">Routes follow the usual ports of the time; they are drawn to show the shape of each journey, not the exact track of the ship. Front lines are approximate.</p></div>
   <ol class="list" aria-label="Journeys">{items}<li style="--c:var(--rule)"><button type="button" data-j="all" aria-pressed="true"><b>All journeys</b><span class="s">Show every route at once</span></button></li></ol>
@@ -1096,7 +1096,7 @@ QS = [
 ]
 q_css = """
 .qs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.qs li{background:var(--panel);border-radius:8px;padding:16px 18px;box-shadow:inset 0 0 0 1px #33271B;position:relative}
+.qs li{background:var(--panel);border-radius:8px;padding:16px 18px;box-shadow:inset 0 0 0 1px #C9B48C;position:relative}
 .qs b{display:block;font:400 21px/1.3 var(--fell);padding-right:80px}
 .qs span.w{display:block;margin-top:6px;color:var(--dim);font-size:15.5px}
 .qs .pr{position:absolute;top:14px;right:14px}

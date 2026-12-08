@@ -10,40 +10,42 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;500&display=swap">
 <style>
-/* Design: a silent newsreel of the 1910s–20s.
-   The photographs play in a 4:3 film gate (the silent-era frame, with its rounded corners) on amber-tinted stock,
-   with grain, a faint flicker and the odd scratch. The title is an intertitle card; the chapters are reels. */
+/* The landing page: a silent newsreel run in daylight (the site palette since 8 Dec 2026; the dark version is draft 8).
+   The page is toned print paper instead of the dark projection room; the intertitle becomes a printed lobby card,
+   the film strip a warm brown base with light showing through the sprocket holes. 1924 is still the lit frame. */
 :root{
-  --stock:#18110B;      /* the dark of the projection room */
-  --card:#100B07;       /* intertitle ground */
-  --title:#EFE3C8;      /* intertitle lettering, warm white */
-  --dim:#A6957A;        /* captions and credits */
-  --rule:#6B5338;       /* ornamental border */
-  --amber:#D9A04E;      /* tint, focus and hover */
+  --paper:#E8DAC0;      /* toned print paper, the page ground */
+  --card:#F4EBD9;       /* the lobby card */
+  --ink:#2B1D11;        /* lettering, sepia-black */
+  --dim:#6B5539;        /* captions and credits */
+  --rule:#A88A60;       /* ornamental border */
+  --line:#CDB994;       /* hairlines */
+  --amber:#A8661F;      /* focus, hover and the current page, deepened to read on paper */
+  --base:#43311F;       /* film base of the strip */
   --fell:"IM Fell English",Georgia,"Times New Roman",serif;
   --sans:"Alegreya Sans","Segoe UI",system-ui,sans-serif;
-  color-scheme:dark;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--stock);color:var(--title)}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
 body{font:17px/1.55 var(--sans);min-height:100vh;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 
-/* film grain over the whole page */
-.grain{position:fixed;inset:-60%;pointer-events:none;z-index:50;opacity:.11;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .92  0 0 0 0 .78  0 0 0 1.6 -.45'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+/* paper grain over the whole page: brown specks, multiplied */
+.grain{position:fixed;inset:-60%;pointer-events:none;z-index:50;opacity:.09;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .26  0 0 0 0 .17  0 0 0 0 .08  0 0 0 1.6 -.45'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   animation:grain .5s steps(5) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-7%,4%)}40%{transform:translate(5%,-6%)}60%{transform:translate(-3%,-9%)}80%{transform:translate(8%,3%)}100%{transform:translate(0,0)}}
 
 /* site menu, shared with the section pages */
-.top{max-width:1260px;margin:0 auto;display:flex;align-items:baseline;gap:8px 26px;flex-wrap:wrap;padding-block:16px 12px;border-bottom:1px solid #2E2217}
-.top .home{font:italic 400 27px/1 var(--fell);text-decoration:none;color:var(--title);flex:none}
+.top{max-width:1260px;margin:0 auto;display:flex;align-items:baseline;gap:8px 26px;flex-wrap:wrap;padding-block:16px 12px;border-bottom:1px solid var(--line)}
+.top .home{font:italic 400 27px/1 var(--fell);text-decoration:none;color:var(--ink);flex:none}
 .top nav{flex:1 1 560px;min-width:0;overflow-x:auto;scrollbar-width:thin}
 .top nav ul{list-style:none;margin:0;padding:2px 0;display:flex;gap:4px 18px;flex-wrap:wrap}
 .top nav a{font:400 16px/1.6 var(--sans);color:var(--dim);text-decoration:none;white-space:nowrap}
-.top nav a:hover{color:var(--title)}
+.top nav a:hover{color:var(--ink)}
 @media (max-width:700px){ .top{gap:4px 20px;padding-block:12px 8px} .top nav{flex-basis:100%;overflow:visible} .top nav ul{flex-wrap:wrap;gap:0 16px;padding:0} .top nav a{display:inline-block;padding:5px 0;font-size:15.5px} }
 
 .screen{max-width:1260px;margin:0 auto;padding-block:clamp(18px,4vh,44px) 24px;
@@ -52,32 +54,32 @@ a{color:inherit}
 /* the gate: 4:3, rounded like a silent-era frame */
 .gate-wrap{min-width:0}
 .gate{position:relative;aspect-ratio:4/3;width:100%;max-height:78vh;margin-inline:auto;overflow:hidden;
-  border-radius:3.2% / 4.2%;background:#000;box-shadow:0 0 0 1px #000,0 30px 80px rgba(0,0,0,.55);
+  border-radius:3.2% / 4.2%;background:#2A1D11;box-shadow:0 0 0 1px #6B5539,0 26px 60px rgba(67,49,31,.38);
   animation:weave 4s steps(1) infinite}
 @supports (aspect-ratio:4/3){.gate{max-width:calc(78vh * 4 / 3)}}
 @keyframes weave{0%{transform:translate(0,0)}23%{transform:translate(.4px,-.6px)}41%{transform:translate(-.3px,.5px)}67%{transform:translate(.2px,.3px)}88%{transform:translate(-.4px,-.2px)}}
 .shot{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 2.4s ease}
 .shot.on{opacity:1}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
-  filter:sepia(.62) contrast(1.12) brightness(.9) saturate(1.15);
+  filter:sepia(.5) contrast(1.04) brightness(1.04) saturate(1.05);
   transform:translate(var(--x0),var(--y0)) scale(var(--s0));transform-origin:center}
 .shot.on img,.shot.was img{animation:pan 15s linear forwards}
 /* the description over each photo: bottom left, clear of the right-hand corner; fades in after the photo */
 .say{position:absolute;left:0;bottom:0;z-index:5;max-width:min(62%,600px);margin:0;padding:50px 26px 20px 22px;
-  font:italic 400 clamp(16px,1.75vw,23px)/1.4 var(--fell);color:var(--title);text-shadow:0 1px 2px rgba(0,0,0,.8);
-  background:radial-gradient(ellipse at 0% 100%,rgba(10,6,2,.86) 0%,rgba(10,6,2,.6) 52%,transparent 78%);
+  font:italic 400 clamp(16px,1.75vw,23px)/1.4 var(--fell);color:#F7EEDC;text-shadow:0 1px 2px rgba(20,12,4,.8);
+  background:radial-gradient(ellipse at 0% 100%,rgba(30,20,10,.8) 0%,rgba(30,20,10,.55) 52%,transparent 78%);
   opacity:0;transform:translateY(6px);transition:opacity 1.2s ease .9s,transform 1.2s ease .9s}
 .shot.on .say{opacity:1;transform:none}
 .shot.was .say{transition-delay:0s}
 /* on the 1999 photo the CoreLogic mark is bottom right, so its text sits at the top */
 .shot.corner .say{bottom:auto;top:0;padding:18px 22px 46px 20px;
-  background:radial-gradient(ellipse at 0% 0%,rgba(10,6,2,.86) 0%,rgba(10,6,2,.6) 52%,transparent 78%)}
+  background:radial-gradient(ellipse at 0% 0%,rgba(30,20,10,.9) 0%,rgba(30,20,10,.7) 50%,transparent 80%)}
 /* the 1999 photo zooms from its bottom-right corner, so the CoreLogic mark always stays in frame */
 .shot.corner img{object-position:right bottom;transform-origin:right bottom}
 @keyframes pan{from{transform:translate(var(--x0),var(--y0)) scale(var(--s0))}to{transform:translate(var(--x1),var(--y1)) scale(var(--s1))}}
-/* vignette, flicker and scratch sit on top of the picture */
+/* a softer vignette, flicker and scratch sit on top of the picture */
 .gate::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:radial-gradient(ellipse at center,transparent 52%,rgba(10,6,2,.55) 100%)}
+  background:radial-gradient(ellipse at center,transparent 58%,rgba(43,29,17,.35) 100%)}
 .gate::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:#FFF3DA;opacity:0;
   animation:flicker 7s steps(1) infinite}
 @keyframes flicker{0%{opacity:0}11%{opacity:.04}12%{opacity:0}37%{opacity:.03}38%{opacity:.07}39%{opacity:0}63%{opacity:.03}64%{opacity:0}82%{opacity:.05}83%{opacity:0}}
@@ -88,56 +90,57 @@ a{color:inherit}
 
 .under{display:flex;justify-content:space-between;align-items:baseline;gap:6px 18px;flex-wrap:wrap;margin:12px auto 0;max-width:calc(78vh * 4 / 3)}
 .cap{margin:0;font:italic 17px/1.4 var(--fell);color:var(--dim);min-width:0;flex:1 1 260px;transition:opacity .6s}
-.cap b{font-weight:400;color:var(--title);font-style:normal}
+.cap b{font-weight:400;color:var(--ink);font-style:normal}
 .proj{border:1px solid var(--rule);background:none;color:var(--dim);font:500 14px var(--sans);padding:5px 12px;border-radius:999px;cursor:pointer}
-.proj:hover{color:var(--title);border-color:var(--amber)}
+.proj:hover{color:var(--ink);border-color:var(--amber)}
 
-/* the intertitle card */
-.inter{position:relative;text-align:center;background:var(--card);padding:30px 26px 28px;border:3px double var(--rule);outline:1px solid #2A1F14;outline-offset:6px}
+/* the intertitle, printed as a lobby card */
+.inter{position:relative;text-align:center;background:var(--card);padding:30px 26px 28px;border:3px double var(--rule);outline:1px solid var(--line);outline-offset:6px;
+  box-shadow:0 14px 34px rgba(67,49,31,.14)}
 .inter .orn{display:block;font:28px/1 var(--fell);color:var(--rule)}
 .inter h1{font:400 clamp(54px,6.2vw,82px)/.95 var(--fell);letter-spacing:.01em;margin:10px 0 6px;text-wrap:balance}
-.inter .tag{font:400 19px/1.35 var(--fell);color:var(--title);letter-spacing:.02em;margin:4px auto 8px;max-width:24ch;text-wrap:balance}
+.inter .tag{font:400 19px/1.35 var(--fell);color:var(--ink);letter-spacing:.02em;margin:4px auto 8px;max-width:24ch;text-wrap:balance}
 .inter .where{font:italic 20px/1.3 var(--fell);color:var(--dim);margin:0 0 18px}
 .inter p{font:20px/1.5 var(--fell);margin:0 auto;max-width:28ch;text-wrap:pretty}
 .inter p + p{margin-top:12px}
 .inter .orn.end{transform:rotate(180deg);margin-top:16px}
 
-/* the story as a strip of film: one frame per chapter, sprocket holes along both edges; 1924 is the lit frame */
-.story{max-width:1260px;margin:0 auto;padding:40px 0 10px;border-top:1px solid #2E2217}
+/* the story as a strip of film: brown base, light through the sprocket holes, pale frames; 1924 is the lit frame */
+.story{max-width:1260px;margin:0 auto;padding:40px 0 10px;border-top:1px solid var(--line)}
 .story h2{font:400 30px/1.2 var(--fell);margin:0 0 4px}
 .story .lede{color:var(--dim);margin:0 0 24px;max-width:66ch}
-.strip{--holes:repeating-linear-gradient(90deg,transparent 0 9px,#3B2E21 9px 21px,transparent 21px 30px);
-  position:relative;background:#0D0906;padding:30px 12px;border-radius:3px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.strip{--holes:repeating-linear-gradient(90deg,transparent 0 9px,var(--paper) 9px 21px,transparent 21px 30px);
+  position:relative;background:var(--base);padding:30px 12px;border-radius:3px;box-shadow:0 16px 40px rgba(67,49,31,.28)}
 .strip::before,.strip::after{content:"";position:absolute;left:12px;right:12px;height:10px;background:var(--holes);border-radius:2px}
 .strip::before{top:10px}.strip::after{bottom:10px}
 .frames{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
 .frames li{min-width:0}
 .frames a{position:relative;display:flex;flex-direction:column;gap:8px;height:100%;min-height:158px;padding:14px 12px 12px;text-decoration:none;
-  background:linear-gradient(160deg,#2A1F15,#1B140D);border-radius:7% / 9%;box-shadow:inset 0 0 0 1px #33271B}
-.frames .no{position:absolute;top:7px;right:10px;font:italic 13px var(--fell);color:#6E5A42}
-.frames .yr{font:italic 400 24px/1 var(--fell);color:var(--title)}
-.frames .nm{font:400 16.5px/1.32 var(--fell);color:var(--dim);text-wrap:balance}
-.frames a:hover{background:linear-gradient(160deg,#3A2B1C,#241A11)}
-.frames a:hover .nm{color:var(--title)}
-.frames .lit a{background:radial-gradient(ellipse at 50% 40%,#F2C97F,#C98E3E 75%,#A06C28);box-shadow:0 0 26px rgba(217,160,78,.35)}
+  background:linear-gradient(160deg,#F1E6CF,#DCC7A2);border-radius:7% / 9%;box-shadow:inset 0 0 0 1px #BFA57C}
+.frames .no{position:absolute;top:7px;right:10px;font:italic 13px var(--fell);color:#8A7050}
+.frames .yr{font:italic 400 24px/1 var(--fell);color:var(--ink)}
+.frames .nm{font:400 16.5px/1.32 var(--fell);color:#4E3C27;text-wrap:balance}
+.frames a:hover{background:linear-gradient(160deg,#FBF4E4,#E9D8B8)}
+.frames a:hover .nm{color:var(--ink)}
+.frames .lit a{background:radial-gradient(ellipse at 50% 40%,#F6D38E,#D9A04E 75%,#B57B32);box-shadow:0 0 26px rgba(242,201,127,.55)}
 .frames .lit .yr,.frames .lit .nm{color:#1C130B}
 .frames .lit .no{color:#5B3E1C}
 .after{max-width:60ch;margin:30px 0 0}
-.after p{font:20px/1.55 var(--fell);margin:0 0 12px;color:var(--title)}
+.after p{font:20px/1.55 var(--fell);margin:0 0 12px;color:var(--ink)}
 
 footer nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font:400 17px var(--fell)}
-footer nav a{color:var(--title)}
+footer nav a{color:var(--ink)}
 footer nav a[aria-current]{color:var(--amber);text-decoration:none}
 
 footer{max-width:1260px;margin:0 auto;padding:34px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:14.5px;line-height:1.6}
-footer a{color:var(--title)}
+footer a{color:var(--ink)}
 
 @media (max-width:900px){
   .screen{grid-template-columns:1fr}
   .gate{max-height:none}.under{max-width:none}
   .inter{max-width:560px;margin:8px auto 0;width:100%}
   .frames{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .strip{padding:12px 30px;--holes:repeating-linear-gradient(transparent 0 9px,#3B2E21 9px 21px,transparent 21px 30px)}
+  .strip{padding:12px 30px;--holes:repeating-linear-gradient(transparent 0 9px,var(--paper) 9px 21px,transparent 21px 30px)}
   .strip::before,.strip::after{top:12px;bottom:12px;left:auto;right:auto;width:10px;height:auto}
   .strip::before{left:10px}.strip::after{right:10px}
   .frames a{min-height:132px}
@@ -218,7 +221,7 @@ footer a{color:var(--title)}
 
 <footer>
   Photographs: John Oxley Library, State Library of Queensland (neg. 12935, 195241, 86245, 90731), out of copyright. The house in 1999: CoreLogic, restyled for this page to look like a 1908 print. Tinted and grained for this page; the originals are untouched.<br>
-  <nav aria-label="All versions of this page"><a href="/" aria-current="page">Main page: film and frames</a><a href="/test1/">Draft 1: the film</a><a href="/test2/">Draft 2: the line</a><a href="/test3/">Draft 3: the album</a><a href="/test4/">Draft 4: the auction poster</a><a href="/test6/">Draft 6: the land</a><a href="/test7/">Draft 7: the people</a><a href="/test8/">Draft 8: film in daylight</a><a href="/plain/">Plain page</a></nav>
+  <nav aria-label="All versions of this page"><a href="/" aria-current="page">Main page: film and frames</a><a href="/test1/">Draft 1: the film</a><a href="/test2/">Draft 2: the line</a><a href="/test3/">Draft 3: the album</a><a href="/test4/">Draft 4: the auction poster</a><a href="/test6/">Draft 6: the land</a><a href="/test7/">Draft 7: the people</a><a href="/test8/">Draft 8: the dark reel</a><a href="/plain/">Plain page</a></nav>
 </footer>
 
 <script>
