@@ -757,7 +757,11 @@ EUROPE = {
             {"g": "o", "clip": "USSR", "p": [[[28.2, 59.38], [27.7, 58.95], [27.5, 58.4], [28.1, 57.9], [28.4, 57.35], [28.9, 56.8], [29.6, 56.2], [30.0, 55.7], [30.4, 55.25],
                     [30.8, 54.6], [31.0, 54.0], [30.6, 53.5], [30.1, 53.0], [29.4, 52.3], [28.3, 52.05], [27.0, 51.9], [25.6, 51.5], [24.9, 51.2], [25.2, 50.6],
                     [25.3, 50.1], [25.0, 49.3], [24.85, 48.85], [25.05, 48.4], [25.4, 47.95], [26.2, 47.55], [26.75, 47.3], [27.05, 47.2],
-                    [27.5, 47.3], [27.9, 47.2], [28.3, 47.1], [29.15, 47.27], [29.6, 46.8], [30.1, 46.35], [30.1, 45.6], [21.0, 45.6], [21.0, 60.8], [28.2, 60.8], [28.2, 59.38]]]}],
+                    [27.5, 47.3], [27.9, 47.2], [28.3, 47.1], [29.15, 47.27], [29.6, 46.8], [30.1, 46.35], [30.1, 45.6], [21.0, 45.6], [21.0, 60.8], [28.2, 60.8], [28.2, 59.38]]]},
+            {"g": "A", "clip": "", "p": [[[28.2, 59.38], [27.7, 58.95], [27.5, 58.4], [28.1, 57.9], [28.4, 57.35], [28.9, 56.8], [29.6, 56.2], [30.0, 55.7], [30.4, 55.25],
+                    [30.8, 54.6], [31.0, 54.0], [30.6, 53.5], [30.1, 53.0], [29.4, 52.3], [28.3, 52.05], [27.0, 51.9], [25.6, 51.5], [24.9, 51.2], [25.2, 50.6],
+                    [25.3, 50.1], [25.0, 49.3], [24.85, 48.85], [25.05, 48.4], [25.4, 47.95], [26.2, 47.55], [26.75, 47.3], [27.05, 47.2],
+                    [27.5, 47.3], [27.9, 47.2], [28.3, 47.1], [29.15, 47.27], [29.6, 46.8], [30.1, 46.35], [31.0, 46.0], [50.0, 46.0], [50.0, 61.0], [32.0, 61.0], [30.0, 60.15], [28.2, 59.7], [28.2, 59.38]]]}],
   "areas": [["Allied-held", [13.4, 39.3]], ["Hungary", [21.4, 47.0]], ["Bulgaria", [24.6, 43.45]], ["Germany", [10.6, 49.7]],
             ["France", [2.5, 46.8]], ["Yugoslavia", [19.8, 44.0]], ["Greece", [22.6, 38.85]], ["Romania", [25.0, 45.85]], ["Turkey", [31.5, 39.6]],
             ["Spain", [-3.5, 40.2]], ["Slovakia", [19.4, 48.75]], ["Poland", [19.5, 51.8]], ["Tunisia", [9.4, 34.9]], ["Soviet Union", [38.0, 53.5]], ["Sweden", [15.0, 59.6]]],
@@ -970,8 +974,8 @@ for(const k in EU){ const e=EU[k], c=J.find(j=>j.id===k).c, g=el('g',{class:'eur
   const defs=el('defs',{},g), lc=el('clipPath',{id:'lc-'+k},defs), lcp=el('path',{},lc); heavy(()=>lcp.setAttribute('d',landGeo?path(land50||landNA):''));
   const cg=el('g',{'clip-path':`url(#lc-${k})`},g), byName={};
   e.countries.forEach(c=>{ const geo={type:'MultiPolygon',coordinates:c.c.map(rewind)}; byName[c.n]=byName[c.n]?{type:'MultiPolygon',coordinates:byName[c.n].coordinates.concat(geo.coordinates)}:geo; const p=el('path',{class:'ctry',fill:GC[c.g]},cg); heavy(()=>p.setAttribute('d',path(geo))); });
-  (e.zones||[]).forEach((z,i)=>{ const cp=el('clipPath',{id:`zc-${k}-${i}`},defs), cpp=el('path',{},cp); heavy(()=>cpp.setAttribute('d',path(byName[z.clip])));
-    const geo={type:'MultiPolygon',coordinates:z.p.map(r=>rewind([r]))}, p=el('path',{class:'ctry',fill:GC[z.g],'clip-path':`url(#zc-${k}-${i})`},cg); heavy(()=>p.setAttribute('d',path(geo))); });
+  (e.zones||[]).forEach((z,i)=>{ const geo={type:'MultiPolygon',coordinates:z.p.map(r=>rewind([r]))}, p=el('path',{class:'ctry',fill:GC[z.g]},cg); heavy(()=>p.setAttribute('d',path(geo)));
+    if(!z.clip) return; const cp=el('clipPath',{id:`zc-${k}-${i}`},defs), cpp=el('path',{},cp); p.setAttribute('clip-path',`url(#zc-${k}-${i})`); heavy(()=>cpp.setAttribute('d',path(byName[z.clip]))); });
   pathOf(el('path',{class:'border'},g),()=>path({type:'MultiLineString',coordinates:e.borders}));
   e.areas.forEach(([name,p])=>{ const t=el('text',{class:'area-t','text-anchor':'middle'},g); t.textContent=name; at(p,(x,y)=>{t.setAttribute('x',x);t.setAttribute('y',y);}); });
   e.fronts.forEach(f=>{ const closed=f.p.length>2&&f.p[0][0]===f.p[f.p.length-1][0]&&f.p[0][1]===f.p[f.p.length-1][1];
