@@ -706,7 +706,8 @@ EUROPE = {
             [3.5, 49.42], [3.8, 49.42], [4.05, 49.27], [4.6, 49.22], [4.95, 49.2], [5.3, 49.25], [5.45, 49.2], [5.6, 49.08], [5.55, 48.92], [5.75, 48.92], [6.05, 48.88],
             [6.35, 48.75], [6.75, 48.6], [7.0, 48.35], [7.05, 48.05], [7.15, 47.75], [7.17, 47.5], [7.17, 47.3], [9.5, 47.3], [9.5, 51.5], [2.6, 51.5], [2.73, 51.15]]]},
             # Lorraine: the downloaded 1914 borders leave Metz and northern Moselle in France; German from 1871 to 1918 (Treaty of Frankfurt)
-            {"g": "X", "clip": "France", "p": [[[5.98, 49.47], [5.93, 49.4], [5.97, 49.3], [5.99, 49.24], [5.96, 49.15], [5.97, 49.05], [6.01, 49.0], [6.06, 48.97], [6.15, 48.93], [6.27, 48.9], [6.36, 48.87], [6.42, 48.82], [6.5, 48.75], [6.6, 48.7], [6.72, 48.67], [6.82, 48.64], [6.92, 48.63], [7.0, 48.6], [7.06, 48.56], [7.119, 48.516], [8.5, 48.5], [8.5, 50.2], [5.98, 50.2], [5.98, 49.47]]]}],
+            {"g": "X", "clip": "France", "p": [[[5.98, 49.47], [5.93, 49.4], [5.97, 49.3], [5.99, 49.24], [5.96, 49.15], [5.97, 49.05], [6.01, 49.0], [6.06, 48.97], [6.15, 48.93], [6.27, 48.9], [6.36, 48.87], [6.42, 48.82], [6.5, 48.75], [6.6, 48.7], [6.72, 48.67], [6.82, 48.64], [6.92, 48.63], [7.0, 48.6], [7.06, 48.56], [7.119, 48.516], [8.5, 48.5], [8.5, 50.2], [5.98, 50.2], [5.98, 49.47]]],
+             "seam": {"c": "#CF8A70", "p": [[6.26, 49.48], [6.26, 49.27], [6.38, 49.05], [6.51, 49.02], [6.49, 48.95], [6.89, 48.67], [7.12, 48.52]]}}],
   "fixborders": [[[5.98, 49.47], [5.93, 49.4], [5.97, 49.3], [5.99, 49.24], [5.96, 49.15], [5.97, 49.05], [6.01, 49.0], [6.06, 48.97], [6.15, 48.93], [6.27, 48.9], [6.36, 48.87], [6.42, 48.82], [6.5, 48.75], [6.6, 48.7], [6.72, 48.67], [6.82, 48.64], [6.92, 48.63], [7.0, 48.6], [7.06, 48.56], [7.119, 48.516]]],
   "fronts": [{"p": [[2.73, 51.15], [2.85, 51.05], [2.88, 50.97], [2.93, 50.9], [2.96, 50.84], [2.91, 50.79], [2.93, 50.73], [2.92, 50.66],
                     [2.85, 50.58], [2.78, 50.5], [2.8, 50.4], [2.78, 50.3], [2.75, 50.18], [2.7, 50.06], [2.72, 49.95], [2.8, 49.82],
@@ -979,6 +980,7 @@ for(const k in EU){ const e=EU[k], c=J.find(j=>j.id===k).c, g=el('g',{class:'eur
   const cg=el('g',{'clip-path':`url(#lc-${k})`},g), byName={};
   e.countries.forEach(c=>{ const geo={type:'MultiPolygon',coordinates:c.c.map(rewind)}; byName[c.n]=byName[c.n]?{type:'MultiPolygon',coordinates:byName[c.n].coordinates.concat(geo.coordinates)}:geo; const p=el('path',{class:'ctry',fill:GC[c.g]},cg); heavy(()=>p.setAttribute('d',path(geo))); });
   (e.zones||[]).forEach((z,i)=>{ const geo={type:'MultiPolygon',coordinates:z.p.map(r=>rewind([r]))}, p=el('path',{class:'ctry',fill:GC[z.g]},cg); heavy(()=>p.setAttribute('d',path(geo)));
+    if(z.seam){ const sm=el('path',{fill:'none',stroke:z.seam.c,'stroke-width':2.5,'stroke-linejoin':'round'},cg); heavy(()=>sm.setAttribute('d',path({type:'LineString',coordinates:z.seam.p})))); }
     if(!z.clip) return; const cp=el('clipPath',{id:`zc-${k}-${i}`},defs), cpp=el('path',{},cp); p.setAttribute('clip-path',`url(#zc-${k}-${i})`); heavy(()=>cpp.setAttribute('d',path(byName[z.clip]))); });
   pathOf(el('path',{class:'border'},g),()=>path({type:'MultiLineString',coordinates:e.borders}));
   e.areas.forEach(([name,p])=>{ const t=el('text',{class:'area-t','text-anchor':'middle'},g); t.textContent=name; at(p,(x,y)=>{t.setAttribute('x',x);t.setAttribute('y',y);}); });
