@@ -11,7 +11,7 @@ G = {
            "France": "o", "Belgium": "o", "Netherlands": "o", "Luxembourg": "o", "Denmark": "o", "Norway": "o", "Poland": "o",
            "Czechoslovakia": "o", "Yugoslavia": "o", "Greece": "o", "Albania": "o", "Estonia": "o", "Latvia": "o", "Lithuania": "o", "Italy": "o",
            "Spain": "n", "Portugal": "n", "Switzerland": "n", "Sweden": "n", "Turkey": "n", "Ireland": "n", "Andorra": "n",
-           "Spanish Morocco": "n", "Rio De Oro": "n", "Spanish Sahara": "n", "Saudi Arabia": "n", "Hejaz": "n", "Hail": "n"}, (-32, 24, 54, 64)),
+           "Spanish Morocco": "n", "Rio De Oro": "n", "Spanish Sahara": "n", "Saudi Arabia": "n", "Hejaz": "n", "Hail": "n"}, (-32, 24, 75, 66)),
 }[year]
 groups, (x0, y0, x1, y1) = G
 def clip(ring):
