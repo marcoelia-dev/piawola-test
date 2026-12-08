@@ -12,8 +12,8 @@
   --sans:"Alegreya Sans","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
 }
-/* things that stay dark, like a projected picture: the lightbox, the journeys map and the gallery contact sheets on their film strip */
-.lb,.map,.sheet{--stock:#18110B;--card:#100B07;--panel:#1F170F;--panel-2:#2A1F15;--title:#EFE3C8;--dim:#A6957A;--faint:#6E5A42;--rule:#6B5338;--line:#2E2217;--amber:#D9A04E;--amber-2:#F2C97F;color-scheme:dark}
+/* things that stay dark, like a projected picture: the lightbox and the gallery contact sheets on their film strip */
+.lb,.sheet{--stock:#18110B;--card:#100B07;--panel:#1F170F;--panel-2:#2A1F15;--title:#EFE3C8;--dim:#A6957A;--faint:#6E5A42;--rule:#6B5338;--line:#2E2217;--amber:#D9A04E;--amber-2:#F2C97F;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--stock);color:var(--title)}
 body{font:17px/1.6 var(--sans);min-height:100vh;

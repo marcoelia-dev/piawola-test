@@ -633,33 +633,33 @@ VIA_CAPE_OUT = [[-5.5, 49.5], [-17, 28], [-24, 15], [-15, 0], [18.4, -34.4], [60
 VIA_SUEZ_OUT = [[-5.6, 36], [14, 36.2], [32.3, 31.3], [32.5, 29.9], [38.5, 20], [43.3, 12.6], [52, 12.5], [79.8, 6.9], [95, -10], [115.7, -32], [129, -36], [146.5, -39.5]]
 def rev(a): return list(reversed(a))
 JOURNEYS = [
- {"id": "lawtons", "y": "1863–64", "who": "The Lawton family", "ship": "Light of the Age", "c": "#D08A6E",
+ {"id": "lawtons", "y": "1863–64", "who": "The Lawton family", "ship": "Light of the Age", "c": "#B0533A",
   "t": "James Thomas Lawton, about 7, comes from Staffordshire with his parents, brother and sister. His father dies at sea and is buried on the voyage; the family lands at Brisbane in January 1864.",
   "legs": [{"p": [[-2.0, 52.9], LONDON], "k": "land"}, {"p": [LONDON] + VIA_CAPE_OUT + [SYD, BRIS], "k": "sea", "o": -0.5, "n": "Sailing route of the time, via the Cape of Good Hope"}],
   "stops": [[[-2.0, 52.9], "Staffordshire"], [BRIS, "Brisbane, Jan 1864"]]},
- {"id": "francis", "y": "1862", "who": "Arthur and Angela Francis", "ship": "", "c": "#C9A86A",
+ {"id": "francis", "y": "1862", "who": "Arthur and Angela Francis", "ship": "", "c": "#8A6A1E",
   "t": "The first buyers of Portion 98 come out from England in 1862 and camp in a tent at Corinda. After Arthur's death in 1902 the family goes home to West Hoathly, Sussex.",
   "legs": [{"p": [[-0.05, 51.06], LONDON] + VIA_CAPE_OUT + [SYD, BRIS], "k": "sea", "o": -1.5, "n": "Route not recorded: the usual way, via the Cape"}],
   "stops": [[[-0.05, 51.06], "West Hoathly, Sussex"], [[152.97, -27.53], "Corinda, 1862"]]},
- {"id": "john1916", "y": "1916–19", "who": "John Lawton", "ship": "HMAT Argyllshire; home on the Beltana", "c": "#8E9DB0",
+ {"id": "john1916", "y": "1916–19", "who": "John Lawton", "ship": "HMAT Argyllshire; home on the Beltana", "c": "#3D6A8E",
   "t": "Gunner No. 21080 embarks at Sydney on 11 May 1916 and joins the 45th Battery, 12th Army Field Artillery Brigade, on the Western Front. The brigade fought at Messines in 1917, in Flanders and on the Somme in 1918. He is home on the Beltana in July 1919.",
   "legs": [{"p": [BRIS, SYD], "k": "land"}, {"p": [SYD] + rev(VIA_SUEZ_OUT) + [PLYM], "k": "sea", "o": -1.5, "n": "Usual troopship route via Colombo and Suez; the exact route is not recorded"},
            {"p": [PLYM, [1.85, 50.95], [2.88, 50.77], [2.53, 50.72], [2.67, 49.88]], "k": "land"},
            {"p": [PLYM] + VIA_SUEZ_OUT + [SYD, BRIS], "k": "unknown", "o": 0.5, "n": "Return on the Beltana, 1919: route not recorded"}],
   "stops": [[SYD, "Sydney, 11 May 1916"], [[2.88, 50.77], "Messines, 1917"], [[2.53, 50.72], "Hazebrouck, 1918"], [[2.67, 49.88], "The Somme, Aug 1918"], [BRIS, "Home, July 1919"]]},
- {"id": "dorothy", "y": "1920", "who": "Dorothy Mary Stainer", "ship": "Euripides", "c": "#E0A9B0",
+ {"id": "dorothy", "y": "1920", "who": "Dorothy Mary Stainer", "ship": "Euripides", "c": "#B04A72",
   "t": "Widowed in the war, the Bristol schoolmistress sails from London on 31 March 1920. Seven weeks later she marries John Lawton at Waverley, Sydney.",
   "legs": [{"p": [[-2.59, 51.45], LONDON], "k": "land"}, {"p": [LONDON] + VIA_CAPE_OUT + [SYD], "k": "sea", "o": 0.5, "n": "Aberdeen Line, via the Cape"}, {"p": [SYD, [153.07, -28.0]], "k": "land"}],
   "stops": [[[-2.59, 51.45], "Bristol"], [LONDON, "London, 31 Mar 1920"], [SYD, "Waverley, 18 May 1920"], [[153.07, -28.0], "Canungra"]]},
- {"id": "phyllis", "y": "1920", "who": "Phyllis Nicholas", "ship": "Themistocles", "c": "#F2C97F",
+ {"id": "phyllis", "y": "1920", "who": "Phyllis Nicholas", "ship": "Themistocles", "c": "#C07A12",
   "t": "Orphaned at eight, Phyllis, 9, and her brother Oliver, 10, sail alone, third class, from London on 2 July 1920. Their aunt in Oxley has paid £10 for their passages. They land at Brisbane on 27 August.",
   "legs": [{"p": [[-3.34, 51.68], LONDON], "k": "land"}, {"p": [LONDON] + VIA_CAPE_OUT + [SYD, BRIS], "k": "sea", "o": 1.5, "n": "Aberdeen Line, via the Cape"}],
   "stops": [[[-3.34, 51.68], "Mountain Ash, Wales"], [LONDON, "London, 2 Jul 1920"], [BRIS, "Brisbane, 27 Aug 1920"]]},
- {"id": "ruth1937", "y": "1937", "who": "Ruth Herbert Lawton", "ship": "Orama out, Jervis Bay home", "c": "#B7A3C9",
+ {"id": "ruth1937", "y": "1937", "who": "Ruth Herbert Lawton", "ship": "Orama out, Jervis Bay home", "c": "#6E4E9E",
   "t": "At 81, widowed, John's mother travels alone to England for the Coronation and back. She is home in Brisbane on 19 July 1937.",
   "legs": [{"p": [BRIS, SYD] + rev(VIA_SUEZ_OUT) + [PLYM, LONDON], "k": "sea", "o": 0.5, "n": "Out on the Orama, via Suez"}, {"p": [LONDON, PLYM] + VIA_SUEZ_OUT + [SYD, BRIS], "k": "unknown", "o": -1.5, "n": "Home on the Jervis Bay; route not recorded"}],
   "stops": [[BRIS, "Brisbane, March 1937"], [LONDON, "London, the Coronation"], [SYD, "Sydney, 15 Jul 1937"]]},
- {"id": "johnjr", "y": "1941–44", "who": "John Lawton Jr", "ship": "", "c": "#D9A04E",
+ {"id": "johnjr", "y": "1941–44", "who": "John Lawton Jr", "ship": "", "c": "#D0661A",
   "t": "He enlists in Brisbane in November 1941, learns to fly at Narromine and Bundaberg, goes to Britain in 1943 and joins No. 70 Squadron in Italy in February 1944. From there he flies night raids on Bulgaria, Hungary and northern Italy. On 1 May 1944 his Wellington leaves Tortorella for Alessandria and does not come back.",
   "legs": [{"p": [BRIS, [148.24, -32.23], [152.35, -24.87]], "k": "land"}, {"p": [[152.35, -24.87], [-1.5, 52.5]], "k": "unknown", "n": "To Britain, 1943: route not recorded"},
            {"p": [[-1.5, 52.5], [15.6, 41.55]], "k": "unknown", "n": "To Italy, February 1944"}, {"p": [[15.6, 41.55], [8.6, 44.9]], "k": "air", "n": "The last flight, 1 May 1944"}],
@@ -735,8 +735,8 @@ EUROPE = {
   "ctx": "From late 1914 the Western Front ran in trenches from the Belgian coast to Switzerland. John's battery fought in Flanders in 1917, helped hold the line near Hazebrouck after the German spring offensive of 1918, and followed the Allied advance that began at Amiens on 8 August 1918 and ended with the Armistice on 11 November."},
  "johnjr": {
   "title": "Italy, Bulgaria and Hungary, 1944",
-  "box": [[4.0, 34.0], [28.0, 51.5]], "rot": [-16, -42.8], "borders": "1938",
-  "bnote": "Country borders of 1938, before the war. By 1944 Germany and its allies had occupied or redrawn many of them.",
+  "box": [[-3.5, 33.8], [28.0, 55.2]], "rot": [-13, -44.5], "borders": "1938",
+  "bnote": "Country borders of 1938; by 1944 many were occupied or redrawn",
   "fronts": [{"p": [[13.76, 41.22], [13.83, 41.49], [13.95, 41.62], [14.1, 41.78], [14.2, 41.95], [14.3, 42.15], [14.4, 42.35]],
               "label": "Gustav Line, May 1944", "sub": "the front across Italy", "lp": [13.55, 40.9], "anchor": "end"},
              {"p": [[12.5, 41.55], [12.62, 41.63], [12.8, 41.6], [12.9, 41.48], [12.82, 41.4], [12.6, 41.43], [12.5, 41.55]],
@@ -786,17 +786,17 @@ def vessel_plate(jid):
     return f'<div class="plate">{eu}<div class="pics">{figs}</div></div>'
 jr_css = """
 .jr{max-width:1260px;margin:30px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:22px;align-items:start}
-.map{position:relative;background:#241B12;border-radius:3.2% / 5%;overflow:hidden;box-shadow:0 0 0 1px #000,0 30px 80px rgba(0,0,0,.5)}
+.map{position:relative;background:#E4D6BA;border-radius:3.2% / 5%;overflow:hidden;box-shadow:0 0 0 1px #A88A60,0 18px 44px rgba(67,49,31,.25)}
 .map svg{display:block;width:100%;height:auto}
-.map .sphere{fill:#33291F}
-.map .grat{fill:none;stroke:#43372A;stroke-width:.5}
-.map .land{fill:#6E5A3E;stroke:#8C7552;stroke-width:.6}
+.map .sphere{fill:#C3D0CB}
+.map .grat{fill:none;stroke:#A9B9B3;stroke-width:.5}
+.map .land{fill:#F1E7D1;stroke:#9C8460;stroke-width:.6}
 .map.eu .grat{opacity:.5}
-.map .lane{fill:none;stroke:#FFE2A8;stroke-width:22;stroke-linecap:round;stroke-linejoin:round;opacity:.1}
-.map .lane.hi{opacity:.2}
-.map text{paint-order:stroke;stroke:#1E160E;stroke-linejoin:round}
+.map .lane{fill:none;stroke:#8A6A3A;stroke-width:22;stroke-linecap:round;stroke-linejoin:round;opacity:.1}
+.map .lane.hi{opacity:.18}
+.map text{paint-order:stroke;stroke:#F6EEDC;stroke-linejoin:round}
 .map .lanelabel text{font:italic 17px "IM Fell English",Georgia,serif;fill:var(--title);stroke-width:4px}
-.map .lanelabel text.sub{font:13px "Alegreya Sans",system-ui,sans-serif;fill:#D9C9A8}
+.map .lanelabel text.sub{font:13px "Alegreya Sans",system-ui,sans-serif;fill:#6B5539}
 .map .route{fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.9;transition:opacity .4s}
 .map .route.unknown{stroke-dasharray:3 4}
 .map .route.air{stroke-dasharray:1 3.5;stroke-width:2.4}
@@ -805,35 +805,35 @@ jr_css = """
 .map .ghost .stop{display:none}
 .map .stop{opacity:0;transition:opacity .4s}
 .map .on .stop{opacity:1}
-.map .stop circle{stroke:#1E160E;stroke-width:1.5}
+.map .stop circle{stroke:#F6EEDC;stroke-width:1.5}
 .map .stop text{font:italic 12.5px "IM Fell English",Georgia,serif;fill:var(--title);stroke-width:3px}
 .map .world,.map .euro{transition:opacity .5s}
 .map.eu .world{opacity:0;pointer-events:none}
 .map .euro{opacity:0;pointer-events:none}
 .map.eu .euro.show{opacity:1}
-.map .euro .front{fill:none;stroke:#C8553D;stroke-width:3;stroke-linejoin:round;stroke-dasharray:7 3 2 3;opacity:.95}
-.map .euro .front.area{fill:rgba(200,85,61,.18)}
-.map .euro .front.late{stroke:#E8956A;stroke-width:2.2;stroke-dasharray:3 3;opacity:.9}
-.map .euro .border{fill:none;stroke:#C9B48C;stroke-width:1;stroke-dasharray:5 2.5 1.2 2.5;opacity:.7}
-.map .euro .ftext{font:italic 15px "IM Fell English",Georgia,serif;fill:#F0B39F;stroke-width:4px}
-.map .euro .ftext.sub{font:12.5px "Alegreya Sans",system-ui,sans-serif;fill:#D9C9A8}
-.map .euro .area-t{font:italic 17px "IM Fell English",Georgia,serif;fill:#D9C9A8;stroke-width:3px;opacity:.85}
+.map .euro .front{fill:none;stroke:#B4362A;stroke-width:3;stroke-linejoin:round;stroke-dasharray:7 3 2 3;opacity:.95}
+.map .euro .front.area{fill:rgba(180,54,42,.14)}
+.map .euro .front.late{stroke:#D9772E;stroke-width:2.2;stroke-dasharray:3 3;opacity:.95}
+.map .euro .border{fill:none;stroke:#7A6143;stroke-width:1;stroke-dasharray:5 2.5 1.2 2.5;opacity:.75}
+.map .euro .ftext{font:italic 15px "IM Fell English",Georgia,serif;fill:#9C2E22;stroke-width:4px}
+.map .euro .ftext.sub{font:12.5px "Alegreya Sans",system-ui,sans-serif;fill:#6B5539}
+.map .euro .area-t{font:italic 17px "IM Fell English",Georgia,serif;fill:#7A6143;stroke-width:3px;opacity:.9}
 .map .euro .leg{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .map .euro .leg.unknown{stroke-dasharray:4 5}
 .map .euro .leg.air{stroke-dasharray:1 4.5;stroke-width:3}
-.map .euro .pt{stroke:#1E160E;stroke-width:1}
-.map .euro .lead{stroke:#EFE3C8;stroke-width:.8;opacity:.7}
-.map .euro .badge circle{stroke:#1E160E;stroke-width:1.5}
-.map .euro .badge text{font:600 11.5px "Alegreya Sans",system-ui,sans-serif;fill:#1C130B;stroke:none}
+.map .euro .pt{stroke:#F6EEDC;stroke-width:1}
+.map .euro .lead{stroke:#6B5539;stroke-width:.8;opacity:.7}
+.map .euro .badge circle{stroke:#F6EEDC;stroke-width:1.5}
+.map .euro .badge text{font:600 11.5px "Alegreya Sans",system-ui,sans-serif;fill:#FFF8EC;stroke:none}
 .map .euro .name{font:italic 13.5px "IM Fell English",Georgia,serif;fill:var(--title);stroke-width:3.5px}
-.map .euro .cross{stroke:#F0B39F;stroke-width:2.6;stroke-linecap:round}
-.map .ttl{position:absolute;left:14px;top:10px;margin:0;font:italic 18px/1.2 var(--fell);color:var(--title);text-shadow:0 1px 3px #000;opacity:0;transition:opacity .5s;pointer-events:none;max-width:60%}
+.map .euro .cross{stroke:#9C2E22;stroke-width:2.6;stroke-linecap:round}
+.map .ttl{position:absolute;left:14px;top:10px;margin:0;font:italic 18px/1.2 var(--fell);color:var(--title);text-shadow:0 0 6px #F6EEDC,0 0 2px #F6EEDC;opacity:0;transition:opacity .5s;pointer-events:none;max-width:60%}
 .map.eu .ttl{opacity:1}
 .map .ttl small{display:block;font:13px/1.35 var(--sans);color:var(--dim);margin-top:3px}
 .map .zc{position:absolute;right:10px;top:10px;display:flex;gap:6px}
 .map .zc[hidden]{display:none}
-.map .zc .btn{background:rgba(24,17,11,.85);font-size:13.5px;padding:4px 11px}
-.map .zc .btn[aria-pressed="true"]{background:var(--amber);color:#1C130B}
+.map .zc .btn{background:rgba(246,238,220,.92);font-size:13.5px;padding:4px 11px}
+.map .zc .btn[aria-pressed="true"]{background:var(--amber-2);border-color:var(--amber-2);color:#FFF8EC}
 .map .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--faint);font:italic 18px var(--fell)}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .list li{border-radius:8px}
@@ -849,7 +849,7 @@ jr_css = """
 .list .eu-go{margin:0 0 10px}
 .list .itin{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:5px;font:14.5px/1.4 var(--sans);color:var(--dim)}
 .list .itin li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 6px;border-radius:0}
-.list .itin .k{align-self:start;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c);color:#1C130B;font:600 11px/1 var(--sans);margin-top:1px}
+.list .itin .k{align-self:start;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c);color:#FFF8EC;font:600 11px/1 var(--sans);margin-top:1px}
 .list .itin .nonum .k{background:none;color:var(--dim);font-size:16px}
 .list .itin b{display:inline;font:inherit;color:var(--title)}
 .list .ctx{margin:0 0 12px;font:15px/1.5 var(--fell);color:var(--title);padding:10px 12px;background:rgba(200,85,61,.1);border-left:2px solid #B4472F}
@@ -878,11 +878,11 @@ def build_journeys():
     body = f"""<div class="jr">
   <div><div class="map" id="map"><div class="msg" id="msg">Loading the map…</div><p class="ttl" id="ttl"></p>
       <div class="zc" id="zc" hidden><button class="btn" type="button" data-v="world" aria-pressed="true">World</button><button class="btn" type="button" data-v="eu" aria-pressed="false">Europe</button></div></div>
-    <div class="legend" aria-hidden="true"><span><svg width="34" height="14"><line x1="7" y1="7" x2="27" y2="7" stroke="#8A6A3A" stroke-opacity=".22" stroke-width="14" stroke-linecap="round"/><line x1="2" y1="5" x2="32" y2="5" stroke="#D08A6E" stroke-width="1.6"/><line x1="2" y1="9" x2="32" y2="9" stroke="#C98E3E" stroke-width="1.6"/></svg>a route shared by several voyages, one strand each</span>
-      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#B57B32" stroke-width="2.4"/></svg>by sea or land</span>
-      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#B57B32" stroke-width="2.4" stroke-dasharray="3 4"/></svg>route not recorded</span>
-      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#B57B32" stroke-width="2.4" stroke-dasharray="1 3"/></svg>by air</span>
-      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#C8553D" stroke-width="3" stroke-dasharray="7 3 2 3"/></svg>front line</span>
+    <div class="legend" aria-hidden="true"><span><svg width="34" height="14"><line x1="7" y1="7" x2="27" y2="7" stroke="#8A6A3A" stroke-opacity=".18" stroke-width="14" stroke-linecap="round"/><line x1="2" y1="5" x2="32" y2="5" stroke="#B0533A" stroke-width="1.6"/><line x1="2" y1="9" x2="32" y2="9" stroke="#3D6A8E" stroke-width="1.6"/></svg>a route shared by several voyages, one strand each</span>
+      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#6B5539" stroke-width="2.4"/></svg>by sea or land</span>
+      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#6B5539" stroke-width="2.4" stroke-dasharray="3 4"/></svg>route not recorded</span>
+      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#6B5539" stroke-width="2.4" stroke-dasharray="1 3"/></svg>by air</span>
+      <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#B4362A" stroke-width="3" stroke-dasharray="7 3 2 3"/></svg>front line</span>
       <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#8A7050" stroke-width="1.4" stroke-dasharray="5 2.5 1.2 2.5"/></svg>country border at the time (close-ups)</span></div>
     <p class="note">Routes follow the usual ports of the time; they are drawn to show the shape of each journey, not the exact track of the ship. Front lines are approximate. Close-up borders: <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a>, André Ourednik (GPL-3.0).</p></div>
   <ol class="list" aria-label="Journeys">{items}<li style="--c:var(--rule)"><button type="button" data-j="all" aria-pressed="true"><b>All journeys</b><span class="s">Show every route at once</span></button></li></ol>
@@ -947,7 +947,7 @@ for(const k in EU){ const e=EU[k], c=J.find(j=>j.id===k).c, g=el('g',{class:'eur
     at(f.lp,(x,y)=>{ t.setAttribute('x',x); t.setAttribute('y',y); s.setAttribute('x',x); s.setAttribute('y',y+15); }); });
   e.legs.forEach(l=>{ const p=el('path',{class:'leg '+l.k,stroke:c},g); pathOf(p,()=>strand(l.p,l.o)); if(l.n){const t=el('title',{},p);t.textContent=l.n;} });
   e.stops.forEach(s=>{ if(s.nomap) return; const dot=el('circle',{class:'pt',r:3,fill:c},g), ln=el('line',{class:'lead'},g), b=el('g',{class:'badge'},g);
-    const bc=el('circle',{r:s.n?(s.n.length>1?10:8.5):4.5,fill:s.n?c:'#EFE3C8'},b), bt=el('text',{'text-anchor':'middle'},b); bt.textContent=s.n;
+    const bc=el('circle',{r:s.n?(s.n.length>1?10:8.5):4.5,fill:s.n?c:'#2B1D11'},b), bt=el('text',{'text-anchor':'middle'},b); bt.textContent=s.n;
     const nm=el('text',{class:'name'},g); nm.textContent=s.t; if(s.n==='12'){ nm.textContent=''; }
     let cr=null; if(s.end){ cr=el('path',{class:'cross'},g); }
     at(s.c,(x,y)=>{ const [dx,dy]=s.off, bx=x+dx, by=y+dy; dot.setAttribute('cx',x); dot.setAttribute('cy',y);
