@@ -968,7 +968,7 @@ for(const k in EU){ const e=EU[k], c=J.find(j=>j.id===k).c, g=el('g',{class:'eur
   const heavy=f=>draws.push(()=>{ if(flying||view!=='eu'||sel!==k) return; f(); });
   const defs=el('defs',{},g), lc=el('clipPath',{id:'lc-'+k},defs), lcp=el('path',{},lc); heavy(()=>lcp.setAttribute('d',landGeo?path(land50||landNA):''));
   const cg=el('g',{'clip-path':`url(#lc-${k})`},g), byName={};
-  e.countries.forEach(c=>{ const geo={type:'MultiPolygon',coordinates:c.c.map(rewind)}; byName[c.n]=geo; const p=el('path',{class:'ctry',fill:GC[c.g]},cg); heavy(()=>p.setAttribute('d',path(geo))); });
+  e.countries.forEach(c=>{ const geo={type:'MultiPolygon',coordinates:c.c.map(rewind)}; byName[c.n]=byName[c.n]?{type:'MultiPolygon',coordinates:byName[c.n].coordinates.concat(geo.coordinates)}:geo; const p=el('path',{class:'ctry',fill:GC[c.g]},cg); heavy(()=>p.setAttribute('d',path(geo))); });
   (e.zones||[]).forEach((z,i)=>{ const cp=el('clipPath',{id:`zc-${k}-${i}`},defs), cpp=el('path',{},cp); heavy(()=>cpp.setAttribute('d',path(byName[z.clip])));
     const geo={type:'MultiPolygon',coordinates:z.p.map(r=>rewind([r]))}, p=el('path',{class:'ctry',fill:GC[z.g],'clip-path':`url(#zc-${k}-${i})`},cg); heavy(()=>p.setAttribute('d',path(geo))); });
   pathOf(el('path',{class:'border'},g),()=>path({type:'MultiLineString',coordinates:e.borders}));
