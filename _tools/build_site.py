@@ -758,9 +758,9 @@ EUROPE = {
                     [30.8, 54.6], [31.0, 54.0], [30.6, 53.5], [30.1, 53.0], [29.4, 52.3], [28.3, 52.05], [27.0, 51.9], [25.6, 51.5], [24.9, 51.2], [25.2, 50.6],
                     [25.3, 50.1], [25.0, 49.3], [24.85, 48.85], [25.05, 48.4], [25.4, 47.95], [26.2, 47.55], [26.75, 47.3], [27.05, 47.2],
                     [27.5, 47.3], [27.9, 47.2], [28.3, 47.1], [29.15, 47.27], [29.6, 46.8], [30.1, 46.35], [30.1, 45.6], [21.0, 45.6], [21.0, 60.8], [28.2, 60.8], [28.2, 59.38]]]}],
-  "areas": [["German-held", [12.3, 45.55]], ["Allied-held", [16.1, 39.45]], ["Hungary", [20.9, 46.55]], ["Bulgaria", [24.6, 43.45]],
-            ["Germany", [10.6, 49.7]], ["Switzerland, neutral", [7.9, 46.9]], ["France", [4.9, 45.2]], ["Yugoslavia, occupied", [18.0, 44.45]],
-            ["Albania", [19.95, 39.75]], ["Greece, occupied", [22.6, 38.85]], ["Romania", [25.0, 45.85]], ["Turkey, neutral", [31.5, 39.6]], ["Spain, neutral", [-3.5, 40.2]], ["Slovakia", [19.4, 48.75]], ["Poland, occupied", [20.5, 50.9]], ["Tunisia", [9.4, 34.9]]],
+  "areas": [["Allied-held", [13.4, 39.3]], ["Hungary", [21.4, 47.0]], ["Bulgaria", [24.6, 43.45]], ["Germany", [10.6, 49.7]],
+            ["France", [2.5, 46.8]], ["Yugoslavia", [19.8, 44.0]], ["Greece", [22.6, 38.85]], ["Romania", [25.0, 45.85]], ["Turkey", [31.5, 39.6]],
+            ["Spain", [-3.5, 40.2]], ["Slovakia", [19.4, 48.75]], ["Poland", [19.5, 51.8]], ["Tunisia", [9.4, 34.9]], ["Soviet Union", [38.0, 53.5]], ["Sweden", [15.0, 59.6]]],
   "legs": [{"p": [[-1.5, 52.5], [15.62, 41.55]], "k": "unknown", "n": "To Italy, early 1944: route not recorded"},
            {"p": [[15.62, 41.55], [23.32, 42.7]], "k": "air", "o": -0.6, "n": "Sofia raid, night of 15–16 March 1944"},
            {"p": [[15.62, 41.55], [23.32, 42.7]], "k": "air", "o": 0.6, "n": "Sofia raid, night of 29–30 March 1944"},
@@ -838,7 +838,7 @@ jr_css = """
 .map .euro .border{fill:none;stroke:#7A6143;stroke-width:1;stroke-dasharray:5 2.5 1.2 2.5;opacity:.75}
 .map .euro .ftext{font:italic 15px "IM Fell English",Georgia,serif;fill:#9C2E22;stroke-width:4px}
 .map .euro .ftext.sub{font:12.5px "Alegreya Sans",system-ui,sans-serif;fill:#6B5539}
-.map .euro .area-t{font:italic 17px "IM Fell English",Georgia,serif;fill:#7A6143;stroke-width:3px;opacity:.9}
+.map .euro .area-t{font:italic 17px "IM Fell English",Georgia,serif;fill:#5E4A33;stroke-width:3px;opacity:.9;font-size:15px}
 .map .euro .leg{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .map .euro .leg.unknown{stroke-dasharray:4 5}
 .map .euro .leg.air{stroke-dasharray:1 4.5;stroke-width:3}
@@ -906,7 +906,7 @@ def build_journeys():
       <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#6B5539" stroke-width="2.4" stroke-dasharray="1 3"/></svg>by air</span>
       <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#B4362A" stroke-width="3" stroke-dasharray="7 3 2 3"/></svg>front line</span>
       <span><svg width="34" height="6"><line x1="0" y1="3" x2="34" y2="3" stroke="#8A7050" stroke-width="1.4" stroke-dasharray="5 2.5 1.2 2.5"/></svg>country border at the time (close-ups)</span>
-      <span class="row">In the close-ups: <span><i class="sw" style="background:#B3C99A"></i>Allies</span><span><i class="sw" style="background:#D5E1C4"></i>held by the Allies</span><span><i class="sw" style="background:#D99C86"></i>Germany</span><span><i class="sw" style="background:#E6BBA8"></i>Germany's allies</span><span><i class="sw" style="background:#F1DACE"></i>occupied by Germany</span><span><i class="sw" style="background:#DDD7C9"></i>neutral</span></span></div>
+      <span class="row">In the close-ups: <span><i class="sw" style="background:#B3C99A"></i>Allies</span><span><i class="sw" style="background:#D5E1C4"></i>held by the Allies</span><span><i class="sw" style="background:#CC8268"></i>Germany</span><span><i class="sw" style="background:#E3AE97"></i>Germany's allies</span><span><i class="sw" style="background:#F3E0D6"></i>occupied by Germany</span><span><i class="sw" style="background:#DDD7C9"></i>neutral</span></span></div>
     <p class="note">Routes follow the usual ports of the time; they are drawn to show the shape of each journey, not the exact track of the ship. Front lines are approximate. Close-up borders: <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a>, André Ourednik (GPL-3.0).</p></div>
   <ol class="list" aria-label="Journeys">{items}<li style="--c:var(--rule)"><button type="button" data-j="all" aria-pressed="true"><b>All journeys</b><span class="s">Show every route at once</span></button></li></ol>
 </div>"""
@@ -961,7 +961,7 @@ J.forEach(j=>{ const g=el('g',{'data-j':j.id},routesG); groups[j.id]=g;
 });
 // the close-ups: front lines, areas, the legs in Europe and numbered places
 const euro={};
-const GC={A:'#B3C99A',a:'#D5E1C4',X:'#D99C86',x:'#E6BBA8',o:'#F1DACE',n:'#DDD7C9'};
+const GC={A:'#B3C99A',a:'#D5E1C4',X:'#CC8268',x:'#E3AE97',o:'#F3E0D6',n:'#DDD7C9'};
 const rewind=poly=>d3.geoArea({type:'Polygon',coordinates:poly})>2*Math.PI?poly.map(r=>r.slice().reverse()):poly;
 for(const k in EU){ const e=EU[k], c=J.find(j=>j.id===k).c, g=el('g',{class:'euro'},euroG); euro[k]=g;
   // countries coloured by side, cut to the coastline; drawn only when this close-up is open
