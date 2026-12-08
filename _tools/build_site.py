@@ -699,7 +699,7 @@ NO_VESSEL = {"lawtons": "No picture of the Light of the Age found yet.", "franci
 EUROPE = {
  "john1916": {
   "title": "England, France and Flanders, 1916–1919",
-  "box": [[-5.8, 48.3], [7.6, 52.8]], "rot": [-0.9, -50.5], "borders": "1914",
+  "box": [[-5.0, 48.6], [6.5, 52.6]], "rot": [-0.75, -50.6], "borders": "1914",
   "bnote": "Country borders of 1914",
   "fronts": [{"p": [[2.73, 51.15], [2.85, 51.05], [2.88, 50.97], [2.93, 50.9], [2.96, 50.84], [2.91, 50.79], [2.93, 50.73], [2.92, 50.66],
                     [2.85, 50.58], [2.78, 50.5], [2.8, 50.4], [2.78, 50.3], [2.75, 50.18], [2.7, 50.06], [2.72, 49.95], [2.8, 49.82],
@@ -743,10 +743,10 @@ EUROPE = {
               "label": "Anzio beachhead", "sub": "", "lp": [12.3, 41.85], "anchor": "end"},
              {"p": [[25.3, 50.1], [25.0, 49.3], [24.85, 48.85], [25.05, 48.4], [25.4, 47.95], [26.2, 47.55], [26.75, 47.3], [27.05, 47.2],
                     [27.5, 47.3], [27.9, 47.2], [28.3, 47.1], [29.15, 47.27], [29.6, 46.8], [30.1, 46.35]],
-              "label": "Eastern Front, April 1944", "sub": "the Red Army reaches Romania", "lp": [27.4, 48.25], "anchor": "middle"}],
+              "label": "Eastern Front, April 1944", "sub": "the Red Army reaches Romania", "lp": [27.8, 48.9], "anchor": "start"}],
   "areas": [["German-held", [12.2, 46.35]], ["Allied-held", [16.1, 39.45]], ["Hungary", [20.9, 46.55]], ["Bulgaria", [24.6, 43.45]],
             ["Germany", [11.8, 48.55]], ["Switzerland, neutral", [7.9, 46.9]], ["France", [4.9, 45.2]], ["Yugoslavia, occupied", [18.0, 44.45]],
-            ["Albania", [19.95, 40.25]], ["Greece, occupied", [22.0, 39.3]], ["Romania", [25.0, 45.85]], ["Turkey, neutral", [31.5, 39.6]], ["Spain, neutral", [-3.5, 40.2]], ["Slovakia", [19.4, 48.75]], ["Poland, occupied", [20.5, 50.9]], ["Tunisia", [9.4, 34.9]]],
+            ["Albania", [20.15, 40.0]], ["Greece, occupied", [22.0, 39.3]], ["Romania", [25.0, 45.85]], ["Turkey, neutral", [31.5, 39.6]], ["Spain, neutral", [-3.5, 40.2]], ["Slovakia", [19.4, 48.75]], ["Poland, occupied", [20.5, 50.9]], ["Tunisia", [9.4, 34.9]]],
   "legs": [{"p": [[-1.5, 52.5], [15.62, 41.55]], "k": "unknown", "n": "To Italy, early 1944: route not recorded"},
            {"p": [[15.62, 41.55], [23.32, 42.7]], "k": "air", "o": -0.6, "n": "Sofia raid, night of 15–16 March 1944"},
            {"p": [[15.62, 41.55], [23.32, 42.7]], "k": "air", "o": 0.6, "n": "Sofia raid, night of 29–30 March 1944"},
