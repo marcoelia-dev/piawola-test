@@ -875,6 +875,7 @@ jr_css = """
 .list .itin b{display:inline;font:inherit;color:var(--title)}
 .list .ctx{margin:0 0 12px;font:15px/1.5 var(--fell);color:var(--title);padding:10px 12px;background:rgba(200,85,61,.1);border-left:2px solid #B4472F}
 .list .ctx b{display:inline;font:inherit;font-style:italic;color:#9C3B26}
+.jr > div{min-width:0}
 .jr > div:first-child{position:sticky;top:12px}
 @media (max-width:900px){ .jr > div:first-child{position:static} }
 .list .plate .none{margin:0;font:italic 15px/1.4 var(--fell);color:var(--faint)}
